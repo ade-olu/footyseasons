@@ -118,6 +118,22 @@ export type ClubLineupResponse = {
   managers: ClubManager[]; // In the order they served
 };
 
+// One player's profile in a club's squad; null without a Transfermarkt link
+export type SquadPlayer = {
+  understatId: number;
+  shirtNumber: number | null;
+  positions: string[]; // Most league starts first, e.g. ["LB", "CB"]
+  starts: number;
+  country: string | null;
+  age: number | null; // On 1 August of the season's start
+  heightCm: number | null;
+  marketValue: number | null; // Euros, at the season's end
+};
+
+export type ClubSquadResponse = {
+  players: SquadPlayer[];
+};
+
 // One season in GET /api/clubs/:id/seasons (oldest first): the final table row
 export type ClubSeasonRecord = {
   startYear: number;
