@@ -12,7 +12,7 @@ type RoundStatsProps = {
 };
 
 // A compact At a glance for phones: the round's goals, home wins, draws and
-// away wins, then its goals per match against the season's
+// away wins
 export default function RoundStats({
   league,
   season,
@@ -21,10 +21,7 @@ export default function RoundStats({
   const { data } = useSeasonData(league, season);
   if (!data) return null;
 
-  const { stats, roundAverage, seasonAverage } = getRoundStats(
-    data.matches,
-    matchweek,
-  );
+  const { stats } = getRoundStats(data.matches, matchweek);
 
   return (
     <div className="round-stats">
@@ -36,11 +33,6 @@ export default function RoundStats({
           </div>
         ))}
       </dl>
-      {roundAverage !== null && seasonAverage !== null && (
-        <p className="round-stats__comparison">
-          {`${roundAverage.toFixed(2)} goals per match, ${seasonAverage.toFixed(2)} across the season.`}
-        </p>
-      )}
     </div>
   );
 }

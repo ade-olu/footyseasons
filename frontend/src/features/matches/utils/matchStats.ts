@@ -1,23 +1,12 @@
 import type { Match } from "@/types/api"; // Types for API responses
 import { isFinished, isPlayed, totalGoals } from "@/utils/match";
 
-// Goals per FINISHED match, or null without any
-export function goalsPerMatch(matches: Match[]): number | null {
-  const finished = matches.filter(isFinished);
-  if (finished.length === 0) return null;
-
-  const goals = finished.reduce((sum, match) => sum + totalGoals(match), 0);
-  return goals / finished.length;
-}
-
-// One matchweek's summary: its goals, home wins, draws and away wins, how many
-// of its matches were played, and its goals per match against the season's
+// One matchweek's summary: its goals, home wins, draws and away wins, and how
+// many of its matches were played
 export type RoundStats = {
   total: number;
   played: number;
   stats: { label: string; value: number }[];
-  roundAverage: number | null;
-  seasonAverage: number | null;
 };
 
 export function getRoundStats(matches: Match[], matchweek: number): RoundStats {
@@ -39,7 +28,5 @@ export function getRoundStats(matches: Match[], matchweek: number): RoundStats {
       { label: "Draws", value: count((home, away) => home === away) },
       { label: "Away Wins", value: count((home, away) => home < away) },
     ],
-    roundAverage: goalsPerMatch(round),
-    seasonAverage: goalsPerMatch(matches),
   };
 }

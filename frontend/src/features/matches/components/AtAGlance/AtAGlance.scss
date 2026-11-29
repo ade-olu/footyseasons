@@ -34,9 +34,4 @@
     @include text(12);
     color: $color-text-secondary;
   }
-
-  &__comparison {
-    @include text(14, $wrap: true);
-    color: $color-text-secondary;
-  }
 }

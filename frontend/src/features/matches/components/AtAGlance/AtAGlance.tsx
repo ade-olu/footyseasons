@@ -23,8 +23,7 @@ function playedLine(total: number, played: number, matchweek: number) {
   return `${played} of ${total} matches of matchweek ${matchweek} played.`;
 }
 
-// The shown matchweek's goals, home wins, draws and away wins, with its goals per match
-// against the season's
+// The shown matchweek's goals, home wins, draws and away wins
 export default function AtAGlance({
   league,
   season,
@@ -39,20 +38,12 @@ export default function AtAGlance({
     { label: "Draws", value: "–" },
     { label: "Away Wins", value: "–" },
   ];
-  let comparison: string | undefined;
 
   if (data && matchweek !== undefined) {
-    const { total, played, stats, roundAverage, seasonAverage } = getRoundStats(
-      data.matches,
-      matchweek,
-    );
+    const { total, played, stats } = getRoundStats(data.matches, matchweek);
 
     description = playedLine(total, played, matchweek);
     tiles = stats.map(({ label, value }) => ({ label, value: String(value) }));
-
-    if (roundAverage !== null && seasonAverage !== null) {
-      comparison = `${roundAverage.toFixed(2)} goals per match this round, against ${seasonAverage.toFixed(2)} across the season.`;
-    }
   }
 
   return (
@@ -66,7 +57,6 @@ export default function AtAGlance({
           </div>
         ))}
       </dl>
-      {comparison && <p className="at-a-glance__comparison">{comparison}</p>}
     </SectionCard>
   );
 }
