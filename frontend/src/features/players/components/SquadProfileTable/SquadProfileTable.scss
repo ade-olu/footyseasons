@@ -166,21 +166,14 @@
       display: block;
     }
 
-    .player-info {
-      gap: rem(12);
-    }
-
     .player-info__club {
       display: flex;
     }
 
-    .player-info__club &__country {
-      gap: rem(4);
-    }
-
+    // Under the crest's 16px, since a full circle looks bigger
     .player-info__club &__flag {
-      width: rem(12);
-      height: rem(12);
+      width: rem(14);
+      height: rem(14);
     }
   }
 
