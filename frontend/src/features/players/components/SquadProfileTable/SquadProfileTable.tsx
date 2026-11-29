@@ -242,9 +242,7 @@ export default function SquadProfileTable({
                 {profile?.heightCm ? formatHeight(profile.heightCm) : "–"}
               </td>
               <td>
-                {profile?.marketValue
-                  ? formatValue(profile.marketValue)
-                  : "–"}
+                {profile?.marketValue ? formatValue(profile.marketValue) : "–"}
               </td>
               <td aria-hidden />
             </tr>
