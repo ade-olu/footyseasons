@@ -67,6 +67,7 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
   const [position, setPosition] = useState<Position | "all">("all");
   const [club, setClub] = useState<number | "all">("all");
   const [sort, setSort] = useState<PlayerColumn>("goals");
+  const [reversed, setReversed] = useState(false);
   const [statsView, setStatsView] = useState<StatsView>("general");
   const [page, setPage] = useState(1);
 
@@ -96,12 +97,26 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
   function changeView(value: StatsView, columns: PlayerColumn[]) {
     const next = PHONE_VIEWS.find((item) => item.value === value)!;
     setStatsView(value);
-    if (!columns.includes(sort)) update(setSort)(next.sort);
+    if (!columns.includes(sort)) {
+      update(setSort)(next.sort);
+      setReversed(false);
+    }
     if (next.group === "goalkeeping") {
       update(setPosition)("goalkeepers");
     } else if (group.value === "goalkeeping" && position === "goalkeepers") {
       update(setPosition)("all");
     }
+  }
+
+  // A new column sorts highest first; the sorted one again reverses it
+  function sortBy(value: PlayerColumn) {
+    if (value === sort) {
+      setReversed(!reversed);
+    } else {
+      setSort(value);
+      setReversed(false);
+    }
+    setPage(1);
   }
 
   function changeGroup(value: StatGroup) {
@@ -147,8 +162,9 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
     (player) => player.minutes,
   );
   const query = searchable(search);
+  const ranked = sorted.map((player, index) => ({ player, rank: ranks[index] }));
   const rows = [
-    ...sorted.map((player, index) => ({ player, rank: ranks[index] })),
+    ...(reversed ? ranked.reverse() : ranked),
     ...notRecorded.map((player) => ({ player, rank: null })),
   ].filter(
     ({ player }) => !query || searchable(player.playerName).includes(query),
@@ -234,7 +250,8 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
             rows={pageRows}
             columns={columns}
             sort={sort}
-            onSort={update(setSort)}
+            reversed={reversed}
+            onSort={sortBy}
             phoneColumns={view.columns}
           />
           {rows.length === 0 && (

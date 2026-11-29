@@ -17,12 +17,13 @@ export type PlayersTableRow = {
 };
 
 // Props for the PlayersTable component: the rows to show, the stat columns, the
-// sorted one, a handler for sorting by another, the columns shown on phones and
-// whether to show each player's club
+// sorted one and whether it's reversed (lowest first), a handler for sorting by
+// a column, the columns shown on phones and whether to show each player's club
 type PlayersTableProps = {
   rows: PlayersTableRow[];
   columns: PlayerColumnDefinition[];
   sort: PlayerColumn;
+  reversed: boolean;
   onSort: (column: PlayerColumn) => void;
   phoneColumns: PlayerColumn[];
   showClub?: boolean;
@@ -39,6 +40,7 @@ export default function PlayersTable({
   rows,
   columns,
   sort,
+  reversed,
   onSort,
   phoneColumns,
   showClub = true,
@@ -78,8 +80,8 @@ export default function PlayersTable({
                 key={column.key}
                 name={column.name}
                 isSorted={column.key === sort}
-                direction="descending"
-                isReversed={false}
+                direction={reversed ? "ascending" : "descending"}
+                isReversed={reversed}
                 onSort={() => onSort(column.key)}
                 className={`players-table__stat${columnClass(column, sort, phoneColumns)}`}
               >
