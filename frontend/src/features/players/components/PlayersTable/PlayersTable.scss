@@ -6,6 +6,7 @@
   min-width: 0;
   overflow-x: auto;
   container-type: inline-size;
+  --sort-header-gap: #{rem(16)};
   @include data-table-cells;
 
   &__table {
@@ -54,40 +55,8 @@
     font-weight: 500;
   }
 
-  // Header label as a button: darker on hover and when sorted
-  &__sort {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: rem(4);
-    width: 100%;
-    padding: rem(8) 0;
-    border: none;
-    background: none;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    @include press(0.96, color 0.15s);
-
-    &:hover {
-      color: $color-text-primary;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-accent;
-      outline-offset: -2px;
-      border-radius: $radius-8;
-    }
-  }
-
   th#{&}__cell--sorted {
     color: $color-text-primary;
-  }
-
-  &__sort-icon {
-    flex-shrink: 0;
-    width: rem(12);
-    height: rem(12);
   }
 
   // Columns drop as the table narrows; the sorted one always stays
@@ -107,6 +76,8 @@
 
   // Phones: #, player and the view's stats, with 8px gaps
   @include below-tablet {
+    --sort-header-gap: #{rem(8)};
+
     &__cell--off-phone {
       display: none;
     }

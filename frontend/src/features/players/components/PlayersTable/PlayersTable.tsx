@@ -1,4 +1,5 @@
 import PlayerInfo from "@/features/players/components/PlayerInfo/PlayerInfo";
+import SortHeader from "@/features/players/components/SortHeader/SortHeader";
 import {
   columnClass,
   type PlayerColumn,
@@ -73,31 +74,17 @@ export default function PlayersTable({
               <abbr title="Position">Pos</abbr>
             </th>
             {columns.map((column) => (
-              <th
+              <SortHeader
                 key={column.key}
-                scope="col"
+                name={column.name}
+                isSorted={column.key === sort}
+                direction="descending"
+                isReversed={false}
+                onSort={() => onSort(column.key)}
                 className={`players-table__stat${columnClass(column, sort, phoneColumns)}`}
-                aria-sort={column.key === sort ? "descending" : undefined}
               >
-                <button
-                  type="button"
-                  className="players-table__sort"
-                  title={`Sort by ${column.name.toLowerCase()}`}
-                  aria-label={`Sort by ${column.name.toLowerCase()}`}
-                  onClick={() => onSort(column.key)}
-                >
-                  <abbr title={column.name}>{column.label}</abbr>
-                  {column.key === sort && (
-                    <svg
-                      className="players-table__sort-icon"
-                      viewBox="0 0 12 12"
-                      aria-hidden
-                    >
-                      <path d="M2 4h8l-4 5z" fill="currentColor" />
-                    </svg>
-                  )}
-                </button>
-              </th>
+                <abbr title={column.name}>{column.label}</abbr>
+              </SortHeader>
             ))}
             <th aria-hidden />
           </tr>
