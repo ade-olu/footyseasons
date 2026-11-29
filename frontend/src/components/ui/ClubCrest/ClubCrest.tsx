@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Shield as ShieldIcon } from "reicon-react"; // Placeholder shown when a crest is missing or fails to load
+import { Shield2 as ShieldIcon } from "reicon-react"; // Placeholder shown when a crest is missing or fails to load
 import { DARK_CRESTS } from "@/data/darkCrests";
 import "./ClubCrest.scss";
 
