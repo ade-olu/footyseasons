@@ -36,6 +36,18 @@
     text-overflow: ellipsis;
   }
 
+  // Something before the name, then the name filling the rest
+  &__name-row {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+
+    .player-info__name {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
   &__club {
     display: flex;
     align-items: center;
