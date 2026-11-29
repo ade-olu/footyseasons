@@ -283,20 +283,29 @@ router.get("/:id/squad", (req, res) => {
   const season = findClubSeason(clubId, startYear);
   if (!season) return res.json({ players: [] });
 
-  // Position is the one started at most, else Transfermarkt's main one
+  // Each player's league starts per position, most first
+  const starts = new Map();
+  db.prepare(
+    `
+    SELECT transfermarkt_id AS id, position, starts FROM position_starts
+    WHERE season_id = ? AND club_id = ?
+    ORDER BY starts DESC, position
+  `,
+  )
+    .all(season.seasonId, clubId)
+    .forEach(({ id, position, starts: count }) => {
+      if (!starts.has(id)) starts.set(id, []);
+      starts.get(id).push({ position, count });
+    });
+
   const players = db
     .prepare(
       `
     SELECT
       ups.understat_player_id AS understatId,
+      pp.transfermarkt_id AS transfermarktId,
       sp.shirt_number AS shirtNumber,
-      COALESCE(
-        (SELECT ps.position FROM position_starts ps
-          WHERE ps.season_id = ups.season_id AND ps.club_id = upc.club_id
-            AND ps.transfermarkt_id = pp.transfermarkt_id
-          ORDER BY ps.starts DESC LIMIT 1),
-        tp.sub_position
-      ) AS position,
+      tp.sub_position AS subPosition,
       tp.country, pp.date_of_birth AS dateOfBirth,
       tp.height_cm AS heightCm, sp.market_value_eur AS marketValue
     FROM understat_player_stats ups
@@ -312,10 +321,21 @@ router.get("/:id/squad", (req, res) => {
   `,
     )
     .all(clubId, season.seasonId)
-    .map(({ dateOfBirth, ...player }) => ({
-      ...player,
-      age: ageOn(dateOfBirth, `${season.startYear}-08-01`),
-    }));
+    .map(({ transfermarktId, subPosition, dateOfBirth, ...player }) => {
+      // Positions started in, else Transfermarkt's main one
+      const played = starts.get(transfermarktId) ?? [];
+      return {
+        ...player,
+        positions:
+          played.length > 0
+            ? played.map((item) => item.position)
+            : subPosition
+              ? [subPosition]
+              : [],
+        starts: played.reduce((total, item) => total + item.count, 0),
+        age: ageOn(dateOfBirth, `${season.startYear}-08-01`),
+      };
+    });
 
   res.json({ players });
 });
