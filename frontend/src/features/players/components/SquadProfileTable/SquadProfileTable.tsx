@@ -7,6 +7,7 @@ import {
   type ProfileSort,
   type SquadProfileRow,
 } from "@/features/players/utils/squadProfile";
+import { cx } from "@/utils/cx";
 import "./SquadProfileTable.scss";
 
 // Props for the SquadProfileTable component: the rows to show, the sorted
@@ -116,6 +117,10 @@ export default function SquadProfileTable({
     document.fonts.ready.then(measure);
   }, [rows]);
 
+  // A column's cell classes, medium when it's the sorted one
+  const cellClass = (column: ProfileSort, className?: string) =>
+    cx(className, column === sort && "squad-profile-table__cell--sorted");
+
   return (
     <div className="squad-profile-table" ref={tableRef}>
       <table className="squad-profile-table__table">
@@ -210,7 +215,12 @@ export default function SquadProfileTable({
                   }
                 />
               </td>
-              <td className="squad-profile-table__position">
+              <td
+                className={cellClass(
+                  "position",
+                  "squad-profile-table__position",
+                )}
+              >
                 {profile && profile.positions.length > 0 ? (
                   <>
                     <span
@@ -231,17 +241,32 @@ export default function SquadProfileTable({
                   "–"
                 )}
               </td>
-              <td className="squad-profile-table__country-cell squad-profile-table__off-phone">
+              <td
+                className={cellClass(
+                  "country",
+                  "squad-profile-table__country-cell squad-profile-table__off-phone",
+                )}
+              >
                 {profile?.country ? <Country country={profile.country} /> : "–"}
               </td>
-              <td className="squad-profile-table__off-phone">
+              <td
+                className={cellClass(
+                  "shirtNumber",
+                  "squad-profile-table__off-phone",
+                )}
+              >
                 {profile?.shirtNumber ?? "–"}
               </td>
-              <td>{profile?.age ?? "–"}</td>
-              <td className="squad-profile-table__off-phone squad-profile-table__hide-medium">
+              <td className={cellClass("age")}>{profile?.age ?? "–"}</td>
+              <td
+                className={cellClass(
+                  "heightCm",
+                  "squad-profile-table__off-phone squad-profile-table__hide-medium",
+                )}
+              >
                 {profile?.heightCm ? formatHeight(profile.heightCm) : "–"}
               </td>
-              <td>
+              <td className={cellClass("marketValue")}>
                 {profile?.marketValue ? formatValue(profile.marketValue) : "–"}
               </td>
               <td aria-hidden />

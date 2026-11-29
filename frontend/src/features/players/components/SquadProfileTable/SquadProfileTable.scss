@@ -41,6 +41,11 @@
     color: $color-text-secondary;
   }
 
+  // The sorted column's values are medium, as in the stats tables
+  td#{&}__cell--sorted {
+    font-weight: 500;
+  }
+
   // First, in line with the title
   th#{&}__player,
   td#{&}__player {
