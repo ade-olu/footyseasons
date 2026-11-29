@@ -7,11 +7,8 @@ player's stats, the award winners and the final day.
 
 **Live:** [footyseasons.vercel.app](https://footyseasons.vercel.app)
 
-> Still in development. The Overview, Standings, Matches and Player Stats pages
-> are done. Clubs is in progress: the directory is done, and each club's page
-> has its banner, highlights, position chart, table, home and away split,
-> results, season-by-season history, trophies, top players and most-used XI
-> so far.
+> Still in development. The Overview, Standings, Matches, Player Stats and
+> Clubs pages are done.
 
 ## Why
 
@@ -43,8 +40,9 @@ the same clean dashboard feel as the apps I use every week.
     or a table, and its all-time trophies, counted up to the season you're
     viewing.
   - **Squad:** Its top players in attack (goals, assists, chances created)
-    and defence (tackles, interceptions, clearances), and its most-used XI on a
-    pitch, with the season's managers.
+    and defence (tackles, interceptions, clearances), its most-used XI on a
+    pitch, with the season's managers, and every player's stats or profile
+    (shirt number, positions, country, age, height and value).
 - **Shareable URLs:** The league and season live in the URL
   (`/serie-a/standings?season=2016-2017`), and each club has its own address
   (`/premier-league/clubs/57/arsenal?season=2025-2026`), so any page can be
@@ -140,7 +138,7 @@ and `honours` cover every season without it.
 | GET    | `/api/clubs/:id/seasons`          | Gets a club's final record in every season (no `?season=`).       |
 | GET    | `/api/clubs/:id/honours`          | Gets a club's trophies, counted up to the season.                 |
 | GET    | `/api/clubs/:id/lineup`           | Gets a club's most-used XI and its managers.                      |
-| GET    | `/api/clubs/:id/squad`            | Gets each player's shirt number, position, age, height and value. |
+| GET    | `/api/clubs/:id/squad`            | Gets each player's shirt number, positions, age, height and value. |
 
 League codes: `PL` (Premier League), `PD` (La Liga), `SA` (Serie A), `BL1` (Bundesliga), `FL1`
 (Ligue 1).
@@ -235,7 +233,6 @@ and features only import shared code, never each other.
 
 ## Roadmap
 
-- The rest of each club's page (the squad table)
 - Charts for player and club stats
 
 ## Credits
@@ -243,5 +240,5 @@ and features only import shared code, never each other.
 A personal, non-commercial project. Data from football-data.org, Understat and
 FotMob, player and manager photos and names from FotMob, birth dates, positions,
 lineups and managers from transfermarkt-datasets, season awards and European
-places from Wikipedia and crests from footylogos.com. Club names and crests
-belong to their clubs.
+places from Wikipedia, crests from footylogos.com and flags from flag-icons.
+Club names and crests belong to their clubs.
