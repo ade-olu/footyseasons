@@ -36,12 +36,12 @@ import "./ClubSquad.scss";
 // Players per page
 const PAGE_SIZE = 10;
 
-// The three stat groups, then the players' profiles
-type SquadView = StatGroup | "profile";
+// The players' profiles, then the three stat groups
+type SquadView = "profile" | StatGroup;
 
 const VIEWS: { value: SquadView; label: string }[] = [
-  ...STAT_GROUPS.map(({ value, label }) => ({ value, label })),
   { value: "profile", label: "Profile" },
+  ...STAT_GROUPS.map(({ value, label }) => ({ value, label })),
 ];
 
 // Props for the ClubSquad component: the selected league and season start
@@ -54,8 +54,8 @@ type ClubSquadProps = {
   className?: string;
 };
 
-// Squad section: the club's players in a sortable table of general, defence or
-// goalkeeping stats, or their profiles, 10 per page
+// Squad section: the club's players in a sortable table of their profiles, or
+// general, defence or goalkeeping stats, 10 per page
 export default function ClubSquad({
   league,
   season,
@@ -65,7 +65,7 @@ export default function ClubSquad({
 }: ClubSquadProps) {
   const players = usePlayers(league, season, "goals", "all");
   const squad = useClubSquad(clubId, season);
-  const [view, setView] = useState<SquadView>("general");
+  const [view, setView] = useState<SquadView>("profile");
   const [sort, setSort] = useState<PlayerColumn>("goals");
   const [profileSort, setProfileSort] = useState<ProfileSort>("position");
   // A second click on the sorted column reverses it
