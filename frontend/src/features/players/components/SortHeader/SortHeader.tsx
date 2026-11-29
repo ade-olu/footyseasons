@@ -39,21 +39,21 @@ export default function SortHeader({
         aria-label={`Sort by ${name.toLowerCase()}`}
         onClick={onSort}
       >
-        {children}
+        <span className="sort-header__label">{children}</span>
+        {isSorted && (
+          <span
+            className={cx(
+              "sort-header__badge",
+              isReversed && "sort-header__badge--reversed",
+            )}
+            aria-hidden
+          >
+            <svg viewBox="0 0 12 12">
+              <path d="M2 4h8l-4 5z" fill="currentColor" />
+            </svg>
+          </span>
+        )}
       </button>
-      {isSorted && (
-        <span
-          className={cx(
-            "sort-header__badge",
-            isReversed && "sort-header__badge--reversed",
-          )}
-          aria-hidden
-        >
-          <svg viewBox="0 0 12 12">
-            <path d="M2 4h8l-4 5z" fill="currentColor" />
-          </svg>
-        </span>
-      )}
     </th>
   );
 }

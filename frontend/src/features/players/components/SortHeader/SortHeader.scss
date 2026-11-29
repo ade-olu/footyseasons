@@ -17,7 +17,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    @include press(0.96, color 0.15s);
 
     &:hover {
       color: $color-text-primary;
@@ -28,6 +27,12 @@
       outline-offset: -2px;
       border-radius: $radius-8;
     }
+  }
+
+  // Only the label shrinks, so the badge stays under the pointer
+  &__label {
+    display: inline-block;
+    @include press(0.96, color 0.15s);
   }
 
   // Doubled, so it outweighs the tables' header colour
