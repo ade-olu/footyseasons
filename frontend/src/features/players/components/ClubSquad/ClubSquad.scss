@@ -80,24 +80,6 @@
     }
   }
 
-  // Under a line, like the stat key; not on phones
-  &__note {
-    padding: rem(24);
-    border-top: 1px solid $color-border-default;
-    @include text(12, $wrap: relaxed);
-    color: $color-text-secondary;
-
-    @include below-tablet {
-      display: none;
-    }
-  }
-
-  &__abbreviation {
-    margin-right: rem(8);
-    font-weight: 500;
-    color: $color-text-primary;
-  }
-
   &__status {
     padding: 0 rem(24) rem(24);
     @include text(14, $wrap: relaxed);

@@ -252,13 +252,7 @@ export default function ClubSquad({
               onChange={setPage}
             />
           </div>
-          {isProfile ? (
-            <p className="club-squad__note">
-              <span className="club-squad__abbreviation">Shirt</span>
-              Most-worn number. Age at the start of the season. Value at the
-              end of the season, from Transfermarkt.
-            </p>
-          ) : (
+          {!isProfile && (
             <StatKey
               columns={columns}
               sort={sort}
