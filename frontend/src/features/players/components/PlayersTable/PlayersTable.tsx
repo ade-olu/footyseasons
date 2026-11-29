@@ -16,13 +16,15 @@ export type PlayersTableRow = {
 };
 
 // Props for the PlayersTable component: the rows to show, the stat columns, the
-// sorted one, a handler for sorting by another and the columns shown on phones
+// sorted one, a handler for sorting by another, the columns shown on phones and
+// whether to show each player's club
 type PlayersTableProps = {
   rows: PlayersTableRow[];
   columns: PlayerColumnDefinition[];
   sort: PlayerColumn;
   onSort: (column: PlayerColumn) => void;
   phoneColumns: PlayerColumn[];
+  showClub?: boolean;
 };
 
 // The player's value as shown, "–" when not recorded
@@ -38,6 +40,7 @@ export default function PlayersTable({
   sort,
   onSort,
   phoneColumns,
+  showClub = true,
 }: PlayersTableProps) {
   return (
     <div className="players-table">
@@ -104,7 +107,10 @@ export default function PlayersTable({
             <tr key={player.understatId}>
               <td className="players-table__rank">{rank ?? "–"}</td>
               <td className="players-table__player">
-                <PlayerInfo player={player} />
+                <PlayerInfo
+                  player={player}
+                  detail={showClub ? undefined : null}
+                />
               </td>
               <td className="players-table__stat players-table__position players-table__cell--hide-wide players-table__cell--off-phone">
                 {playerPosition(player)?.code ?? "–"}
