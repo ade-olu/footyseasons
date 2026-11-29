@@ -1,0 +1,66 @@
+@use "@/styles/foundations" as *;
+
+// The cell's left padding is the gap before it (--sort-header-gap), so the badge
+// centres on the content, under the label
+.sort-header {
+  position: relative;
+
+  // Darker on hover and when sorted
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: rem(8) 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    @include press(0.96, color 0.15s);
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: -2px;
+      border-radius: $radius-8;
+    }
+  }
+
+  // Doubled, so it outweighs the tables' header colour
+  &#{&}--sorted {
+    color: $color-text-primary;
+  }
+
+  // On the header's bottom line, half over the first row
+  &__badge {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: calc(
+      var(--sort-header-gap, 0px) + (100% - var(--sort-header-gap, 0px)) / 2
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(20);
+    height: rem(20);
+    border: 1px solid $color-border-default;
+    border-radius: 50%;
+    background-color: $color-bg-surface;
+    color: $color-text-primary;
+    translate: -50% 50%;
+
+    svg {
+      width: rem(10);
+      height: rem(10);
+    }
+
+    &--reversed svg {
+      rotate: 180deg;
+    }
+  }
+}
