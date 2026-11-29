@@ -254,13 +254,16 @@
       align-items: flex-start;
       gap: rem(16);
       width: auto;
+      // One player tall, so a wrapped name hangs below and the photos stay
+      // evenly spaced
+      height: rem(88);
 
       &--goalkeeper {
         bottom: rem(16);
       }
 
       &--crowded {
-        gap: 0;
+        gap: rem(4);
       }
 
       // A line of 5: the 3 central players, and the wide pair on their own row
@@ -268,6 +271,7 @@
       &--packed {
         display: grid;
         grid-template-columns: repeat(3, rem(104));
+        height: auto;
         justify-content: center;
         gap: rem(26) rem(16);
 
@@ -296,6 +300,18 @@
     &__player {
       flex: 0 1 rem(104);
       width: auto;
+    }
+
+    // The surname alone, wrapping at a space or hyphen when it's too long
+    &__name {
+      display: block;
+      @include text(12, $wrap: relaxed);
+      text-align: center;
+      white-space: normal;
+    }
+
+    &__number {
+      display: none;
     }
   }
 }
