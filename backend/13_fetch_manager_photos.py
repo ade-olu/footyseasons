@@ -20,6 +20,11 @@ from common.leagues import ALL_SEASONS, LEAGUES
 CACHE_DIR = os.path.join("cache", "fotmob")
 PHOTO_URL = "https://images.fotmob.com/image_resources/playerimages/{}.png"
 
+# Managers the team pages' coach history leaves out (name -> FotMob id)
+MANAGER_FOTMOB_IDS = {
+    "Quique Setién": 687923,
+}
+
 
 def cached_fetch(path, url, params, pick):
     data = read_json(path)
@@ -30,9 +35,32 @@ def cached_fetch(path, url, params, pick):
     return data
 
 
+def plain(name):
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore")
+    return " ".join(ascii_name.decode().lower().replace("-", " ").split())
+
+
 def surname(name):
-    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    return plain.lower().split()[-1]
+    return plain(name).split()[-1]
+
+
+def search_coach(name):
+    # FotMob's search, kept only for a single coach with the same name
+    file_name = plain(name).replace(" ", "-") + ".json"
+    suggestions = cached_fetch(
+        os.path.join(CACHE_DIR, "search", file_name),
+        f"{fotmob.FOTMOB_URL}/search/suggest",
+        {"term": name, "lang": "en"},
+        lambda data: [
+            suggestion
+            for group in data
+            if group["title"]["key"] == "all"
+            for suggestion in group["suggestions"]
+            if suggestion.get("isCoach")
+        ],
+    )
+    found = [s for s in suggestions if plain(s["name"]) == plain(name)]
+    return int(found[0]["id"]) if len(found) == 1 else None
 
 
 def load_teams(cursor):
@@ -100,22 +128,36 @@ def main():
         else:
             unmatched.append(f"{name} ({season_label(year)}, club {club_id})")
 
+    links = {
+        name: counter.most_common(1)[0][0] for name, counter in ids.items()
+    }
+    links.update(MANAGER_FOTMOB_IDS)
+    cursor.execute("SELECT DISTINCT name FROM club_managers ORDER BY name")
+    not_found = []
+    for (name,) in cursor.fetchall():
+        if name not in links:
+            fotmob_id = search_coach(name)
+            if fotmob_id:
+                links[name] = fotmob_id
+            else:
+                not_found.append(name)
+
     cursor.execute("DELETE FROM manager_profiles")
     cursor.executemany(
         "INSERT INTO manager_profiles VALUES (?, ?, ?)",
         [
             (name, fotmob_id, PHOTO_URL.format(fotmob_id))
-            for name, counter in ids.items()
-            for fotmob_id in [counter.most_common(1)[0][0]]
+            for name, fotmob_id in links.items()
         ],
     )
     connection.commit()
     connection.close()
 
-    print(f"\nDone. {len(teams)} FotMob teams, {len(ids)} managers linked.")
-    print(f"{len(unmatched)} manager-seasons without a match:")
-    for line in unmatched[:30]:
-        print(f"  {line}")
+    print(f"\nDone. {len(teams)} FotMob teams, {len(links)} managers linked.")
+    print(f"{len(unmatched)} manager-seasons not in FotMob's coach history.")
+    print(f"{len(not_found)} managers not found (add to MANAGER_FOTMOB_IDS):")
+    for name in not_found:
+        print(f"  {name}")
 
 
 if __name__ == "__main__":
