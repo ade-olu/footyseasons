@@ -1,0 +1,193 @@
+@use "@/styles/foundations" as *;
+
+// Edge to edge, like the players table; columns hide by the table's own width
+.squad-profile-table {
+  min-width: 0;
+  overflow-x: auto;
+  container-type: inline-size;
+  --sort-header-gap: #{rem(16)};
+  @include data-table-cells;
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  // Player, position and country take shares, and shirt, age, height and
+  // value spread evenly over the rest; widths include the 16px gap
+  &__col-player {
+    width: 32%;
+  }
+
+  &__col-position {
+    width: 16%;
+  }
+
+  &__col-country {
+    width: 17%;
+  }
+
+  &__col-end {
+    width: rem(16);
+  }
+
+  th,
+  td {
+    padding: 0 0 0 rem(16);
+  }
+
+  td#{&}__position {
+    color: $color-text-secondary;
+  }
+
+  // First, in line with the title, as on FotMob
+  th#{&}__player,
+  td#{&}__player {
+    padding: rem(16) 0 rem(16) rem(24);
+    text-align: left;
+  }
+
+  // Phones only: before the name, a space apart, as on FotMob
+  &__shirt-number {
+    display: none;
+    flex-shrink: 0;
+    margin-right: rem(4);
+    font-weight: 400;
+    color: $color-text-secondary;
+  }
+
+  &__country {
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+    min-width: 0;
+  }
+
+  // A left-aligned block as wide as the widest on the page, centred in the
+  // cell, so the flags line up under the header
+  td#{&}__country-cell &__country {
+    width: var(--country-width, max-content);
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  &__country-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // A 1px ring drawn inside the edge, so the flag stays its size
+  &__flag {
+    flex-shrink: 0;
+    width: rem(16);
+    height: rem(16);
+    border-radius: 50%;
+    outline: 1px solid $color-border-default;
+    outline-offset: -1px;
+  }
+
+  &__phone {
+    display: none;
+  }
+
+  // Under the name: only on phones, where the country column goes
+  .player-info__club {
+    display: none;
+  }
+
+  @include tablet-up {
+    @include container-up-to(rem(759)) {
+      &__hide-medium {
+        display: none;
+      }
+
+      // Narrow tables: position and country keep room for their text
+      &__col-player {
+        width: 32%;
+      }
+
+      &__col-position {
+        width: 18%;
+      }
+
+      &__col-country {
+        width: 20%;
+      }
+    }
+  }
+
+  // Phones: player with the shirt number before the name and the country under
+  // it, Pos, Age and Value, with 8px gaps
+  @include below-tablet {
+    --sort-header-gap: #{rem(8)};
+
+    &__off-phone {
+      display: none;
+    }
+
+    &__wide {
+      display: none;
+    }
+
+    &__phone {
+      display: inline;
+    }
+
+    &__col-player {
+      width: auto;
+    }
+
+    &__col-position {
+      width: rem(52);
+    }
+
+    &__col-age {
+      width: rem(40);
+    }
+
+    &__col-value {
+      width: rem(56);
+    }
+
+    th,
+    td {
+      padding-left: rem(8);
+    }
+
+    th#{&}__player,
+    td#{&}__player {
+      padding-left: rem(16);
+    }
+
+    &__shirt-number {
+      display: block;
+    }
+
+    .player-info {
+      gap: rem(12);
+    }
+
+    .player-info__club {
+      display: flex;
+    }
+
+    .player-info__club &__country {
+      gap: rem(4);
+    }
+
+    .player-info__club &__flag {
+      width: rem(12);
+      height: rem(12);
+    }
+  }
+
+  // Phones under 375px: photo closer to the name, so the name has more room
+  @include container-up-to(rem(340)) {
+    .player-info {
+      gap: rem(8);
+    }
+  }
+}
