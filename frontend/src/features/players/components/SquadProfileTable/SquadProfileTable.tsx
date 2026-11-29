@@ -56,7 +56,7 @@ function ProfileHeader({
 // Positions shown, most starts first; the rest are in the hover text
 const SHOWN_POSITIONS = 3;
 
-// Feet and inches to the nearest inch, as on FotMob: 186cm is "6'1""
+// Feet and inches to the nearest inch: 186cm is "6'1""
 function formatHeight(heightCm: number) {
   const inches = Math.round(heightCm / 2.54);
   return `${Math.floor(inches / 12)}'${inches % 12}"`;

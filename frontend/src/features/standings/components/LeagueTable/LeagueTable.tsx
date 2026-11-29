@@ -76,7 +76,7 @@ export default function LeagueTable({ league, season }: LeagueTableProps) {
 
   const leagueName = getLeagueName(league);
 
-  // Overall, home or away rows; zones follow each table's own positions (as on FotMob)
+  // Overall, home or away rows; zones follow each table's own positions
   const rows = !data
     ? []
     : matchFilter === "overall"

@@ -280,7 +280,7 @@ router.get("/:code/players", (req, res) => {
     )
     .all(season.seasonId);
 
-  // FotMob's defending and goalkeeping stats start in 2016/17
+  // Defending and goalkeeping stats start in 2016/17
   const hasDefensiveStats = Boolean(
     db
       .prepare("SELECT 1 FROM fotmob_player_stats WHERE season_id = ? LIMIT 1")

@@ -204,7 +204,7 @@ router.get("/:id/lineup", (req, res) => {
 
   const xi = pickMostUsedXI(shapes, starts);
 
-  // Two Understat ids can share a Transfermarkt id, so I take the first
+  // Two Understat ids can share one linked player, so I take the first
   const getPlayer = db.prepare(
     `
     SELECT
@@ -322,7 +322,7 @@ router.get("/:id/squad", (req, res) => {
     )
     .all(clubId, season.seasonId)
     .map(({ transfermarktId, subPosition, dateOfBirth, ...player }) => {
-      // Positions started in, else Transfermarkt's main one
+      // Positions started in, else the player's main one
       const played = starts.get(transfermarktId) ?? [];
       return {
         ...player,

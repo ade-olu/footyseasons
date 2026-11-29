@@ -228,7 +228,7 @@ export function columnClass(
 }
 
 // Stat groups: the table's columns and default sort; defence and goalkeeping
-// come from FotMob (2016/17 onwards)
+// start in 2016/17
 export type StatGroup = "general" | "defence" | "goalkeeping";
 
 export const STAT_GROUPS: {

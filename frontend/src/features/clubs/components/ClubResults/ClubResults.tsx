@@ -124,7 +124,7 @@ export default function ClubResults({
 
   const matches = clubMatches(data.matches, clubId, venue);
 
-  // In date order, as on FotMob: pages fill from the start of the season, so
+  // In date order: pages fill from the start of the season, so
   // the newest page holds what's left ("37–38 of 38") with the latest match at
   // the bottom, and the left arrow goes back
   const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));

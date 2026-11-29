@@ -2,7 +2,7 @@ import { getCountry } from "@/features/players/data/countries";
 import type { Player, SquadPlayer } from "@/types/api"; // Types for API responses
 
 // One row of the squad's Profile table: the player and their profile (missing
-// without a Transfermarkt link)
+// when the player isn't linked)
 export type SquadProfileRow = {
   player: Player;
   profile: SquadPlayer | undefined;

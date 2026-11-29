@@ -34,7 +34,7 @@ type Board = {
 
 type View = "attack" | "defence";
 
-// Defending stats come from FotMob, so a player without them counts 0
+// A player without defending stats counts 0
 const BOARDS: Record<View, Board[]> = {
   attack: [
     { key: "goals", label: "Top Scorer", stat: (player) => player.goals },

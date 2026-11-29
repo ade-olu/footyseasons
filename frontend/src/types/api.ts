@@ -118,7 +118,7 @@ export type ClubLineupResponse = {
   managers: ClubManager[]; // In the order they served
 };
 
-// One player's profile in a club's squad; null without a Transfermarkt link
+// One player's profile in a club's squad; null when the player isn't linked
 export type SquadPlayer = {
   understatId: number;
   shirtNumber: number | null;
@@ -185,7 +185,7 @@ export type UnplayedMatch = MatchDetails & {
 
 type MatchDetails = {
   matchId: number;
-  matchday: number; // Round; FotMob's for 2014-2022 matches
+  matchday: number; // Round
   utcDate: string;
   homeClubName: string;
   homeClubDisplayName: string;
@@ -225,8 +225,8 @@ export type Player = {
   keyPasses: number;
   yellowCards: number;
   photoUrl: string | null; // Null when there's no photo
-  mainPosition: "FW" | "MF" | "DF" | "GK" | null; // Transfermarkt's; null without a match
-  // FotMob's season totals from 2016/17, null when FotMob doesn't list the player
+  mainPosition: "FW" | "MF" | "DF" | "GK" | null; // null without a match
+  // Season totals from 2016/17, null when the player isn't listed
   defensiveActions: number | null; // Tackles, interceptions, clearances, blocks and recoveries
   tackles: number | null;
   interceptions: number | null;

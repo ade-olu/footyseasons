@@ -1,6 +1,6 @@
 import type { Player, PlayerClub } from "@/types/api"; // Types for API responses
 
-// Position groups: Transfermarkt's main position (code), or the first letter of
+// Position groups: the player's main position (code), or the first letter of
 // Understat's codes ("F S", "D M S", "GK") without one
 export type Position = "forwards" | "midfielders" | "defenders" | "goalkeepers";
 

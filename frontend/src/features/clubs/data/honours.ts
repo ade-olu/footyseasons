@@ -24,7 +24,7 @@ export type Honour = {
   logo?: string; // The trophy when there's none
 };
 
-// Trophies in FotMob's order: league titles, domestic cups, European and
+// Trophies in order: league titles, domestic cups, European and
 // world competitions (a club only has its own country's)
 export const TROPHIES: Honour[] = [
   { key: "premier_league", name: "Premier League", logo: leagueLogo("PL") },

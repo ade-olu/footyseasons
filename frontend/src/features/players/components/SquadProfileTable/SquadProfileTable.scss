@@ -41,14 +41,14 @@
     color: $color-text-secondary;
   }
 
-  // First, in line with the title, as on FotMob
+  // First, in line with the title
   th#{&}__player,
   td#{&}__player {
     padding: rem(16) 0 rem(16) rem(24);
     text-align: left;
   }
 
-  // Phones only: before the name, a space apart, as on FotMob
+  // Phones only: before the name, a space apart
   &__shirt-number {
     display: none;
     flex-shrink: 0;

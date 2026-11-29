@@ -4,8 +4,8 @@ const FLAGS = import.meta.glob<string>(
   { eager: true, query: "?no-inline", import: "default" },
 );
 
-// Transfermarkt's country names -> flag-icons code, and a name to show where
-// Transfermarkt's differs
+// Country names in the data -> flag-icons code, and a name to show where the
+// data's is odd
 const COUNTRIES: Record<string, { code: string; name?: string }> = {
   Afghanistan: { code: "af" },
   Albania: { code: "al" },

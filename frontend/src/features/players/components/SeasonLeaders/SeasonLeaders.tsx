@@ -52,7 +52,7 @@ const LEADER_GROUPS: { value: LeaderGroup; label: string }[] = [
   { value: "goalkeeping", label: "Goalkeeping" },
 ];
 
-// Six cards per group; defence and goalkeeping come from FotMob (2016/17 onwards)
+// Six cards per group; defence and goalkeeping start in 2016/17
 const LEADER_STATS: Record<LeaderGroup, LeaderStat[]> = {
   attack: [
     {
