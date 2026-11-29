@@ -1,0 +1,110 @@
+@use "@/styles/foundations" as *;
+
+// The table runs edge to edge, so only the header and footer get side padding
+.club-squad {
+  padding: rem(24) 0 0;
+
+  // Title and description beside the view toggle, as in Top players
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: rem(48);
+    padding: 0 rem(24);
+
+    > .section-header {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @include below-tablet {
+      padding: 0 rem(16);
+    }
+  }
+
+  &__view-toggle {
+    flex-shrink: 0;
+    width: rem(398);
+
+    @include below-tablet {
+      display: none;
+    }
+  }
+
+  // Phones only: the view dropdown under the title
+  &__controls {
+    display: none;
+
+    @include below-tablet {
+      display: block;
+      padding: 0 rem(16);
+    }
+  }
+
+  &__view-dropdown {
+    width: 100%;
+  }
+
+  // The stat key hides with the table's columns, so it needs the same width
+  &__results {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+
+    @include below-tablet {
+      margin-top: rem(8);
+    }
+  }
+
+  // Count on the left, pager on the right
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+    padding: rem(16) rem(24);
+
+    @include below-tablet {
+      padding: rem(16);
+    }
+  }
+
+  &__count {
+    @include text(14);
+    color: $color-text-secondary;
+  }
+
+  // "1–10 of 25" on phones
+  &__count-long {
+    @include below-tablet {
+      display: none;
+    }
+  }
+
+  // Under a line, like the stat key; not on phones
+  &__note {
+    padding: rem(24);
+    border-top: 1px solid $color-border-default;
+    @include text(12, $wrap: relaxed);
+    color: $color-text-secondary;
+
+    @include below-tablet {
+      display: none;
+    }
+  }
+
+  &__abbreviation {
+    margin-right: rem(8);
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__status {
+    padding: 0 rem(24) rem(24);
+    @include text(14, $wrap: relaxed);
+    color: $color-text-secondary;
+
+    @include below-tablet {
+      padding: 0 rem(16) rem(24);
+    }
+  }
+}

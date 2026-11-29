@@ -13,6 +13,7 @@ import HomeAndAway from "@/features/clubs/components/HomeAndAway/HomeAndAway";
 import MostUsedXI from "@/features/clubs/components/MostUsedXI/MostUsedXI";
 import PositionChart from "@/features/clubs/components/PositionChart/PositionChart";
 import SeasonBySeason from "@/features/clubs/components/SeasonBySeason/SeasonBySeason";
+import ClubSquad from "@/features/players/components/ClubSquad/ClubSquad";
 import {
   CLUB_TABS,
   clubPath,
@@ -151,6 +152,16 @@ export default function ClubPage({ league, season }: ClubPageProps) {
       {isInSeason && club.data && (
         <MostUsedXI
           className={onTab("squad")}
+          season={season}
+          clubId={clubId}
+          clubName={club.data.club.displayName}
+        />
+      )}
+      {/* Every player's stats or profile */}
+      {isInSeason && club.data && (
+        <ClubSquad
+          className={onTab("squad")}
+          league={league}
           season={season}
           clubId={clubId}
           clubName={club.data.club.displayName}
