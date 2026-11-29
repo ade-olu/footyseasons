@@ -3,17 +3,20 @@ import FittedName from "@/components/ui/FittedName/FittedName";
 import PlayerPhoto from "@/components/ui/PlayerPhoto/PlayerPhoto";
 import { getTableName } from "@/data/tableNames";
 import { currentClub } from "@/features/players/utils/playerStats";
+import type { ReactNode } from "react";
 import type { Player } from "@/types/api"; // Types for API responses
 import { cx } from "@/utils/cx";
 import { shortPlayerNames } from "@/utils/playerNames";
 import "./PlayerInfo.scss";
 
-// Props for the PlayerInfo component: the player, a larger size for a leader
-// and light text for dark backgrounds
+// Props for the PlayerInfo component: the player, a larger size for a leader,
+// light text for dark backgrounds, and a line to show under the name instead of
+// the club (null for none)
 type PlayerInfoProps = {
   player: Player;
   size?: "small" | "large";
   onDark?: boolean;
+  detail?: ReactNode;
 };
 
 // Photo, name ("B. Fernandes" when the full one doesn't fit) and current club
@@ -21,8 +24,9 @@ export default function PlayerInfo({
   player,
   size = "small",
   onDark = false,
+  detail,
 }: PlayerInfoProps) {
-  const club = currentClub(player);
+  const club = detail === undefined ? currentClub(player) : undefined;
 
   return (
     <div
@@ -42,6 +46,7 @@ export default function PlayerInfo({
           name={player.playerName}
           shortNames={shortPlayerNames(player)}
         />
+        {detail && <p className="player-info__club">{detail}</p>}
         {club && (
           <p className="player-info__club">
             <ClubCrest
