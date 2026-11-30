@@ -1,0 +1,63 @@
+@use "@/styles/foundations" as *;
+
+// The shimmer's highlight on light surfaces
+$highlight: rgba($color-bg-surface, 0.6);
+
+.skeleton {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: var(--skeleton-color, #{$color-bg-skeleton});
+  // Held back 150ms, so a fast load never flashes one
+  opacity: 0;
+  animation: skeleton-show 0s 150ms forwards;
+
+  // One highlight fixed to the screen sweeps across, so every skeleton on the
+  // page shimmers together
+  @include motion-allowed {
+    background-image: linear-gradient(
+      100deg,
+      transparent 35%,
+      var(--skeleton-highlight, #{$highlight}) 50%,
+      transparent 65%
+    );
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100vw 100vh;
+    animation:
+      skeleton-show 0s 150ms forwards,
+      skeleton-shimmer 2s linear infinite;
+  }
+
+  // 0.75 of the font size tall, like the text it stands for
+  &--text {
+    width: 6em;
+    max-width: 100%;
+    height: 0.75em;
+    border-radius: $radius-full;
+  }
+
+  &--circle {
+    border-radius: 50%;
+  }
+
+  &--block {
+    display: block;
+    border-radius: $radius-8;
+  }
+}
+
+@keyframes skeleton-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: -100vw 0;
+  }
+
+  to {
+    background-position: 100vw 0;
+  }
+}

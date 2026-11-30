@@ -1,0 +1,7 @@
+@use "colors" as *;
+
+// Skeletons on a dark panel (banners, award and leader cards)
+@mixin skeleton-on-dark {
+  --skeleton-color: #{$color-bg-skeleton-inverse};
+  --skeleton-highlight: #{rgba($color-text-inverse, 0.1)};
+}
