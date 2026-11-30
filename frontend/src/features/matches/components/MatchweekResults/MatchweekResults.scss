@@ -38,6 +38,17 @@
     }
   }
 
+  // The picker's size while the rounds load
+  &__picker-skeleton {
+    width: rem(318);
+    height: rem(52);
+    border-radius: $radius-12;
+
+    @include below-tablet {
+      width: 100%;
+    }
+  }
+
   &__round-stats {
     @include tablet-up {
       display: none;

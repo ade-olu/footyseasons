@@ -1,6 +1,7 @@
 import { ChevronRight as ArrowRightIcon } from "reicon-react";
 import { useSeasonData } from "@/api/seasonData";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { best, isFinished, margin, totalGoals } from "@/utils/match";
 import { countLabel } from "@/utils/plural";
@@ -37,9 +38,46 @@ export default function MatchOfTheSeason({
     ? best(data.matches.filter(isFinished), totalGoals, (m) => -margin(m))
     : undefined;
 
+  if (!data && !isError) {
+    return (
+      <section className="match-of-the-season" aria-busy="true">
+        <div className="match-of-the-season__body">
+          <h2 className="match-of-the-season__eyebrow">Match of the Season</h2>
+          <div className="match-of-the-season__match">
+            <p className="match-of-the-season__score">
+              <Skeleton
+                shape="circle"
+                className="match-of-the-season__crest"
+              />
+              <Skeleton width="2.5em" />
+              <Skeleton
+                shape="circle"
+                className="match-of-the-season__crest"
+              />
+            </p>
+            <p className="match-of-the-season__clubs">
+              <Skeleton width="14em" />
+            </p>
+            <p className="match-of-the-season__description">
+              <Skeleton width="100%" />
+              <Skeleton width="60%" />
+            </p>
+          </div>
+        </div>
+        <footer className="match-of-the-season__footer">
+          <p className="match-of-the-season__date">
+            <Skeleton width="7em" />
+          </p>
+          <Skeleton width="7em" />
+        </footer>
+      </section>
+    );
+  }
+
   if (!data || !match) {
-    let status = "No matches played yet.";
-    if (!data) status = isError ? "Couldn't load the matches." : "Loading…";
+    const status = data
+      ? "No matches played yet."
+      : "Couldn't load the matches.";
 
     return (
       <section className="match-of-the-season">

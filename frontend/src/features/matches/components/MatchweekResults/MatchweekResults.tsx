@@ -1,7 +1,8 @@
 import { useSeasonData } from "@/api/seasonData";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
-import MatchRow from "@/components/ui/MatchRow/MatchRow";
+import MatchRow, { MatchRowSkeleton } from "@/components/ui/MatchRow/MatchRow";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import MatchweekPicker from "@/features/matches/components/MatchweekPicker/MatchweekPicker";
 import RoundStats from "@/features/matches/components/RoundStats/RoundStats";
 import { groupByDay } from "@/features/matches/utils/matchDays";
@@ -28,15 +29,46 @@ export default function MatchweekResults({
   const { data, isError } = useSeasonData(league, season);
   const leagueName = getLeagueName(league);
 
-  if (!data || matchweek === undefined) {
+  if (isError) {
     return (
       <SectionCard className="matchweek-results">
         <div className="matchweek-results__header">
           <SectionHeader title="Results" />
         </div>
-        <p className="matchweek-results__status">
-          {isError ? "Couldn't load the matches." : "Loading…"}
-        </p>
+        <p className="matchweek-results__status">Couldn't load the matches.</p>
+      </SectionCard>
+    );
+  }
+
+  if (!data || matchweek === undefined) {
+    return (
+      <SectionCard className="matchweek-results">
+        <div className="matchweek-results__header">
+          <SectionHeader
+            title="Results"
+            description={<Skeleton width="20em" />}
+          />
+          <div className="matchweek-results__round">
+            <Skeleton
+              shape="block"
+              className="matchweek-results__picker-skeleton"
+            />
+          </div>
+        </div>
+        <div className="matchweek-results__days" aria-busy="true">
+          <section className="matchweek-results__day">
+            <p className="matchweek-results__date">
+              <Skeleton width="10em" />
+            </p>
+            <ul className="matchweek-results__list">
+              {Array.from({ length: 10 }, (_, index) => (
+                <li className="matchweek-results__item" key={index}>
+                  <MatchRowSkeleton />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </SectionCard>
     );
   }

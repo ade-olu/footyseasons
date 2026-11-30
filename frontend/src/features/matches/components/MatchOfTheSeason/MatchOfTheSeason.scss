@@ -9,6 +9,7 @@
   box-shadow: $shadow-resting;
   color: $color-text-inverse;
   overflow: hidden; // Keeps the footer inside the rounded corners
+  @include skeleton-on-dark;
 
   &__body {
     display: flex;

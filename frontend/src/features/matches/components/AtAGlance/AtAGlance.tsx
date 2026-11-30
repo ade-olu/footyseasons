@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import { useSeasonData } from "@/api/seasonData";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getRoundStats } from "@/features/matches/utils/matchStats";
 import type { LeagueCode } from "@/data/leagues";
 import "./AtAGlance.scss";
@@ -31,12 +33,18 @@ export default function AtAGlance({
 }: AtAGlanceProps) {
   const { data, isError } = useSeasonData(league, season);
 
-  let description = isError ? "Couldn't load the matches." : "Loading…";
-  let tiles = [
-    { label: "Goals", value: "–" },
-    { label: "Home Wins", value: "–" },
-    { label: "Draws", value: "–" },
-    { label: "Away Wins", value: "–" },
+  // Skeletons while loading, dashes on error
+  const empty = isError ? "–" : <Skeleton width="1.2em" />;
+  let description: ReactNode = isError ? (
+    "Couldn't load the matches."
+  ) : (
+    <Skeleton width="16em" />
+  );
+  let tiles: { label: string; value: ReactNode }[] = [
+    { label: "Goals", value: empty },
+    { label: "Home Wins", value: empty },
+    { label: "Draws", value: empty },
+    { label: "Away Wins", value: empty },
   ];
 
   if (data && matchweek !== undefined) {

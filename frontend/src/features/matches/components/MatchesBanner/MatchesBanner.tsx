@@ -1,5 +1,6 @@
 import { useSeasonData, type SeasonData } from "@/api/seasonData";
 import PageBanner from "@/components/ui/PageBanner/PageBanner";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { isPlayed } from "@/utils/match";
 import { plural } from "@/utils/plural";
@@ -83,7 +84,30 @@ export default function MatchesBanner({ league, season }: MatchesBannerProps) {
       isError={isError}
       isLoading={!content && !isError}
     >
-
+      {!content && !isError && (
+        <div
+          className="matches-banner__split"
+          style={{ gridTemplateColumns: "1fr 1fr 1fr" }}
+        >
+          {["home", "draw", "away"].map((side) => (
+            <p key={side} className="matches-banner__share">
+              <span className="matches-banner__percent">
+                <Skeleton width="1.8em" />
+              </span>
+              <span className="matches-banner__count">
+                <Skeleton width="6em" />
+              </span>
+            </p>
+          ))}
+          {["home", "draw", "away"].map((side) => (
+            <Skeleton
+              key={side}
+              shape="block"
+              className="matches-banner__bar"
+            />
+          ))}
+        </div>
+      )}
       {/* Each column is as wide as its share, with its bar below */}
       {content && played > 0 && (
         <div
