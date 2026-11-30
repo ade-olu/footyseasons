@@ -71,6 +71,12 @@
     object-fit: contain;
   }
 
+  &__crest-skeleton {
+    flex-shrink: 0;
+    width: rem(16);
+    height: rem(16);
+  }
+
   // A leader: bigger photo and name
   &--large {
     .player-info__photo {

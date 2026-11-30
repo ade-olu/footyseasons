@@ -38,6 +38,7 @@
     padding: rem(16);
     border-radius: $radius-12;
     background-color: $color-bg-inverse;
+    @include skeleton-on-dark;
   }
 
   &__leader-value {

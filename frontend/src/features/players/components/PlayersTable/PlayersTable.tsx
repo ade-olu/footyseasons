@@ -1,4 +1,7 @@
-import PlayerInfo from "@/features/players/components/PlayerInfo/PlayerInfo";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import PlayerInfo, {
+  PlayerInfoSkeleton,
+} from "@/features/players/components/PlayerInfo/PlayerInfo";
 import SortHeader from "@/features/players/components/SortHeader/SortHeader";
 import {
   columnClass,
@@ -27,7 +30,11 @@ type PlayersTableProps = {
   onSort: (column: PlayerColumn) => void;
   phoneColumns: PlayerColumn[];
   showClub?: boolean;
+  isLoading?: boolean; // 10 skeleton rows instead of players
 };
+
+// Player name skeleton widths, varied like real names
+const NAME_WIDTHS = ["8em", "6em", "9em", "7em", "10em"];
 
 // The player's value as shown, "–" when not recorded
 function formatValue(column: PlayerColumnDefinition, player: Player) {
@@ -44,6 +51,7 @@ export default function PlayersTable({
   onSort,
   phoneColumns,
   showClub = true,
+  isLoading = false,
 }: PlayersTableProps) {
   return (
     <div className="players-table">
@@ -91,7 +99,33 @@ export default function PlayersTable({
             <th aria-hidden />
           </tr>
         </thead>
-        <tbody>
+        <tbody aria-busy={isLoading}>
+          {isLoading &&
+            Array.from({ length: 10 }, (_, index) => (
+              <tr key={index}>
+                <td className="players-table__rank">
+                  <Skeleton width="1.2em" />
+                </td>
+                <td className="players-table__player">
+                  <PlayerInfoSkeleton
+                    nameWidth={NAME_WIDTHS[index % NAME_WIDTHS.length]}
+                    showClub={showClub}
+                  />
+                </td>
+                <td className="players-table__stat players-table__cell--hide-wide players-table__cell--off-phone">
+                  <Skeleton width="1.2em" />
+                </td>
+                {columns.map((column) => (
+                  <td
+                    key={column.key}
+                    className={`players-table__stat${columnClass(column, sort, phoneColumns)}`}
+                  >
+                    <Skeleton width="1.2em" />
+                  </td>
+                ))}
+                <td aria-hidden />
+              </tr>
+            ))}
           {rows.map(({ player, rank }) => (
             <tr key={player.understatId}>
               <td className="players-table__rank">{rank ?? "–"}</td>

@@ -1,5 +1,8 @@
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
-import PlayerInfo from "@/features/players/components/PlayerInfo/PlayerInfo";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import PlayerInfo, {
+  PlayerInfoSkeleton,
+} from "@/features/players/components/PlayerInfo/PlayerInfo";
 import type { Player } from "@/types/api"; // Types for API responses
 import "./LeaderCard.scss";
 
@@ -9,6 +12,9 @@ export type Leader = {
   rank: number;
   value: string;
 };
+
+// Runners-up name skeleton widths, varied like real names
+const RUNNER_UP_NAMES = ["7em", "9em", "6em", "8em"];
 
 // Props for the LeaderCard component: the stat's title and description, and the
 // top players in order (undefined while loading)
@@ -49,10 +55,28 @@ export default function LeaderCard({
             ),
           )}
         </ol>
+      ) : isError ? (
+        <p className="leader-card__status">Couldn't load the players.</p>
       ) : (
-        <p className="leader-card__status">
-          {isError ? "Couldn't load the players." : "Loading…"}
-        </p>
+        <ol className="leader-card__list" aria-busy="true">
+          <li className="leader-card__leader">
+            <PlayerInfoSkeleton size="large" onDark nameWidth="8em" />
+            <span className="leader-card__leader-value">
+              <Skeleton width="1.2em" />
+            </span>
+          </li>
+          {RUNNER_UP_NAMES.map((nameWidth) => (
+            <li className="leader-card__row" key={nameWidth}>
+              <span className="leader-card__rank">
+                <Skeleton width="0.8em" />
+              </span>
+              <PlayerInfoSkeleton nameWidth={nameWidth} />
+              <span className="leader-card__value">
+                <Skeleton width="1.2em" />
+              </span>
+            </li>
+          ))}
+        </ol>
       )}
     </SectionCard>
   );

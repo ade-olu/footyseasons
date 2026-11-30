@@ -285,10 +285,20 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
             showNotRecorded={group.value !== "general"}
           />
         </div>
+      ) : isError ? (
+        <p className="all-players__status">Couldn't load the players.</p>
       ) : (
-        <p className="all-players__status">
-          {isError ? "Couldn't load the players." : "Loading…"}
-        </p>
+        <div className="all-players__results">
+          <PlayersTable
+            rows={[]}
+            columns={columns}
+            sort={sort}
+            reversed={reversed}
+            onSort={sortBy}
+            phoneColumns={view.columns}
+            isLoading
+          />
+        </div>
       )}
     </SectionCard>
   );

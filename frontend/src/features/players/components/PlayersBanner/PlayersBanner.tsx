@@ -3,6 +3,7 @@ import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import PlayerPhoto from "@/components/ui/PlayerPhoto/PlayerPhoto";
 import PageBanner from "@/components/ui/PageBanner/PageBanner";
 import Podium from "@/components/ui/Podium/Podium";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import {
   currentClub,
@@ -73,6 +74,18 @@ export default function PlayersBanner({ league, season }: PlayersBannerProps) {
     >
       {podium.length > 0 && (
         <Podium label="Top 3 for goals plus assists" steps={podium} />
+      )}
+      {!data && !isError && (
+        <Podium
+          label="Top 3 for goals plus assists"
+          steps={[1, 2, 3].map((place) => ({
+            id: place,
+            media: (
+              <Skeleton shape="circle" className="players-banner__photo" />
+            ),
+            stat: <Skeleton width="4em" />,
+          }))}
+        />
       )}
     </PageBanner>
   );
