@@ -181,6 +181,12 @@ $compact-top: rem(400);
     color: $color-text-primary;
   }
 
+  &__form-skeleton {
+    flex-shrink: 0;
+    width: rem(24);
+    height: rem(24);
+  }
+
   &__form {
     gap: rem(4);
 

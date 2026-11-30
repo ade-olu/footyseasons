@@ -3,6 +3,7 @@ import { ChevronRight as ChevronIcon } from "reicon-react";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import FittedName from "@/components/ui/FittedName/FittedName";
 import FormBadges from "@/components/ui/FormBadges/FormBadges";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import {
   ordinal,
   type DirectoryClub,
@@ -18,6 +19,47 @@ type ClubCardProps = DirectoryClub & {
   name: string;
   to: string;
 };
+
+// The card in skeletons while the clubs load
+export function ClubCardSkeleton({ nameWidth }: { nameWidth: string }) {
+  return (
+    <article className="club-card" aria-hidden="true">
+      <div className="club-card__top">
+        <Skeleton shape="circle" className="club-card__crest" />
+        <div className="club-card__top-right">
+          <ChevronIcon className="club-card__chevron" />
+        </div>
+      </div>
+      <div className="club-card__info">
+        <p className="club-card__name">
+          <Skeleton width={nameWidth} />
+        </p>
+        <p className="club-card__seasons">
+          <Skeleton width="7em" />
+        </p>
+      </div>
+      <dl className="club-card__stats">
+        {["Finish", "Points"].map((label) => (
+          <div key={label} className="club-card__stat">
+            <dt className="club-card__stat-label">{label}</dt>
+            <dd className="club-card__stat-value">
+              <Skeleton width="1.5em" />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <span className="form-badges club-card__form">
+        {[1, 2, 3, 4, 5].map((badge) => (
+          <Skeleton
+            key={badge}
+            shape="circle"
+            className="club-card__form-skeleton"
+          />
+        ))}
+      </span>
+    </article>
+  );
+}
 
 // A club in the directory: crest, tag, name, seasons, finish, points and form
 export default function ClubCard({

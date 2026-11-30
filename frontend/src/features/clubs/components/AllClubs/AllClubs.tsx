@@ -3,7 +3,9 @@ import SearchBox from "@/components/ui/SearchBox/SearchBox";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import type { LeagueCode } from "@/data/leagues";
 import { getTableName } from "@/data/tableNames";
-import ClubCard from "@/features/clubs/components/ClubCard/ClubCard";
+import ClubCard, {
+  ClubCardSkeleton,
+} from "@/features/clubs/components/ClubCard/ClubCard";
 import { useClubDirectory } from "@/features/clubs/hooks/useClubDirectory";
 import { useIsPhone } from "@/features/clubs/hooks/useIsPhone";
 import { clubPath } from "@/features/clubs/utils/clubPage";
@@ -15,6 +17,9 @@ type AllClubsProps = {
   league: LeagueCode;
   season: number;
 };
+
+// Club name skeleton widths, varied like real names
+const NAME_WIDTHS = ["7em", "5em", "9em", "6em"];
 
 // Every club in the season, A to Z by the name shown, with a search box
 export default function AllClubs({ league, season }: AllClubsProps) {
@@ -68,10 +73,18 @@ export default function AllClubs({ league, season }: AllClubsProps) {
             No clubs match.
           </p>
         )
-      ) : (
-        <p className="all-clubs__status" role={isError ? "alert" : "status"}>
-          {isError ? "Couldn't load the clubs." : "Loading…"}
+      ) : isError ? (
+        <p className="all-clubs__status" role="alert">
+          Couldn't load the clubs.
         </p>
+      ) : (
+        <ul className="all-clubs__grid">
+          {Array.from({ length: 20 }, (_, index) => (
+            <li key={index}>
+              <ClubCardSkeleton nameWidth={NAME_WIDTHS[index % 4]} />
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

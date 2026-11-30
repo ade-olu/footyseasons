@@ -1,4 +1,5 @@
 import PageBanner from "@/components/ui/PageBanner/PageBanner";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { useClubDirectory } from "@/features/clubs/hooks/useClubDirectory";
 import { EARLIEST_SEASON } from "@/hooks/useSelection";
@@ -39,7 +40,9 @@ export default function ClubsBanner({ league, season }: ClubsBannerProps) {
         {metrics.map(({ label, value }) => (
           <div key={label} className="clubs-banner__metric">
             <dt className="clubs-banner__metric-label">{label}</dt>
-            <dd className="clubs-banner__metric-value">{value ?? "–"}</dd>
+            <dd className="clubs-banner__metric-value">
+              {value ?? (data || isError ? "–" : <Skeleton width="1.2em" />)}
+            </dd>
           </div>
         ))}
       </dl>
