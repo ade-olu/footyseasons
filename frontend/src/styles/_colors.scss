@@ -23,7 +23,8 @@ $color-bg-glass: rgba(22, 32, 31, 0.5);
 $color-bg-glass-strong: rgba(22, 32, 31, 0.8);
 $color-bg-navbar-blur: rgba(239, 244, 243, 0.8);
 $color-bg-backdrop: rgba(11, 15, 14, 0.5);
-
+$color-bg-skeleton: rgba(11, 15, 14, 0.07); // Loading placeholders
+$color-bg-skeleton-inverse: rgba(255, 255, 255, 0.08); // On dark
 // Borders
 $color-border-default: #dadbdb;
 $color-border-inverse: #2a3c3b;
