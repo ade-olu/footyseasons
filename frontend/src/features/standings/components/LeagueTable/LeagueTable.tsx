@@ -137,10 +137,17 @@ export default function LeagueTable({ league, season }: LeagueTableProps) {
           animateOrder
           stickyHeader
         />
+      ) : isError ? (
+        <p className="league-table__status">Couldn't load the standings.</p>
       ) : (
-        <p className="league-table__status">
-          {isError ? "Couldn't load the standings." : "Loading…"}
-        </p>
+        <StandingsTable
+          standings={[]}
+          form={{}}
+          showGoals
+          view={view}
+          stickyHeader
+          isLoading
+        />
       )}
     </SectionCard>
   );

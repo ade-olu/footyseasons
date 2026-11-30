@@ -2,6 +2,7 @@ import { useSeasonData, type SeasonData } from "@/api/seasonData";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import PageBanner from "@/components/ui/PageBanner/PageBanner";
 import Podium from "@/components/ui/Podium/Podium";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import type { Standing } from "@/types/api"; // Types for API responses
 import { isPlayed } from "@/utils/match";
@@ -53,7 +54,21 @@ export default function StandingsBanner({
       isLoading={!content && !isError}
       podium
     >
-
+      {!content && !isError && (
+        <Podium
+          label="Top 3"
+          steps={[1, 2, 3].map((place) => ({
+            id: place,
+            media: (
+              <Skeleton
+                shape="circle"
+                className="standings-banner__crest-skeleton"
+              />
+            ),
+            stat: <Skeleton width="3em" />,
+          }))}
+        />
+      )}
       {content && (
         <Podium
           label="Top 3"

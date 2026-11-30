@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import FormBadges from "@/components/ui/FormBadges/FormBadges";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import {
   getTableZone,
   type TablePlaces,
@@ -27,7 +28,11 @@ type StandingsTableProps = {
   view?: TableView; // Phone columns; leave out to fit columns to the width
   animateOrder?: boolean; // Slides rows to their new place when the same clubs are re-ordered
   stickyHeader?: boolean; // Header row sticks under the navbar on phones
+  isLoading?: boolean; // Skeleton rows (limit, or 20) instead of standings
 };
+
+// Club name skeleton widths, varied like real names
+const NAME_WIDTHS = ["7em", "9em", "6em", "10em", "8em"];
 
 // Legend labels, in the order they're shown under the table
 // (modifier is the BEM class suffix for the row indicator and legend dot)
@@ -56,6 +61,62 @@ const ZONES: {
 ];
 
 const RELEGATION_ZONES: TableZone[] = ["relegationPlayoff", "relegation"];
+
+// A row of skeletons in the table's columns, while the standings load
+function SkeletonRow({
+  showGoals,
+  nameWidth,
+}: {
+  showGoals: boolean;
+  nameWidth: string;
+}) {
+  const stat = (modifier = "") => (
+    <td className={`standings-table__stat${modifier}`}>
+      <Skeleton width="1.2em" />
+    </td>
+  );
+
+  return (
+    <tr>
+      <td className="standings-table__position">
+        <Skeleton width="1.2em" />
+      </td>
+      <th scope="row" className="standings-table__club">
+        <span className="standings-table__club-inner">
+          <span className="standings-table__crest-slot">
+            <Skeleton shape="circle" className="standings-table__crest" />
+          </span>
+          <span className="standings-table__club-skeleton">
+            <Skeleton width={nameWidth} />
+          </span>
+        </span>
+      </th>
+      {stat()}
+      {stat(" standings-table__result")}
+      {stat(" standings-table__result")}
+      {stat(" standings-table__result")}
+      {showGoals && (
+        <>
+          {stat(" standings-table__goals")}
+          {stat(" standings-table__goals")}
+        </>
+      )}
+      {stat()}
+      {stat(" standings-table__points")}
+      <td className="standings-table__form">
+        <span className="form-badges standings-table__form-list">
+          {[1, 2, 3, 4, 5].map((badge) => (
+            <Skeleton
+              key={badge}
+              shape="circle"
+              className="standings-table__form-skeleton"
+            />
+          ))}
+        </span>
+      </td>
+    </tr>
+  );
+}
 
 // Fixed column widths, shared by the table and its floating header
 function TableColumns({ showGoals }: { showGoals: boolean }) {
@@ -146,6 +207,7 @@ export default function StandingsTable({
   view,
   animateOrder = false,
   stickyHeader = false,
+  isLoading = false,
 }: StandingsTableProps) {
   const rows = limit === undefined ? standings : standings.slice(0, limit);
 
@@ -258,7 +320,15 @@ export default function StandingsTable({
           <thead>
             <HeaderRow showGoals={showGoals} />
           </thead>
-          <tbody>
+          <tbody aria-busy={isLoading}>
+            {isLoading &&
+              Array.from({ length: limit ?? 20 }, (_, index) => (
+                <SkeletonRow
+                  key={index}
+                  showGoals={showGoals}
+                  nameWidth={NAME_WIDTHS[index % NAME_WIDTHS.length]}
+                />
+              ))}
             {rows.map((club, index) => {
               const position = club.position ?? index + 1;
               const zone = zoneOf(club, index);
@@ -344,7 +414,7 @@ export default function StandingsTable({
         </table>
       </div>
       {/* Legend only when the season's places are known */}
-      {places && (
+      {places && !isLoading && (
         <ul className="standings-table__legend">
           {legend.map(({ key, label, modifier }) => (
             <li key={key} className="standings-table__legend-item">

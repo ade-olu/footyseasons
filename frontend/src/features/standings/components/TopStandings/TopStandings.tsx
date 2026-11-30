@@ -45,10 +45,15 @@ export default function TopStandings({ league, season }: TopStandingsProps) {
           places={TABLE_PLACES[`${league}-${season}`]}
           limit={TOP_CLUBS}
         />
+      ) : isError ? (
+        <p className="top-standings__status">Couldn't load the standings.</p>
       ) : (
-        <p className="top-standings__status">
-          {isError ? "Couldn't load the standings." : "Loading…"}
-        </p>
+        <StandingsTable
+          standings={[]}
+          form={{}}
+          limit={TOP_CLUBS}
+          isLoading
+        />
       )}
     </SectionCard>
   );

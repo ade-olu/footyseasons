@@ -122,6 +122,17 @@ $standings-table-relegation-row-hover: color.mix(
     height: rem(24);
   }
 
+  &__club-skeleton {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__form-skeleton {
+    flex-shrink: 0;
+    width: rem(24);
+    height: rem(24);
+  }
+
   // Own element with min-width: 0 so the ellipsis works inside the flex row
   &__club-name {
     min-width: 0;

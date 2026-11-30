@@ -5,11 +5,16 @@
   min-height: rem(216); // Same height while loading
 
   .page-banner__description {
-    max-width: rem(440);
+    max-width: min(rem(440), 100%);
   }
 
   &__crest {
     width: auto;
+    height: rem(32);
+  }
+
+  &__crest-skeleton {
+    width: rem(32);
     height: rem(32);
   }
 }
