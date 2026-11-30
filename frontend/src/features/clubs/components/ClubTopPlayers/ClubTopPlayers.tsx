@@ -7,6 +7,7 @@ import PlayerPhoto from "@/components/ui/PlayerPhoto/PlayerPhoto";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { possessive } from "@/features/clubs/utils/clubPage";
 import { useSelection } from "@/hooks/useSelection";
@@ -16,12 +17,13 @@ import { shortPlayerNames } from "@/utils/playerNames";
 import "./ClubTopPlayers.scss";
 
 // Props for the ClubTopPlayers component: the selected league, season and
-// club, its name for the description, plus a class for its phone tab
+// club, its name for the description (a skeleton until it's known), plus a
+// class for its phone tab
 type ClubTopPlayersProps = {
   league: LeagueCode;
   season: number;
   clubId: number;
-  clubName: string;
+  clubName?: string;
   className?: string;
 };
 
@@ -156,6 +158,62 @@ function Leaderboard({
   );
 }
 
+// A board in skeletons, under its real label, while the players load
+function LeaderboardSkeleton({
+  board,
+  allPath,
+}: {
+  board: Board;
+  allPath: string;
+}) {
+  return (
+    <article className="club-top-players__board">
+      <div className="club-top-players__hero">
+        <div className="club-top-players__info">
+          <h3>
+            <FittedName
+              className="club-top-players__label"
+              name={board.label}
+              shortNames={board.shortLabel ? [board.shortLabel] : []}
+            />
+          </h3>
+          <p className="club-top-players__name">
+            <Skeleton width="8em" />
+          </p>
+          <p className="club-top-players__value">
+            <Skeleton width="1.2em" />
+          </p>
+        </div>
+        <Skeleton
+          shape="circle"
+          className="club-top-players__photo club-top-players__photo--large"
+        />
+      </div>
+      <ol className="club-top-players__rows" aria-hidden="true">
+        {["7em", "9em"].map((nameWidth) => (
+          <li key={nameWidth} className="club-top-players__row">
+            <Skeleton shape="circle" className="club-top-players__photo" />
+            <span className="club-top-players__row-name">
+              <Skeleton width={nameWidth} />
+            </span>
+            <span className="club-top-players__row-value">
+              <Skeleton width="1.2em" />
+            </span>
+          </li>
+        ))}
+      </ol>
+      <Link
+        className="club-top-players__all"
+        to={allPath}
+        aria-label={`View all players by ${board.key}`}
+      >
+        View all
+        <ArrowRightIcon className="club-top-players__all-icon" aria-hidden />
+      </Link>
+    </article>
+  );
+}
+
 // "Arsenal's leaders in goals, assists and chances created."
 function description(clubName: string, boards: Board[]) {
   const [first, second, third] = boards.map(({ key }) => key);
@@ -186,16 +244,25 @@ export default function ClubTopPlayers({
   const shown = hasDefence ? view : "attack";
   const boards = BOARDS[shown];
 
+  const isLoading = (!data || !clubName) && !isError;
   let status: string | null = null;
-  if (!data) status = isError ? "Couldn't load the players." : "Loading…";
-  else if (players.length === 0) status = "No player stats for this season.";
+  if (isError) status = "Couldn't load the players.";
+  else if (data && players.length === 0) {
+    status = "No player stats for this season.";
+  }
 
   return (
     <SectionCard className={cx("club-top-players", className)}>
       <div className="club-top-players__header">
         <SectionHeader
           title={TITLE}
-          description={status ?? description(clubName, boards)}
+          description={
+            isLoading ? (
+              <Skeleton width="22em" />
+            ) : (
+              (status ?? description(clubName ?? "", boards))
+            )
+          }
         />
         <SegmentedControl
           className="club-top-players__view"
@@ -211,7 +278,18 @@ export default function ClubTopPlayers({
           }}
         />
       </div>
-      {!status && (
+      {isLoading && (
+        <div className="club-top-players__boards" aria-busy="true">
+          {boards.map((board) => (
+            <LeaderboardSkeleton
+              key={board.key}
+              board={board}
+              allPath={pathTo("/player-stats")}
+            />
+          ))}
+        </div>
+      )}
+      {!isLoading && data && !status && (
         <div ref={boardsRef} className="club-top-players__boards">
           {boards.map((board) => (
             <Leaderboard

@@ -59,6 +59,16 @@ $season-chart-slide: 0.4s;
     width: rem(182);
   }
 
+  // The chart's size while the seasons load
+  &__skeleton {
+    height: $season-chart-height;
+    margin: 0 rem(24) rem(12);
+
+    @include below-tablet {
+      margin: 0 rem(16) rem(12);
+    }
+  }
+
   // Phones scroll the seasons sideways, 64px each
   &__scroll {
     padding: 0 rem(24) rem(12);

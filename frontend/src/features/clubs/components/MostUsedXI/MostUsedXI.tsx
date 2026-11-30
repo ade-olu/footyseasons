@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import PlayerPhoto from "@/components/ui/PlayerPhoto/PlayerPhoto";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { useClubLineup } from "@/features/clubs/api/clubLineup";
 import { possessive } from "@/features/clubs/utils/clubPage";
 import type { ClubManager, LineupPlayer, LineupSlot } from "@/types/api";
@@ -16,7 +17,7 @@ import "./MostUsedXI.scss";
 type MostUsedXIProps = {
   season: number;
   clubId: number;
-  clubName: string;
+  clubName?: string;
   className?: string;
 };
 
@@ -49,6 +50,53 @@ function Player({ player }: { player: LineupPlayer }) {
       <span className="most-used-xi__starts">
         {countLabel(player.starts, "start")}
       </span>
+    </div>
+  );
+}
+
+// A player in skeletons while the lineup loads
+function PlayerSkeleton() {
+  return (
+    <div className="most-used-xi__player">
+      <Skeleton shape="circle" className="most-used-xi__photo" />
+      <span className="most-used-xi__name">
+        <Skeleton width="4em" />
+      </span>
+      <span className="most-used-xi__starts">
+        <Skeleton width="3em" />
+      </span>
+    </div>
+  );
+}
+
+// The pitch with a 4-3-3 of skeleton players while the lineup loads
+function PitchSkeleton() {
+  return (
+    <div
+      className="most-used-xi__pitch"
+      style={{ "--outfield": 3, "--rows": 3 } as CSSProperties}
+      aria-busy="true"
+    >
+      <span className="most-used-xi__box" aria-hidden />
+      <span className="most-used-xi__goal-area" aria-hidden />
+      <span className="most-used-xi__arc" aria-hidden />
+      <span className="most-used-xi__circle" aria-hidden />
+      {[1, 4, 3, 3].map((count, index) => (
+        <div
+          key={index}
+          className={cx(
+            "most-used-xi__line",
+            index === 0 && "most-used-xi__line--goalkeeper",
+            index === 1 && "most-used-xi__line--defence",
+            count >= 4 && "most-used-xi__line--crowded",
+          )}
+          style={{ "--line": index, "--row": index } as CSSProperties}
+        >
+          {Array.from({ length: count }, (_, slot) => (
+            <PlayerSkeleton key={slot} />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
@@ -103,11 +151,21 @@ export default function MostUsedXI({
     rowCount += isPacked(line) ? 2 : 1;
   }
 
-  let description = "Loading…";
+  if ((!data || !clubName) && !isError) {
+    return (
+      <SectionCard className={cx("most-used-xi", className)}>
+        <SectionHeader
+          title="Most-used XI"
+          description={<Skeleton width="24em" />}
+        />
+        <PitchSkeleton />
+      </SectionCard>
+    );
+  }
+
+  let description = "Couldn't load the most-used XI.";
   if (data) {
-    description = `The players who started most in each position in ${seasonLabel(season)}, in ${possessive(clubName)} most-used shape, ${data.formation}.`;
-  } else if (isError) {
-    description = "Couldn't load the most-used XI.";
+    description = `The players who started most in each position in ${seasonLabel(season)}, in ${possessive(clubName ?? "")} most-used shape, ${data.formation}.`;
   }
 
   return (

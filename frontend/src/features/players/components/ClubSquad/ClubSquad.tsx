@@ -5,6 +5,7 @@ import Pager from "@/components/ui/Pager/Pager";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { useClubSquad } from "@/features/players/api/clubSquad";
 import PlayersTable from "@/features/players/components/PlayersTable/PlayersTable";
@@ -50,7 +51,7 @@ type ClubSquadProps = {
   league: LeagueCode;
   season: number;
   clubId: number;
-  clubName: string;
+  clubName?: string;
   className?: string;
 };
 
@@ -180,15 +181,21 @@ export default function ClubSquad({
     isProfile && profileSort === "position"
       ? "by position"
       : `sorted by ${sortName.toLowerCase()}`;
-  const description = players.data
-    ? `The ${countLabel(rowCount, noun)} who played for ${clubName} in the ${seasonLabel(season)} ${getLeagueName(league)}, ${order}.`
-    : undefined;
+  const description =
+    players.data && clubName
+      ? `The ${countLabel(rowCount, noun)} who played for ${clubName} in the ${seasonLabel(season)} ${getLeagueName(league)}, ${order}.`
+      : undefined;
 
   return (
     <SectionCard className={cx("club-squad", className)}>
       {/* Title beside the view toggle; on phones a view dropdown below it */}
       <div className="club-squad__header">
-        <SectionHeader title="Squad" description={description} />
+        <SectionHeader
+          title="Squad"
+          description={
+            description ?? (isError ? undefined : <Skeleton width="26em" />)
+          }
+        />
         <SegmentedControl
           className="club-squad__view-toggle"
           options={viewOptions}
@@ -261,10 +268,31 @@ export default function ClubSquad({
             />
           )}
         </div>
+      ) : isError ? (
+        <p className="club-squad__status">Couldn't load the squad.</p>
       ) : (
-        <p className="club-squad__status">
-          {isError ? "Couldn't load the squad." : "Loading…"}
-        </p>
+        <div className="club-squad__results">
+          {isProfile ? (
+            <SquadProfileTable
+              rows={[]}
+              sort={profileSort}
+              reversed={reversed}
+              onSort={changeProfileSort}
+              isLoading
+            />
+          ) : (
+            <PlayersTable
+              rows={[]}
+              columns={columns}
+              sort={sort}
+              reversed={reversed}
+              onSort={changeSort}
+              phoneColumns={phoneColumns}
+              showClub={false}
+              isLoading
+            />
+          )}
+        </div>
       )}
     </SectionCard>
   );

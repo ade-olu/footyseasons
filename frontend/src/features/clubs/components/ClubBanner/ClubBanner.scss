@@ -11,6 +11,7 @@
   border-radius: $radius-24;
   background: $color-bg-inverse;
   color: $color-text-inverse;
+  @include skeleton-on-dark;
 
   // Metrics below the text
   @include container-up-to($content-medium) {
@@ -101,6 +102,12 @@
     @include container-up-to($content-phone) {
       max-width: none;
     }
+  }
+
+  // While loading: as wide as a summary, never wider than the banner
+  &__description--loading {
+    width: rem(460);
+    max-width: 100%;
   }
 
   &__metrics {

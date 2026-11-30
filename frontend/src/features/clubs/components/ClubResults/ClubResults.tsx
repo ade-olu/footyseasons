@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useSeasonData } from "@/api/seasonData";
-import MatchRow from "@/components/ui/MatchRow/MatchRow";
+import MatchRow, { MatchRowSkeleton } from "@/components/ui/MatchRow/MatchRow";
 import Pager from "@/components/ui/Pager/Pager";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import type { LeagueCode } from "@/data/leagues";
 import type { Match } from "@/types/api";
@@ -115,9 +116,41 @@ export default function ClubResults({
         <div className="club-results__header">
           <SectionHeader
             title={TITLE}
-            description={isError ? "Couldn't load the matches." : "Loading…"}
+            description={
+              isError ? (
+                "Couldn't load the matches."
+              ) : (
+                <Skeleton width="18em" />
+              )
+            }
           />
+          {!isError && (
+            <SegmentedControl
+              className="club-results__venue"
+              label="Matches"
+              options={VENUES}
+              value={venue}
+              onChange={setVenue}
+            />
+          )}
         </div>
+        {!isError && (
+          <ul className="club-results__matches" aria-busy="true">
+            {Array.from({ length: PAGE_SIZE }, (_, index) => (
+              <li key={index} className="club-results__match">
+                <div className="club-results__strip">
+                  <p className="club-results__date">
+                    <Skeleton width="10em" />
+                  </p>
+                  <p className="club-results__matchweek">
+                    <Skeleton width="6em" />
+                  </p>
+                </div>
+                <MatchRowSkeleton />
+              </li>
+            ))}
+          </ul>
+        )}
       </SectionCard>
     );
   }

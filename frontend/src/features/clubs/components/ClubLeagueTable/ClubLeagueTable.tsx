@@ -2,6 +2,7 @@ import { useSeasonData } from "@/api/seasonData";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { getTableName } from "@/data/tableNames";
 import type { Standing } from "@/types/api";
@@ -19,6 +20,18 @@ type ClubLeagueTableProps = {
 };
 
 const ROWS = 5;
+
+// Skeleton rows while the standings load: club name widths, varied like real
+// names, and the stat cells' classes after the club
+const NAME_WIDTHS = ["6em", "8em", "5em", "7em", "6.5em"];
+const STAT_CLASSES = [
+  "club-league-table__played",
+  "club-league-table__record",
+  "club-league-table__record",
+  "club-league-table__record",
+  undefined,
+  "club-league-table__points",
+];
 
 // The club's row with two either side, kept inside the table at the ends
 function rowsAround(standings: Standing[], clubId: number) {
@@ -54,9 +67,9 @@ export default function ClubLeagueTable({
         />
       </div>
 
-      {rows.length === 0 ? (
+      {rows.length === 0 && (data || isError) ? (
         <p className="club-league-table__status">
-          {isError ? "Couldn't load the standings." : "Loading…"}
+          Couldn't load the standings.
         </p>
       ) : (
         <table className="club-league-table__table">
@@ -96,7 +109,31 @@ export default function ClubLeagueTable({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody aria-busy={!data}>
+            {!data &&
+              NAME_WIDTHS.map((nameWidth) => (
+                <tr key={nameWidth}>
+                  <td className="club-league-table__position">
+                    <Skeleton width="1.2em" />
+                  </td>
+                  <th scope="row" className="club-league-table__club">
+                    <span className="club-league-table__club-inner">
+                      <Skeleton
+                        shape="circle"
+                        className="club-league-table__crest"
+                      />
+                      <span className="club-league-table__name">
+                        <Skeleton width={nameWidth} />
+                      </span>
+                    </span>
+                  </th>
+                  {STAT_CLASSES.map((statClass, index) => (
+                    <td key={index} className={statClass}>
+                      <Skeleton width="1.2em" />
+                    </td>
+                  ))}
+                </tr>
+              ))}
             {rows.map((row) => (
               <tr
                 key={row.clubId}

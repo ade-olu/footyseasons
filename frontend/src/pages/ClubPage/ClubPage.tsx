@@ -139,32 +139,32 @@ export default function ClubPage({ league, season }: ClubPageProps) {
         />
       )}
       {/* The club's leaders in goals, assists and minutes */}
-      {isInSeason && club.data && (
+      {isInSeason && (
         <ClubTopPlayers
           className={onTab("squad")}
           league={league}
           season={season}
           clubId={clubId}
-          clubName={club.data.club.displayName}
+          clubName={club.data?.club.displayName}
         />
       )}
       {/* The players who started most in the most-used formation */}
-      {isInSeason && club.data && (
+      {isInSeason && (
         <MostUsedXI
           className={onTab("squad")}
           season={season}
           clubId={clubId}
-          clubName={club.data.club.displayName}
+          clubName={club.data?.club.displayName}
         />
       )}
       {/* Every player's stats or profile */}
-      {isInSeason && club.data && (
+      {isInSeason && (
         <ClubSquad
           className={onTab("squad")}
           league={league}
           season={season}
           clubId={clubId}
-          clubName={club.data.club.displayName}
+          clubName={club.data?.club.displayName}
         />
       )}
     </>

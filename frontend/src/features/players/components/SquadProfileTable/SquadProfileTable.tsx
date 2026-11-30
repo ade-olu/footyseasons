@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getCountry } from "@/features/players/data/countries";
-import PlayerInfo from "@/features/players/components/PlayerInfo/PlayerInfo";
+import PlayerInfo, {
+  PlayerInfoSkeleton,
+} from "@/features/players/components/PlayerInfo/PlayerInfo";
 import SortHeader from "@/features/players/components/SortHeader/SortHeader";
 import {
   PROFILE_COLUMNS,
@@ -17,7 +20,22 @@ type SquadProfileTableProps = {
   sort: ProfileSort;
   reversed: boolean;
   onSort: (sort: ProfileSort) => void;
+  isLoading?: boolean; // 10 skeleton rows instead of players
 };
+
+// Player name skeleton widths, varied like real names
+const NAME_WIDTHS = [
+  "8em",
+  "6em",
+  "9em",
+  "7em",
+  "10em",
+  "8em",
+  "6em",
+  "9em",
+  "7em",
+  "10em",
+];
 
 // Props for a Profile header: its column, the sorted one, whether that's
 // reversed, a handler, the cell's own classes and its label
@@ -97,6 +115,7 @@ export default function SquadProfileTable({
   sort,
   reversed,
   onSort,
+  isLoading = false,
 }: SquadProfileTableProps) {
   const tableRef = useRef<HTMLDivElement>(null);
 
@@ -197,7 +216,34 @@ export default function SquadProfileTable({
             <th aria-hidden />
           </tr>
         </thead>
-        <tbody>
+        <tbody aria-busy={isLoading}>
+          {isLoading &&
+            NAME_WIDTHS.map((nameWidth, index) => (
+              <tr key={index}>
+                <td className="squad-profile-table__player">
+                  <PlayerInfoSkeleton nameWidth={nameWidth} />
+                </td>
+                <td className="squad-profile-table__position">
+                  <Skeleton width="3em" />
+                </td>
+                <td className="squad-profile-table__country-cell squad-profile-table__off-phone">
+                  <Skeleton width="6em" />
+                </td>
+                <td className="squad-profile-table__off-phone">
+                  <Skeleton width="1.2em" />
+                </td>
+                <td>
+                  <Skeleton width="1.2em" />
+                </td>
+                <td className="squad-profile-table__off-phone squad-profile-table__hide-medium">
+                  <Skeleton width="2em" />
+                </td>
+                <td>
+                  <Skeleton width="2.5em" />
+                </td>
+                <td aria-hidden />
+              </tr>
+            ))}
           {rows.map(({ player, profile }) => (
             <tr key={player.understatId}>
               <td className="squad-profile-table__player">

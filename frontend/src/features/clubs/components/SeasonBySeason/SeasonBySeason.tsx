@@ -9,6 +9,7 @@ import {
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { useClub } from "@/features/clubs/api/club";
 import { useClubHistory } from "@/features/clubs/api/clubHistory";
@@ -206,13 +207,20 @@ export default function SeasonBySeason({
   const classes = cx("season-by-season", className);
 
   if (!data || !name) {
-    const status =
-      isError || club.isError ? "Couldn't load the seasons." : "Loading…";
+    const failed = isError || club.isError;
     return (
       <SectionCard className={classes}>
         <div className="season-by-season__header">
-          <SectionHeader title={TITLE} description={status} />
+          <SectionHeader
+            title={TITLE}
+            description={
+              failed ? "Couldn't load the seasons." : <Skeleton width="26em" />
+            }
+          />
         </div>
+        {!failed && (
+          <Skeleton shape="block" className="season-by-season__skeleton" />
+        )}
       </SectionCard>
     );
   }

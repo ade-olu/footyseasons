@@ -1,6 +1,7 @@
 import { useSeasonData } from "@/api/seasonData";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import FittedName from "@/components/ui/FittedName/FittedName";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { useClub } from "@/features/clubs/api/club";
 import { useClubSeasons } from "@/features/clubs/api/clubSeasons";
@@ -53,6 +54,8 @@ export default function ClubBanner({ league, season, clubId }: ClubBannerProps) 
     description = `${club.displayName} played in ${seasonsInLeague} of the ${TOTAL_SEASONS} ${getLeagueName(league)} seasons since ${seasonLabel(EARLIEST_SEASON)}.`;
   }
 
+  const isLoading = !description && !isError;
+
   const metrics = [
     {
       label: "Position",
@@ -70,15 +73,19 @@ export default function ClubBanner({ league, season, clubId }: ClubBannerProps) 
     <section
       className="club-banner"
       aria-labelledby="club-banner-title"
-      aria-busy={!description && !isError}
+      aria-busy={isLoading}
     >
       <div className="club-banner__identity">
-        <ClubCrest
-          className="club-banner__crest"
-          src={club?.crestUrl ?? null}
-          name={club?.displayName ?? ""}
-          onDark
-        />
+        {club || isError ? (
+          <ClubCrest
+            className="club-banner__crest"
+            src={club?.crestUrl ?? null}
+            name={club?.displayName ?? ""}
+            onDark
+          />
+        ) : (
+          <Skeleton shape="circle" className="club-banner__crest" />
+        )}
         {/* One line: a shorter name when the full one doesn't fit, wrapped if none does */}
         <h2 id="club-banner-title" className="club-banner__title">
           {club ? (
@@ -91,7 +98,7 @@ export default function ClubBanner({ league, season, clubId }: ClubBannerProps) 
           ) : isError ? (
             "Club"
           ) : (
-            "Loading…"
+            <Skeleton width="6em" />
           )}
         </h2>
         {isError && !description && (
@@ -101,6 +108,14 @@ export default function ClubBanner({ league, season, clubId }: ClubBannerProps) 
         )}
         {description && (
           <p className="club-banner__description">{description}</p>
+        )}
+        {isLoading && (
+          <p
+            className="club-banner__description club-banner__description--loading"
+          >
+            <Skeleton width="100%" />
+            <Skeleton width="60%" />
+          </p>
         )}
       </div>
 
@@ -123,7 +138,9 @@ export default function ClubBanner({ league, season, clubId }: ClubBannerProps) 
                   label
                 )}
               </dt>
-              <dd className="club-banner__metric-value">{value ?? "–"}</dd>
+              <dd className="club-banner__metric-value">
+                {value ?? (isLoading ? <Skeleton width="1.5em" /> : "–")}
+              </dd>
             </div>
           ))}
         </dl>

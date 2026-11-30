@@ -5,6 +5,7 @@
 .most-used-xi {
   background-color: $color-bg-inverse;
   border-color: $color-bg-inverse;
+  @include skeleton-on-dark;
 
   .section-header__title {
     color: $color-text-inverse;

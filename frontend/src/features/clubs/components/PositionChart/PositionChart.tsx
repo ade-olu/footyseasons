@@ -9,6 +9,7 @@ import {
 import { useSeasonData } from "@/api/seasonData";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { getTableName } from "@/data/tableNames";
 import { TABLE_PLACES } from "@/data/tablePlaces";
@@ -148,9 +149,19 @@ export default function PositionChart({
   const yOf = (position: number) => (position - 1) / Math.max(clubs - 1, 1);
   const lineYs = useEasedValues(rounds.map(({ position }) => yOf(position)));
 
+  if (!data && !isError) {
+    return (
+      <SectionCard className={className}>
+        <SectionHeader title={TITLE} description={<Skeleton width="22em" />} />
+        <Skeleton shape="block" className="position-chart__skeleton" />
+      </SectionCard>
+    );
+  }
+
   if (!data || !club || rounds.length === 0) {
-    let status = "No matches played yet.";
-    if (!data) status = isError ? "Couldn't load the matches." : "Loading…";
+    const status = data
+      ? "No matches played yet."
+      : "Couldn't load the matches.";
     return (
       <SectionCard className={className}>
         <SectionHeader title={TITLE} description={status} />

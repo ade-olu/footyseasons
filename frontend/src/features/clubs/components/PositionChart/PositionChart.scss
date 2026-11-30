@@ -115,4 +115,9 @@ $position-chart-zone: rgba($color-zone-relegation, 0.06);
   &__live {
     @include visually-hidden;
   }
+
+  // The plot's size while the matches load
+  &__skeleton {
+    height: rem(240);
+  }
 }

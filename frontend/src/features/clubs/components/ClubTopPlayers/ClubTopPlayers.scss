@@ -84,6 +84,7 @@
     gap: rem(16);
     padding: rem(24);
     background-color: $color-bg-inverse;
+    @include skeleton-on-dark;
   }
 
   &__info {

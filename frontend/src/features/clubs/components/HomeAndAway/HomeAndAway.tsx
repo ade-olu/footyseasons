@@ -1,6 +1,7 @@
 import { useSeasonData } from "@/api/seasonData";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { getClubMatches, possessive } from "@/features/clubs/utils/clubPage";
 import { cx } from "@/utils/cx";
@@ -25,6 +26,15 @@ type VenueRow = {
 
 const TITLE = "Home and away";
 
+const ROW_LABELS = [
+  "Won",
+  "Drawn",
+  "Lost",
+  "Scored",
+  "Conceded",
+  "Clean Sheets",
+];
+
 // The better side's class, or none when level or neither is better
 function lead({ home, away, better }: VenueRow) {
   if (better === "neither" || home === away) return null;
@@ -42,12 +52,45 @@ export default function HomeAndAway({
   const { data, isError } = useSeasonData(league, season);
   const club = data?.standings.standings.find((row) => row.clubId === clubId);
 
+  if (!data && !isError) {
+    const value = <Skeleton width="1.2em" />;
+    return (
+      <SectionCard className={cx("home-and-away", className)}>
+        <SectionHeader title={TITLE} description={<Skeleton width="16em" />} />
+        <div className="home-and-away__comparison" aria-busy="true">
+          <div className="home-and-away__split">
+            <div className="home-and-away__totals">
+              <p className="home-and-away__total">
+                <span className="home-and-away__total-value">{value}</span>
+                <span className="home-and-away__total-label">Home Points</span>
+              </p>
+              <p className="home-and-away__total home-and-away__total--away">
+                <span className="home-and-away__total-value">{value}</span>
+                <span className="home-and-away__total-label">Away Points</span>
+              </p>
+            </div>
+            <Skeleton shape="block" className="home-and-away__bar" />
+          </div>
+          <ul className="home-and-away__rows">
+            {ROW_LABELS.map((label) => (
+              <li key={label} className="home-and-away__row">
+                <span className="home-and-away__home">{value}</span>
+                <span className="home-and-away__label">{label}</span>
+                <span className="home-and-away__away">{value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </SectionCard>
+    );
+  }
+
   if (!data || !club) {
     return (
       <SectionCard className={className}>
         <SectionHeader
           title={TITLE}
-          description={isError ? "Couldn't load the standings." : "Loading…"}
+          description="Couldn't load the standings."
         />
       </SectionCard>
     );
