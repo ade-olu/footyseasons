@@ -9,7 +9,11 @@
   background: $color-bg-inverse; // Shown while loading or without a photo
   color: $color-text-inverse;
 
-  // Loading and error states
+  &--loading {
+    @include skeleton-on-dark;
+  }
+
+  // Error state
   &--empty {
     display: flex;
     align-items: center;
@@ -205,6 +209,12 @@
     width: auto;
     height: rem(40);
     flex-shrink: 0;
+  }
+
+  &__champion-crest-skeleton {
+    flex-shrink: 0;
+    width: rem(40);
+    height: rem(40);
   }
 
   &__champion-text {

@@ -1,5 +1,7 @@
 import { useAwards } from "@/features/awards/api/awards";
-import AwardCard from "@/features/awards/components/AwardCard/AwardCard";
+import AwardCard, {
+  AwardCardSkeleton,
+} from "@/features/awards/components/AwardCard/AwardCard";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
@@ -47,9 +49,7 @@ export default function SeasonAwards({ league, season }: SeasonAwardsProps) {
   let status = null;
   if (isError) {
     status = "Couldn't load the awards.";
-  } else if (!data) {
-    status = "Loading…";
-  } else if (data.awards.length === 0) {
+  } else if (data && data.awards.length === 0) {
     status = "No season awards were given this season.";
   }
 
@@ -59,7 +59,13 @@ export default function SeasonAwards({ league, season }: SeasonAwardsProps) {
         title={`The class of ${season}/${season + 1}`}
         description={`The standout individuals behind this ${leagueName} season.`}
       />
-      {data && !status ? (
+      {!data && !status ? (
+        <div className="season-awards__grid" aria-busy="true">
+          {[1, 2, 3, 4].map((card) => (
+            <AwardCardSkeleton key={card} />
+          ))}
+        </div>
+      ) : data && !status ? (
         <div className="season-awards__grid">
           {data.awards.map((item) => (
             <AwardCard

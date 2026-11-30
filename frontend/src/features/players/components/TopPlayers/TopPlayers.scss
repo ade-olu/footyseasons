@@ -101,6 +101,12 @@
     object-fit: contain;
   }
 
+  &__crest-skeleton {
+    flex-shrink: 0;
+    width: rem(14);
+    height: rem(14);
+  }
+
   &__stat {
     display: flex;
     flex-direction: column;

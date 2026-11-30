@@ -1,8 +1,11 @@
 import { useSeasonData, type SeasonData } from "@/api/seasonData";
-import MatchResult from "@/features/matches/components/MatchResult/MatchResult";
-import MatchRow from "@/components/ui/MatchRow/MatchRow";
+import MatchResult, {
+  MatchResultSkeleton,
+} from "@/features/matches/components/MatchResult/MatchResult";
+import MatchRow, { MatchRowSkeleton } from "@/components/ui/MatchRow/MatchRow";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { groupByDay, type MatchDay } from "@/features/matches/utils/matchDays";
 import type { PlayedMatch } from "@/types/api"; // Types for API responses
@@ -15,6 +18,9 @@ type FinalDayData = {
   days: MatchDay<PlayedMatch>[];
   isFinal: boolean; // The season has a champion, so its last matchweek is the final one
 };
+
+// A full matchweek of skeleton matches while they load
+const MATCH_SKELETONS = Array.from({ length: 10 }, (_, index) => index);
 
 // Props for the FinalDayMatches component: the selected league and season start year (2025 = 2025/26)
 type FinalDayMatchesProps = {
@@ -81,9 +87,11 @@ export default function FinalDayMatches({
       <SectionHeader
         title={isFinal ? "Final day matches" : "Latest results"}
         description={
-          hasMatches
-            ? `The ${isFinal ? "closing" : "latest"} results from ${describeMatchweek(data)}.`
-            : undefined
+          hasMatches ? (
+            `The ${isFinal ? "closing" : "latest"} results from ${describeMatchweek(data)}.`
+          ) : !data && !isError ? (
+            <Skeleton width="24em" />
+          ) : undefined
         }
         action={{ label: "All matches", to: "/matches" }}
       />
@@ -115,13 +123,28 @@ export default function FinalDayMatches({
             </section>
           ))}
         </div>
+      ) : !data && !isError ? (
+        <div className="final-day-matches__days" aria-busy="true">
+          <section className="final-day-matches__day">
+            <ul className="final-day-matches__list">
+              {MATCH_SKELETONS.map((match) => (
+                <li key={match}>
+                  <MatchResultSkeleton />
+                </li>
+              ))}
+            </ul>
+            <ul className="final-day-matches__rows">
+              {MATCH_SKELETONS.map((match) => (
+                <li className="final-day-matches__row" key={match}>
+                  <MatchRowSkeleton hideTime />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       ) : (
         <p className="final-day-matches__status">
-          {isError
-            ? "Couldn't load the matches."
-            : data
-              ? "No matches played yet."
-              : "Loading…"}
+          {isError ? "Couldn't load the matches." : "No matches played yet."}
         </p>
       )}
     </SectionCard>

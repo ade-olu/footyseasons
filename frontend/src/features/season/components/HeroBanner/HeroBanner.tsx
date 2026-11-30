@@ -1,6 +1,7 @@
 import { useSeasonData, type SeasonData } from "@/api/seasonData";
 import "./HeroBanner.scss";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 
 import type { LeagueCode } from "@/data/leagues";
 import type { Standing } from "@/types/api"; // Types for API responses
@@ -80,14 +81,66 @@ export default function HeroBanner({ league, season }: HeroBannerProps) {
     );
   }
 
-  // Loading state (keeps the same height so the page doesn't jump)
+  // Loading state: the same layout in skeletons, on the dark background, since
+  // the photo depends on the champion
   if (!seasonData) {
     return (
       <section
-        className="hero-banner hero-banner--empty"
+        className="hero-banner hero-banner--loading"
         aria-busy="true"
         aria-label="Loading season summary"
-      />
+      >
+        <div className="hero-banner__inner">
+          <div className="hero-banner__content">
+            <div className="hero-banner__pill">
+              <Skeleton width="11em" />
+            </div>
+            <div className="hero-banner__headline">
+              <p className="hero-banner__title">
+                <Skeleton width="10em" />
+              </p>
+              <p className="hero-banner__summary">
+                <Skeleton width="30em" />
+                <Skeleton width="20em" />
+              </p>
+            </div>
+            <dl className="hero-banner__metrics">
+              {["Matches Played", "Goals Scored", "Clubs Competed"].map(
+                (label) => (
+                  <div key={label} className="hero-banner__metric">
+                    <dt className="hero-banner__metric-label">{label}</dt>
+                    <dd className="hero-banner__metric-value">
+                      <Skeleton width="2em" />
+                    </dd>
+                  </div>
+                ),
+              )}
+            </dl>
+          </div>
+          <div className="hero-banner__champion">
+            <div className="hero-banner__champion-club">
+              <Skeleton
+                shape="circle"
+                className="hero-banner__champion-crest-skeleton"
+              />
+              <div className="hero-banner__champion-text">
+                <p className="hero-banner__champion-label">Champions</p>
+                <p className="hero-banner__champion-name">
+                  <Skeleton width="5em" />
+                </p>
+              </div>
+            </div>
+            <p className="hero-banner__points">
+              <span className="hero-banner__points-value">
+                <Skeleton width="1.2em" />
+              </span>
+              <abbr className="hero-banner__points-unit" title="Points">
+                Pts
+              </abbr>
+            </p>
+          </div>
+        </div>
+      </section>
     );
   }
 

@@ -1,4 +1,5 @@
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getTableName } from "@/data/tableNames";
 import { statusLabel } from "@/utils/matchStatus";
 import type { Match } from "@/types/api"; // Types for API responses
@@ -10,6 +11,35 @@ import "./MatchResult.scss";
 type MatchResultProps = {
   match: Match;
 };
+
+// The tile in skeletons while the matches load
+export function MatchResultSkeleton() {
+  const crest = (
+    <span className="match-result__crest-slot">
+      <Skeleton shape="circle" className="match-result__crest" />
+    </span>
+  );
+
+  return (
+    <div className="match-result" aria-hidden="true">
+      <p className="match-result__club match-result__club--home">
+        <span className="match-result__club-name">
+          <Skeleton width="5em" />
+        </span>
+        {crest}
+      </p>
+      <p className="match-result__score">
+        <Skeleton width="2em" />
+      </p>
+      <p className="match-result__club">
+        {crest}
+        <span className="match-result__club-name">
+          <Skeleton width="5em" />
+        </span>
+      </p>
+    </div>
+  );
+}
 
 // One match: home club, score (or kick-off), away club. The losing club's name is muted.
 // Names are the table's short names, or three-letter codes on phones

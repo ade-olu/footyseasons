@@ -3,6 +3,7 @@ import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import PlayerPhoto from "@/components/ui/PlayerPhoto/PlayerPhoto";
 import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { plural } from "@/utils/plural";
 import "./TopPlayers.scss";
@@ -91,10 +92,43 @@ export default function TopPlayers({
             );
           })}
         </ol>
+      ) : isError ? (
+        <p className="top-players__status">Couldn't load the players.</p>
       ) : (
-        <p className="top-players__status">
-          {isError ? "Couldn't load the players." : "Loading…"}
-        </p>
+        <ol className="top-players__list" aria-busy="true">
+          {["9em", "7em", "10em"].map((nameWidth) => (
+            <li className="top-players__row" key={nameWidth}>
+              <span className="top-players__rank">
+                <Skeleton width="0.8em" />
+              </span>
+              <div className="top-players__player">
+                <Skeleton shape="circle" className="top-players__photo" />
+                <div className="top-players__details">
+                  <p className="top-players__name">
+                    <Skeleton width={nameWidth} />
+                  </p>
+                  <p className="top-players__club">
+                    <Skeleton
+                      shape="circle"
+                      className="top-players__crest-skeleton"
+                    />
+                    <span className="top-players__club-name">
+                      <Skeleton width="6em" />
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <p className="top-players__stat">
+                <span className="top-players__stat-value">
+                  <Skeleton width="1.2em" />
+                </span>
+                <span className="top-players__stat-label">
+                  {STATS[stat].label}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ol>
       )}
     </SectionCard>
   );
