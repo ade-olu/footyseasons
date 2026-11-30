@@ -11,6 +11,7 @@
   border-radius: $radius-24;
   background: $color-bg-inverse;
   color: $color-text-inverse;
+  @include skeleton-on-dark;
 
   @include container-up-to($content-medium) {
     flex-direction: column;
@@ -64,5 +65,17 @@
     max-width: rem(460);
     @include text(16, $wrap: true);
     color: $color-text-inverse-secondary;
+  }
+
+  // While loading: as wide as a description, never wider than the banner
+  &__description--loading {
+    width: rem(460);
+    max-width: 100%;
+  }
+
+  @include container-up-to($content-medium) {
+    &__text:has(.page-banner__description--loading) {
+      align-self: stretch;
+    }
   }
 }

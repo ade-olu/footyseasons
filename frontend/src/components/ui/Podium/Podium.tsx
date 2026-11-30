@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import FittedName from "@/components/ui/FittedName/FittedName";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { cx } from "@/utils/cx";
 import "./Podium.scss";
 
-// One step: a crest or photo (sized by the caller), a name, and the stat under it
+// One step: a crest or photo (sized by the caller), a name (a skeleton until
+// it's loaded), and the stat under it
 export type PodiumStep = {
   id: string | number;
   media: ReactNode;
-  name: string;
+  name?: string;
   shortNames?: string[]; // Tried in order when name doesn't fit
   title?: string; // Hover text, name by default
   stat: ReactNode;
@@ -32,12 +34,18 @@ export default function Podium({ steps, label, className }: PodiumProps) {
           className={`podium__step podium__step--${index + 1}`}
         >
           <div className="podium__media">{step.media}</div>
-          <FittedName
-            className="podium__name"
-            name={step.name}
-            shortNames={step.shortNames}
-            title={step.title}
-          />
+          {step.name === undefined ? (
+            <span className="podium__name">
+              <Skeleton width="5em" />
+            </span>
+          ) : (
+            <FittedName
+              className="podium__name"
+              name={step.name}
+              shortNames={step.shortNames}
+              title={step.title}
+            />
+          )}
           <div className="podium__stat">{step.stat}</div>
           <span className="podium__bar" aria-hidden="true">
             {index + 1}

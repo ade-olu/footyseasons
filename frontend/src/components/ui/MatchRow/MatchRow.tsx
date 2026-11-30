@@ -1,5 +1,6 @@
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import FittedName from "@/components/ui/FittedName/FittedName";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getTableName } from "@/data/tableNames";
 import {
   isUpcoming,
@@ -65,6 +66,41 @@ function Club({
         <ClubCrest className="match-row__crest" src={crestUrl} name={name} />
       </span>
     </p>
+  );
+}
+
+// A club in skeletons: name and crest
+function ClubSkeleton({ side }: { side: Side }) {
+  return (
+    <p className={`match-row__club match-row__club--${side}`}>
+      <span className="match-row__club-name">
+        <Skeleton width={side === "home" ? "6em" : "5em"} />
+      </span>
+      <span className="match-row__crest-slot">
+        <Skeleton shape="circle" className="match-row__crest" />
+      </span>
+    </p>
+  );
+}
+
+// The row in skeletons while the matches load
+export function MatchRowSkeleton({ hideTime = false }: { hideTime?: boolean }) {
+  return (
+    <div
+      className={cx("match-row", hideTime && "match-row--no-time")}
+      aria-hidden="true"
+    >
+      {!hideTime && (
+        <p className="match-row__time">
+          <Skeleton width="2.5em" />
+        </p>
+      )}
+      <ClubSkeleton side="home" />
+      <p className="match-row__score">
+        <Skeleton width="2em" />
+      </p>
+      <ClubSkeleton side="away" />
+    </div>
   );
 }
 

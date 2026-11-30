@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { cx } from "@/utils/cx";
 import "./PageBanner.scss";
 
@@ -47,6 +48,14 @@ export default function PageBanner({
         )}
         {description !== undefined && (
           <p className="page-banner__description">{description}</p>
+        )}
+        {description === undefined && isLoading && (
+          <p
+            className="page-banner__description page-banner__description--loading"
+          >
+            <Skeleton width="100%" />
+            <Skeleton width="60%" />
+          </p>
         )}
       </div>
       {children}

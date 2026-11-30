@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { LeaguePagePath } from "@/data/pages";
 import { useSelection } from "@/hooks/useSelection";
@@ -13,10 +14,11 @@ type SectionHeaderAction = {
   shortLabel?: string;
 };
 
-// Props for the SectionHeader component: a title, plus an optional description and link
+// Props for the SectionHeader component: a title, plus an optional description
+// (text, or a skeleton while it loads) and link
 type SectionHeaderProps = {
   title: string;
-  description?: string;
+  description?: ReactNode;
   action?: SectionHeaderAction;
 };
 
