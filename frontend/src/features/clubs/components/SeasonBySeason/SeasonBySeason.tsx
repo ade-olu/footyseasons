@@ -19,7 +19,7 @@ import ChartTooltip from "@/components/ui/ChartTooltip/ChartTooltip";
 import {
   useChartScrub,
   type ScrubOptions,
-} from "@/features/clubs/hooks/useChartScrub";
+} from "@/hooks/useChartScrub";
 import { useEasedValues } from "@/features/clubs/hooks/useEasedValues";
 import { useTapOutside } from "@/features/clubs/hooks/useTapOutside";
 import { ordinal } from "@/features/clubs/utils/clubDirectory";
