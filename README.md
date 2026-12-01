@@ -174,6 +174,16 @@ npm run dev
 
 Open the URL Vite prints (usually `http://localhost:5173`).
 
+### Tests
+
+```bash
+cd backend/api
+npm test
+```
+
+Checks five of the trickiest final tables against Wikipedia, plus a few API
+responses.
+
 ### Rebuilding the database
 
 You'll need a free [football-data.org](https://www.football-data.org/) API key
