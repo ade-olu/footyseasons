@@ -200,6 +200,9 @@ export default function PositionChart({
     "0 100%",
   ].join(", ");
 
+  // Rounds after the hovered one fade back, unless it's the latest
+  const dimmed = active !== null && active < last.round;
+
   const show = (round: number) => {
     setActive(round);
     setShownRound(round);
@@ -251,7 +254,8 @@ export default function PositionChart({
       />
       <div
         ref={plotRef}
-        className="position-chart"
+        className={cx("position-chart", dimmed && "position-chart--dimmed")}
+        style={shown && ({ "--dim-x": xOf(shown.round) } as CSSProperties)}
         tabIndex={0}
         aria-label={`${TITLE}. Use the arrow keys to read each round.`}
         onPointerMove={handlePointerMove}
@@ -316,12 +320,14 @@ export default function PositionChart({
           </span>
         ))}
 
-        <ChartLine
-          ref={lineRef}
-          className="position-chart__line"
-          lines={[linePoints]}
-          width={Math.max(total - 1, 1)}
-        />
+        <div className="position-chart__line-dim">
+          <ChartLine
+            ref={lineRef}
+            className="position-chart__line"
+            lines={[linePoints]}
+            width={Math.max(total - 1, 1)}
+          />
+        </div>
 
         {/* The latest round, with its position */}
         <ChartMarker

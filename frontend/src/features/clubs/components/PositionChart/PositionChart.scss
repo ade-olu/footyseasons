@@ -11,12 +11,27 @@ $position-chart-zone: rgba($color-zone-relegation, 0.06);
 $position-chart-fade: rgba($color-accent, 0.3);
 $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
 
+// How far the rounds after the hovered one have faded back, 0 to 1
+@property --position-chart-dim {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+// Fades a part of the chart to $alpha from $at, the hovered round's x
+@mixin after-round-faded($alpha, $at) {
+  mask-image: linear-gradient(
+    to right,
+    black $at,
+    rgb(0 0 0 / calc(1 - #{1 - $alpha} * var(--position-chart-dim))) 0%
+  );
+}
+
 // A round across and a place down, from the --x and --y set inline (0 to 1)
-@function chart-x() {
+@function chart-x($x: var(--x)) {
   @return calc(
     #{$position-chart-axis} +
-      (100% - #{$position-chart-axis} - #{$position-chart-line-end}) *
-      var(--x)
+      (100% - #{$position-chart-axis} - #{$position-chart-line-end}) * #{$x}
   );
 }
 
@@ -29,6 +44,14 @@ $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
   height: rem(240);
   border-radius: $radius-8;
   touch-action: pan-y; // Sideways drags scrub; up and down still scroll the page
+
+  @include motion-allowed {
+    transition: --position-chart-dim $chart-glide $chart-ease;
+  }
+
+  &--dimmed {
+    --position-chart-dim: 1;
+  }
 
   &:focus-visible {
     outline: 2px solid $color-accent;
@@ -52,6 +75,10 @@ $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
     right: $position-chart-grid-end;
     top: calc(#{$position-chart-top} + #{$position-chart-range} * var(--top));
     height: calc(#{$position-chart-range} * (1 - var(--top)));
+    @include after-round-faded(
+      0.35,
+      calc((100% - #{$position-chart-run-on}) * var(--dim-x, 1))
+    );
 
     @include motion-allowed {
       animation: position-chart-fade-draw $chart-draw $chart-ease;
@@ -117,12 +144,34 @@ $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
     height: $position-chart-range;
   }
 
+  // Spans the plot, so the mask doesn't cut off the stroke past the line's box
+  &__line-dim {
+    position: absolute;
+    inset: 0;
+    @include after-round-faded(0.25, chart-x(var(--dim-x, 1)));
+  }
+
   &__marker {
     left: chart-x();
     top: chart-y();
 
     // The latest round pops in once the line reaches it
     &--latest {
+      // Faded with a wash, not opacity, so the line doesn't show through
+      background-image: linear-gradient(
+        color-mix(
+          in srgb,
+          $color-bg-surface calc(60% * var(--position-chart-dim)),
+          transparent
+        )
+          0 0
+      );
+      color: color-mix(
+        in srgb,
+        $color-text-primary calc(100% - 60% * var(--position-chart-dim)),
+        $color-bg-surface
+      );
+
       @include motion-allowed {
         animation: chart-marker-pop 0.3s $ease-out-back
           calc(#{$chart-draw} - 0.2s) backwards;
