@@ -250,7 +250,7 @@ $title-race-colors: (
   }
 
   &__row {
-    @include text(14);
+    @include text(12);
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
