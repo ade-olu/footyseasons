@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import { useRowShuffle } from "@/hooks/useRowShuffle";
 import { getCountry } from "@/features/players/data/countries";
 import PlayerInfo, {
   PlayerInfoSkeleton,
@@ -121,6 +122,7 @@ export default function SquadProfileTable({
   isLoading = false,
 }: SquadProfileTableProps) {
   const tableRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRowShuffle<number>(`${sort}-${reversed}`);
 
   // Every country block takes the widest one's width, so the blocks centre
   // under the header with their flags in a line
@@ -248,7 +250,7 @@ export default function SquadProfileTable({
               </tr>
             ))}
           {rows.map(({ player, profile }) => (
-            <tr key={player.understatId}>
+            <tr key={player.understatId} ref={rowRef(player.understatId)}>
               <td className="squad-profile-table__player">
                 <PlayerInfo
                   player={player}
