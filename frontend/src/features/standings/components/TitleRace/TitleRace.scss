@@ -184,14 +184,17 @@ $title-race-colors: (
     transform: translateY(-50%);
   }
 
-  // A line through the open round, gliding with the markers
+  // A dashed line through the open round, gliding with the markers
   &__guide {
     position: absolute;
     left: title-race-x();
     top: var(--top);
     width: 1px;
     height: var(--range);
-    background-color: $color-border-default;
+    background-image: repeating-linear-gradient(
+      $color-text-tertiary 0 #{rem(3)},
+      transparent 0 #{rem(6)}
+    );
     transform: translateX(-50%);
     pointer-events: none;
 
