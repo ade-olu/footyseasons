@@ -27,7 +27,7 @@ import { possessive } from "@/features/clubs/utils/clubPage";
 import {
   getPositionByRound,
   type RoundPosition,
-} from "@/features/clubs/utils/positionByRound";
+} from "@/utils/positionByRound";
 import { seasonLabel } from "@/utils/season";
 import { cx } from "@/utils/cx";
 import { countLabel } from "@/utils/plural";
