@@ -71,7 +71,7 @@ Transfermarkt ─────┤
 footylogos.com ────┘
 ```
 
-Thirteen Python scripts in `backend/` build the database from these sources.
+The 13 Python scripts in `backend/` build the database from these sources.
 
 | Source                                                                       | Used for                                                                      |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -178,7 +178,7 @@ cd backend/api
 npm test
 ```
 
-Checks five of the trickiest final tables against Wikipedia, plus a few API
+Checks 5 of the trickiest final tables against Wikipedia, plus a few API
 responses.
 
 ### Rebuilding the database
