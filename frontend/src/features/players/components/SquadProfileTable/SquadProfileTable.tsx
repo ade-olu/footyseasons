@@ -106,7 +106,9 @@ function Country({ country }: { country: string }) {
           loading="lazy"
         />
       )}
-      <span className="squad-profile-table__country-name">{name}</span>
+      <span className="squad-profile-table__country-name" title={name}>
+        {name}
+      </span>
     </span>
   );
 }
