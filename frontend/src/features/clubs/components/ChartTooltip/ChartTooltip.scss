@@ -1,5 +1,4 @@
 @use "@/styles/foundations" as *;
-@use "@/features/clubs/styles/chart" as *;
 
 // Opens 22px below its point (--point-y, set by the chart), or above it
 .chart-tooltip {

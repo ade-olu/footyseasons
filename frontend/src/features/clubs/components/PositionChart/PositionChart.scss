@@ -1,5 +1,4 @@
 @use "@/styles/foundations" as *;
-@use "@/features/clubs/styles/chart" as *;
 
 // Plot geometry: scale labels on the left, room for the latest point on the right
 $position-chart-axis: rem(44);
