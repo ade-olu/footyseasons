@@ -6,6 +6,12 @@
   justify-content: space-between;
   gap: rem(16);
 
+  // An open list goes over the phone tabs (z-index 50), under the navbar
+  &:has(.dropdown__list) {
+    position: relative;
+    z-index: 60;
+  }
+
   &__back {
     display: flex;
     flex-shrink: 0;
