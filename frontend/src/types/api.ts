@@ -127,7 +127,7 @@ export type SquadPlayer = {
   country: string | null;
   age: number | null; // On 1 August of the season's start
   heightCm: number | null;
-  marketValue: number | null; // Euros, at the season's end
+  marketValue: number | null; // US dollars, at the season's end
 };
 
 export type ClubSquadResponse = {

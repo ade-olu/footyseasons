@@ -81,12 +81,15 @@ function formatHeight(heightCm: number) {
   return `${Math.floor(inches / 12)}'${inches % 12}"`;
 }
 
-// "€30M", "€1.5M", "€800K"
-function formatValue(euros: number) {
-  if (euros >= 1_000_000) {
-    return `€${Number((euros / 1_000_000).toFixed(1))}M`;
+// "$115M", "$30M", "$1.5M", "$800K"
+function formatValue(dollars: number) {
+  if (dollars >= 100_000_000) {
+    return `$${Math.round(dollars / 1_000_000)}M`;
   }
-  return `€${Math.round(euros / 1000)}K`;
+  if (dollars >= 1_000_000) {
+    return `$${Number((dollars / 1_000_000).toFixed(1))}M`;
+  }
+  return `$${Math.round(dollars / 1000)}K`;
 }
 
 // A flag and the country's name
