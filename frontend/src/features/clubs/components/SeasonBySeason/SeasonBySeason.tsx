@@ -20,7 +20,7 @@ import {
   useChartScrub,
   type ScrubOptions,
 } from "@/hooks/useChartScrub";
-import { useEasedValues } from "@/features/clubs/hooks/useEasedValues";
+import { useEasedValues } from "@/hooks/useEasedValues";
 import { useTapOutside } from "@/features/clubs/hooks/useTapOutside";
 import { ordinal } from "@/features/clubs/utils/clubDirectory";
 import { possessive } from "@/features/clubs/utils/clubPage";
