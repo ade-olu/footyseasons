@@ -1,14 +1,16 @@
-import type { CSSProperties, Ref } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import { cx } from "@/utils/cx";
 import "./ChartTooltip.scss";
 
-// Props for ChartTooltip: its three lines, whether it opens above its point
-// (for points in the lower half), hidden while it fades out, and a class and
-// style that place it; x (0 to 1 across) is kept for keeping it in view
+// Props for ChartTooltip: its title and either a summary and detail line or
+// rows of its own, whether it opens above its point (for points in the lower
+// half), hidden while it fades out, and a class and style that place it; x (0
+// to 1 across) is kept for keeping it in view
 type ChartTooltipProps = {
   title: string;
-  summary: string;
-  detail: string;
+  summary?: string;
+  detail?: string;
+  children?: ReactNode;
   above: boolean;
   hidden: boolean;
   x: number;
@@ -17,11 +19,13 @@ type ChartTooltipProps = {
   ref?: Ref<HTMLDivElement>;
 };
 
-// A dark tooltip for a chart point: the title, a medium summary and a detail
+// A dark tooltip for a chart point: the title, then a medium summary and a
+// detail, or the rows it's given
 export default function ChartTooltip({
   title,
   summary,
   detail,
+  children,
   above,
   hidden,
   x,
@@ -43,8 +47,9 @@ export default function ChartTooltip({
       aria-hidden
     >
       <span>{title}</span>
-      <span className="chart-tooltip__summary">{summary}</span>
-      <span>{detail}</span>
+      {summary && <span className="chart-tooltip__summary">{summary}</span>}
+      {detail && <span>{detail}</span>}
+      {children}
     </div>
   );
 }
