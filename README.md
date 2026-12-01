@@ -71,9 +71,7 @@ Transfermarkt ─────┤
 footylogos.com ────┘
 ```
 
-Thirteen Python scripts in `backend/` pull data from five sources into one
-SQLite file. The Express API serves it as JSON, and the React app fetches from
-the API.
+Thirteen Python scripts in `backend/` build the database from these sources.
 
 | Source                                                                       | Used for                                                                      |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -114,8 +112,7 @@ The pipeline keeps them as counts per club and season, and the API picks the
 XI: the club's most common formation, its most common set of 11 positions, then
 for each position the player who started there most, with no player picked
 twice. Arsenal's 2025/26 XI comes out as the 4-3-3 that won the league, with Eze
-ahead of Ødegaard (17 starts to 15). Managers' photos come from FotMob, matched
-by club, season and record, since the two sites spell names differently.
+ahead of Ødegaard (17 starts to 15).
 
 ## API
 
@@ -223,12 +220,6 @@ frontend/
   src/
     pages/            # one folder per page, built from features
     features/         # standings, matches, players, awards, season, clubs
-      clubs/
-        api/          # the feature's API calls
-        components/   # directory cards, club page sections and charts
-        data/         # the competitions in Trophies
-        hooks/        # data combined for the directory
-        utils/        # club page helpers (summary, streaks, addresses)
     components/       # shared layout and ui components
     api/              # API calls and caching
     data/             # leagues, short club names, table places
@@ -247,8 +238,6 @@ and features only import shared code, never each other.
 
 ## Credits
 
-A personal, non-commercial project. Data from football-data.org, Understat and
-FotMob, player and manager photos and names from FotMob, birth dates, positions,
-lineups and managers from transfermarkt-datasets, season awards and European
-places from Wikipedia, crests from footylogos.com and flags from flag-icons.
-Club names and crests belong to their clubs.
+A personal, non-commercial project. Data from the sources above, season awards
+and European places from Wikipedia, and flags from flag-icons. Club names and
+crests belong to their clubs.
