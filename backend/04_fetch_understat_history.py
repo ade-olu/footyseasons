@@ -113,6 +113,12 @@ TABLE_CORRECTIONS = {
     ],
 }
 
+# Ties settled by a play-off, which isn't a league match.
+# (league, year) -> [(winner club_id, loser club_id, reason)]
+PLAYOFF_WINNERS = {
+    ("SA", 2022): [(450, -260, "Verona beat Spezia 3-1 in the relegation play-off")],
+}
+
 # Head-to-head before goal difference
 HEAD_TO_HEAD_LEAGUES = {"PD", "SA"}
 
@@ -325,6 +331,11 @@ def calculate_standings(matches, league_code, start_year, corrections):
             ) + overall
 
         order += sorted(group, key=tie_break)
+
+    for winner, loser, _reason in PLAYOFF_WINNERS.get((league_code, start_year), []):
+        winner_index, loser_index = order.index(winner), order.index(loser)
+        if winner_index > loser_index:
+            order[winner_index], order[loser_index] = loser, winner
 
     for position, club_id in enumerate(order, start=1):
         table[club_id]["position"] = position
