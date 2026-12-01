@@ -252,8 +252,11 @@ $title-race-colors: (
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: rem(8);
-    font-weight: 500;
     color: $color-text-inverse;
+  }
+
+  &__points {
+    font-weight: 500;
   }
 
   &__live {

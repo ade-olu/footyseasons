@@ -337,7 +337,7 @@ export default function TitleRace({ league, season }: TitleRaceProps) {
                     )}
                   />
                   <span>{tableName(club)}</span>
-                  <span>{value} pts</span>
+                  <span className="title-race__points">{value} pts</span>
                 </span>
               ))}
             </ChartTooltip>
