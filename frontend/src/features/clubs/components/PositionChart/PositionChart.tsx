@@ -185,6 +185,21 @@ export default function PositionChart({
   const gridlines = [...new Set([1, 10, clubs])];
   const shown = shownRound === null ? undefined : rounds[shownRound - 1];
 
+  // The fade's outline, from the line's highest point down to last place, and
+  // on past the last round to the gridlines' end
+  const fadeTop = Math.min(...lineYs);
+  const fadeY = (y: number) =>
+    `${((y - fadeTop) / Math.max(1 - fadeTop, 0.001)) * 100}%`;
+  const fadeX = (x: number, runOn = "0px") =>
+    `calc((100% - var(--run-on)) * ${x} + ${runOn})`;
+  const fadeEnd = fadeX(xOf(lineYs.length), "var(--run-on)");
+  const fadeShape = [
+    ...lineYs.map((y, i) => `${fadeX(xOf(i + 1))} ${fadeY(y)}`),
+    `${fadeEnd} ${fadeY(lineYs[lineYs.length - 1])}`,
+    `${fadeEnd} 100%`,
+    "0 100%",
+  ].join(", ");
+
   const show = (round: number) => {
     setActive(round);
     setShownRound(round);
@@ -261,6 +276,17 @@ export default function PositionChart({
             aria-hidden
           />
         )}
+
+        <div
+          className="position-chart__fade"
+          style={{ "--top": fadeTop } as CSSProperties}
+          aria-hidden
+        >
+          <div
+            className="position-chart__fade-shape"
+            style={{ clipPath: `polygon(${fadeShape})` }}
+          />
+        </div>
 
         {gridlines.map((place) => (
           <div key={place} aria-hidden>

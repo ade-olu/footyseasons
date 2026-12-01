@@ -8,6 +8,8 @@ $position-chart-grid-end: rem(4);
 $position-chart-top: rem(12.5); // 1st place
 $position-chart-range: rem(201); // 1st to last place
 $position-chart-zone: rgba($color-zone-relegation, 0.06);
+$position-chart-fade: rgba($color-accent, 0.3);
+$position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
 
 // A round across and a place down, from the --x and --y set inline (0 to 1)
 @function chart-x() {
@@ -40,6 +42,26 @@ $position-chart-zone: rgba($color-zone-relegation, 0.06);
     top: calc(#{$position-chart-top} + #{$position-chart-range} * var(--top));
     height: calc(#{$position-chart-range} * (var(--bottom) - var(--top)));
     background-color: $position-chart-zone;
+  }
+
+  // The fade under the line, from its highest point down to last place
+  &__fade {
+    --run-on: #{$position-chart-run-on};
+    position: absolute;
+    left: $position-chart-axis;
+    right: $position-chart-grid-end;
+    top: calc(#{$position-chart-top} + #{$position-chart-range} * var(--top));
+    height: calc(#{$position-chart-range} * (1 - var(--top)));
+
+    @include motion-allowed {
+      animation: position-chart-fade-draw $chart-draw $chart-ease;
+    }
+  }
+
+  &__fade-shape {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient($position-chart-fade, rgba($color-accent, 0));
   }
 
   &__gridline {
@@ -119,5 +141,14 @@ $position-chart-zone: rgba($color-zone-relegation, 0.06);
   // The plot's size while the matches load
   &__skeleton {
     height: rem(240);
+  }
+}
+
+@keyframes position-chart-fade-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
