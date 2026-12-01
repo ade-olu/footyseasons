@@ -19,8 +19,9 @@ the same clean dashboard feel as the apps I use every week.
 
 ## Features
 
-- **Season overview:** Headline stats, the champion, top 5 of the table, top
-  scorers and assist providers, and the final day's results.
+- **Season overview:** Headline stats, the champion, top 5 of the table, an
+  interactive title race chart of the top 3's points after every matchweek,
+  top scorers and assist providers, and the final day's results.
 - **Full league table:** Overall, home and away views, last-5 form, and
   European and relegation places for every season.
 - **Every result:** Each matchweek's results by day, a summary of the round,
@@ -220,11 +221,12 @@ frontend/
   src/
     pages/            # one folder per page, built from features
     features/         # standings, matches, players, awards, season, clubs
-    components/       # shared layout and ui components
+    components/       # shared layout and ui components, including the chart pieces
+    hooks/            # shared hooks (URL selection, chart scrubbing, row shuffles)
     api/              # API calls and caching
     data/             # leagues, short club names, table places
     assets/           # league and cup logos, fonts
-    utils/            # shared helpers (form, matches, seasons)
+    utils/            # shared helpers (form, matches, seasons, positions by round)
     styles/           # foundations: colours, type, effects, radii, breakpoints
 ```
 
@@ -234,7 +236,7 @@ and features only import shared code, never each other.
 
 ## Roadmap
 
-- Charts for player and club stats
+- Charts for player stats
 
 ## Credits
 
