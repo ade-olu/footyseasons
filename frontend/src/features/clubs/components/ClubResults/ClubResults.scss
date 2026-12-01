@@ -45,8 +45,9 @@
     list-style: none;
   }
 
-  // Keeps a short page as tall as a full one
+  // Keeps a short page full height where the page turns them on
   &__match--filler {
+    display: var(--club-results-fillers, none);
     visibility: hidden;
   }
 
