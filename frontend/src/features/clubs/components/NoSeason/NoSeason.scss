@@ -1,0 +1,24 @@
+@use "@/styles/foundations" as *;
+
+.no-season {
+  &__link {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: rem(8);
+    @include text(14);
+    color: $color-text-secondary;
+    text-decoration: none;
+    @include press(0.96, color 0.15s);
+
+    &:hover,
+    &:focus-visible {
+      color: $color-text-primary;
+    }
+  }
+
+  &__link-icon {
+    width: rem(16);
+    height: rem(16);
+  }
+}

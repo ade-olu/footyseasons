@@ -11,6 +11,7 @@ import ClubResults from "@/features/clubs/components/ClubResults/ClubResults";
 import ClubTopPlayers from "@/features/clubs/components/ClubTopPlayers/ClubTopPlayers";
 import HomeAndAway from "@/features/clubs/components/HomeAndAway/HomeAndAway";
 import MostUsedXI from "@/features/clubs/components/MostUsedXI/MostUsedXI";
+import NoSeason from "@/features/clubs/components/NoSeason/NoSeason";
 import PositionChart from "@/features/clubs/components/PositionChart/PositionChart";
 import SeasonBySeason from "@/features/clubs/components/SeasonBySeason/SeasonBySeason";
 import ClubSquad from "@/features/players/components/ClubSquad/ClubSquad";
@@ -72,6 +73,17 @@ export default function ClubPage({ league, season }: ClubPageProps) {
       <ClubNav league={league} season={season} clubId={clubId} tab={tab} />
       {/* Crest, name, season summary, position, points and goal difference */}
       <ClubBanner league={league} season={season} clubId={clubId} />
+      {/* A season the club wasn't in the league, linking to its next one */}
+      {!isInSeason && club.data && startYears && (
+        <NoSeason
+          league={league}
+          season={season}
+          club={club.data.club}
+          linkSeason={
+            startYears.find((year) => year > season) ?? Math.max(...startYears)
+          }
+        />
+      )}
       {/* Phone tabs */}
       {isInSeason && club.data && (
         <TabBar
