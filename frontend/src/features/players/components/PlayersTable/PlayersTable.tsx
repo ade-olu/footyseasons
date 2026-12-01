@@ -1,4 +1,5 @@
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import { useRowShuffle } from "@/hooks/useRowShuffle";
 import PlayerInfo, {
   PlayerInfoSkeleton,
 } from "@/features/players/components/PlayerInfo/PlayerInfo";
@@ -53,6 +54,8 @@ export default function PlayersTable({
   showClub = true,
   isLoading = false,
 }: PlayersTableProps) {
+  const rowRef = useRowShuffle<number>(`${sort}-${reversed}`);
+
   return (
     <div className="players-table">
       <table className="players-table__table">
@@ -127,7 +130,7 @@ export default function PlayersTable({
               </tr>
             ))}
           {rows.map(({ player, rank }) => (
-            <tr key={player.understatId}>
+            <tr key={player.understatId} ref={rowRef(player.understatId)}>
               <td className="players-table__rank">{rank ?? "–"}</td>
               <td className="players-table__player">
                 <PlayerInfo
