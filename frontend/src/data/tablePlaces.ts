@@ -192,13 +192,11 @@ export const TABLE_PLACES: Record<string, TablePlaces> = {
     conferenceLeague: [7],
     relegation: [18, 19, 20],
   },
-  // Spezia (17th here) lost the relegation tie-breaker to Verona (18th here),
-  // who stayed up
   "SA-2022": {
     championsLeague: [1, 2, 3, 4],
     europaLeague: [5, 6],
     conferenceLeague: [8],
-    relegation: [17, 19, 20],
+    relegation: [18, 19, 20],
   },
   "SA-2023": {
     championsLeague: [1, 2, 3, 4, 5],
