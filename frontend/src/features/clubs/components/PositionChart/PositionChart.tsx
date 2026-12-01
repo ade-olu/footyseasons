@@ -15,7 +15,7 @@ import { getTableName } from "@/data/tableNames";
 import { TABLE_PLACES } from "@/data/tablePlaces";
 import ChartLine from "@/components/ui/ChartLine/ChartLine";
 import ChartMarker from "@/features/clubs/components/ChartMarker/ChartMarker";
-import ChartTooltip from "@/features/clubs/components/ChartTooltip/ChartTooltip";
+import ChartTooltip from "@/components/ui/ChartTooltip/ChartTooltip";
 import {
   useChartScrub,
   type ScrubOptions,

@@ -15,7 +15,7 @@ import { useClub } from "@/features/clubs/api/club";
 import { useClubHistory } from "@/features/clubs/api/clubHistory";
 import ChartLine from "@/components/ui/ChartLine/ChartLine";
 import ChartMarker from "@/features/clubs/components/ChartMarker/ChartMarker";
-import ChartTooltip from "@/features/clubs/components/ChartTooltip/ChartTooltip";
+import ChartTooltip from "@/components/ui/ChartTooltip/ChartTooltip";
 import {
   useChartScrub,
   type ScrubOptions,
