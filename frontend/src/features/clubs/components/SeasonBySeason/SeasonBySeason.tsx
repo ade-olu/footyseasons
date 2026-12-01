@@ -21,7 +21,7 @@ import {
   type ScrubOptions,
 } from "@/hooks/useChartScrub";
 import { useEasedValues } from "@/hooks/useEasedValues";
-import { useTapOutside } from "@/features/clubs/hooks/useTapOutside";
+import { useTapOutside } from "@/hooks/useTapOutside";
 import { ordinal } from "@/features/clubs/utils/clubDirectory";
 import { possessive } from "@/features/clubs/utils/clubPage";
 import { EARLIEST_SEASON, LATEST_SEASON } from "@/hooks/useSelection";
