@@ -22,4 +22,13 @@
 
     container-type: inline-size; // Lets page grids respond to the space left beside the sidebar, not the whole screen
   }
+
+  // Room for the retry bar, so it never covers the end of the page
+  &__main:has(.load-error__bar) &__content {
+    padding-bottom: rem(32 + 56 + 32);
+
+    @include below-tablet {
+      padding-bottom: rem(16 + 56 + 24);
+    }
+  }
 }

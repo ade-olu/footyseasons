@@ -10,6 +10,7 @@ import {
 import Navbar from "./components/layout/Navbar/Navbar";
 import "./styles/App.scss";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
+import LoadError from "./components/ui/LoadError/LoadError";
 import type { LeagueCode } from "./data/leagues";
 import type { LeaguePagePath } from "./data/pages";
 import { useDrawerSwipe } from "./hooks/useDrawerSwipe";
@@ -116,6 +117,8 @@ function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </section>
+        {/* Retry bar when part of the page failed to load */}
+        <LoadError />
       </main>
     </div>
   );

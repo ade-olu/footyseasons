@@ -1,0 +1,81 @@
+@use "@/styles/foundations" as *;
+
+// Fixed at the bottom, centred in the area beside the sidebar
+.load-error {
+  position: fixed;
+  right: rem(32);
+  bottom: rem(32);
+  left: rem(256 + 32);
+  z-index: 90; // Under the navbar (100) and the drawer
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  @include below-laptop {
+    left: rem(32);
+  }
+
+  @include below-tablet {
+    right: rem(16);
+    bottom: rem(16);
+    left: rem(16);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: rem(32);
+    padding: rem(8) rem(8) rem(8) rem(16);
+    border-radius: $radius-12;
+    background-color: $color-bg-inverse;
+    box-shadow: $shadow-popover;
+    pointer-events: auto;
+
+    @include below-tablet {
+      flex: 1;
+    }
+
+    @include motion-allowed {
+      animation: load-error-in 0.2s ease-out;
+    }
+  }
+
+  &__message {
+    flex: 1;
+    @include text(14, $wrap: relaxed);
+    color: $color-text-inverse;
+  }
+
+  &__action {
+    flex-shrink: 0;
+    padding: rem(12);
+    border: none;
+    border-radius: $radius-8;
+    background: none;
+    @include text(14);
+    font-weight: 600;
+    color: $color-accent;
+    white-space: nowrap;
+    cursor: pointer;
+    @include press(0.96, background-color 0.15s, color 0.15s);
+
+    @include can-hover {
+      &:hover {
+        background-color: $color-bg-inverse-raised;
+        color: $color-text-inverse;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@keyframes load-error-in {
+  from {
+    opacity: 0;
+    translate: 0 rem(8);
+  }
+}
