@@ -10,7 +10,7 @@
 
   polyline {
     fill: none;
-    stroke: $color-text-primary;
+    stroke: var(--chart-line-color, #{$color-text-primary});
     stroke-width: 2.5;
     stroke-linejoin: round;
     stroke-linecap: round;

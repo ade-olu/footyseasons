@@ -12,8 +12,9 @@ type ChartLineProps = {
   ref?: Ref<SVGSVGElement>;
 };
 
-// A chart's line, stretched to its box with an even 2.5px stroke; draws in from
-// the left when it appears
+// A chart's line, stretched to its box with an even 2.5px stroke (black, or a
+// --chart-line-color from the chart's class); draws in from the left when it
+// appears
 export default function ChartLine({
   lines,
   width,
