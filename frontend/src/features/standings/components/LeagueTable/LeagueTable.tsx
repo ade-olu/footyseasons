@@ -134,7 +134,7 @@ export default function LeagueTable({ league, season }: LeagueTableProps) {
           places={TABLE_PLACES[`${league}-${season}`]}
           showGoals
           view={view}
-          animateOrder
+          orderKey={matchFilter}
           stickyHeader
         />
       ) : isError ? (
