@@ -316,7 +316,7 @@ router.get("/:code/awards", (req, res) => {
       COALESCE(c.display_name, c.name) AS displayName,
       c.crest_url AS crestUrl,
       ps.goals, ps.assists, a.starts, a.clean_sheets AS cleanSheets,
-      cs.wins, cs.points, pp.photo_url AS photoUrl
+      cs.wins, cs.points, COALESCE(pp.photo_url, mp.photo_url) AS photoUrl
     FROM season_awards a
     JOIN clubs c ON c.club_id = a.club_id
     JOIN club_season_stats cs
@@ -326,6 +326,23 @@ router.get("/:code/awards", (req, res) => {
       AND ps.understat_player_id = a.understat_player_id
     LEFT JOIN player_profiles pp
       ON pp.understat_player_id = a.understat_player_id
+    -- The club's manager by the award's name, else the one with most matches
+    -- (names can differ in accents)
+    LEFT JOIN manager_profiles mp
+      ON a.award = 'manager'
+      AND mp.name = COALESCE(
+        (
+          SELECT cm.name FROM club_managers cm
+          WHERE cm.season_id = a.season_id AND cm.club_id = a.club_id
+            AND cm.name = a.winner_name
+        ),
+        (
+          SELECT cm.name FROM club_managers cm
+          WHERE cm.season_id = a.season_id AND cm.club_id = a.club_id
+          ORDER BY cm.matches DESC
+          LIMIT 1
+        )
+      )
     WHERE a.season_id = ?
     ORDER BY
       CASE a.award
