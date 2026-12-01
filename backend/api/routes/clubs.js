@@ -307,7 +307,7 @@ router.get("/:id/squad", (req, res) => {
       sp.shirt_number AS shirtNumber,
       tp.sub_position AS subPosition,
       tp.country, pp.date_of_birth AS dateOfBirth,
-      tp.height_cm AS heightCm, sp.market_value_eur AS marketValue
+      tp.height_cm AS heightCm, sp.market_value_usd AS marketValue
     FROM understat_player_stats ups
     JOIN understat_player_clubs upc
       ON upc.player_stats_id = ups.id AND upc.club_id = ?

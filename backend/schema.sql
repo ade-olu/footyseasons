@@ -233,7 +233,7 @@ CREATE TABLE squad_players (
     club_id           INTEGER NOT NULL,
     transfermarkt_id  INTEGER NOT NULL,
     shirt_number      INTEGER,            -- the one used most
-    market_value_eur  INTEGER,            -- at 30 June of the season's end
+    market_value_usd  INTEGER,            -- at 30 June of the season's end, in dollars at its month's rate
 
     FOREIGN KEY (season_id)        REFERENCES seasons(season_id),
     FOREIGN KEY (club_id)          REFERENCES clubs(club_id),

@@ -6,6 +6,7 @@ Transfermarkt as counts per club-season. Safe to re-run. Run 09 first.
 """
 
 import bisect
+import csv
 import sqlite3
 import time
 from collections import Counter, defaultdict
@@ -16,6 +17,9 @@ from common.transfermarkt import read_transfermarkt
 
 
 # Children first, for the foreign keys
+# Monthly average US dollars per euro (ECB reference rates), month -> rate
+RATES_FILE = "eur_usd.csv"
+
 TABLES = [
     "squad_players",
     "position_starts",
@@ -193,12 +197,23 @@ def load_valuations(names):
     }
 
 
-def season_end_value(valuations, player, season_end):
+def load_rates():
+    with open(RATES_FILE, newline="", encoding="utf-8") as file:
+        return {row["month"]: float(row["usd_per_eur"]) for row in csv.DictReader(file)}
+
+
+# The latest value on or before the season's end, in dollars at its month's rate
+def season_end_value(valuations, rates, player, season_end):
     if player not in valuations:
         return None
     dates, values = valuations[player]
     index = bisect.bisect_right(dates, season_end)
-    return values[index - 1] if index else None
+    if not index:
+        return None
+    month = dates[index - 1][:7]
+    if month not in rates:
+        raise ValueError(f"No euro-dollar rate for {month}: add it to {RATES_FILE}")
+    return round(values[index - 1] * rates[month])
 
 
 def main():
@@ -214,6 +229,7 @@ def main():
     shapes, skipped = count_shapes(games, clubs, starters)
     players = load_players(names)
     valuations = load_valuations(names)
+    rates = load_rates()
 
     cursor.execute("SELECT season_id, start_year FROM seasons")
     season_ends = {season_id: f"{year + 1}-06-30" for season_id, year in cursor}
@@ -233,7 +249,9 @@ def main():
                 club_id,
                 player,
                 counter.most_common(1)[0][0] if counter else None,
-                season_end_value(valuations, player, season_ends[season_id]),
+                season_end_value(
+                    valuations, rates, player, season_ends[season_id]
+                ),
             )
             for (season_id, club_id, player), counter in numbers.items()
         ],
