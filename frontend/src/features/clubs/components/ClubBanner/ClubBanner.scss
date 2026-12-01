@@ -7,6 +7,11 @@
   gap: rem(48);
   min-height: rem(218); // Same height while loading
   padding: rem(48);
+
+  // A season out of the league has no metrics, so nothing to keep room for
+  &:not(:has(.club-banner__metrics)) {
+    min-height: 0;
+  }
   overflow: hidden;
   border-radius: $radius-24;
   background: $color-bg-inverse;
