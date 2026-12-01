@@ -254,6 +254,18 @@ export default function TitleRace({ league, season }: TitleRaceProps) {
           </span>
         ))}
 
+        {/* Through the open round, under the lines; stays so it can fade out */}
+        {shownRound !== null && (
+          <div
+            className={cx(
+              "title-race__guide",
+              active === null && "title-race__guide--hidden",
+            )}
+            style={at(shownX, 0)}
+            aria-hidden
+          />
+        )}
+
         {drawOrder.map((place) => (
           <ChartLine
             key={contenders[place].clubId}

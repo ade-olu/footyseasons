@@ -184,6 +184,28 @@ $title-race-colors: (
     transform: translateY(-50%);
   }
 
+  // A line through the open round, gliding with the markers
+  &__guide {
+    position: absolute;
+    left: title-race-x();
+    top: var(--top);
+    width: 1px;
+    height: var(--range);
+    background-color: $color-border-default;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    @include motion-allowed {
+      transition:
+        left $chart-glide $chart-ease,
+        opacity 0.15s ease-out;
+    }
+
+    &--hidden {
+      opacity: 0;
+    }
+  }
+
   // A point on each line at the open round, gliding from round to round
   &__marker {
     position: absolute;
