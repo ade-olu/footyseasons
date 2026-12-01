@@ -6,6 +6,7 @@ import type { LeagueCode } from "@/data/leagues";
 import HighlightCards from "@/components/ui/HighlightCards/HighlightCards";
 import { pageTitle } from "@/utils/pageTitle";
 import TopPlayers from "@/features/players/components/TopPlayers/TopPlayers";
+import TitleRace from "@/features/standings/components/TitleRace/TitleRace";
 import TopStandings from "@/features/standings/components/TopStandings/TopStandings";
 import "./OverviewPage.scss";
 
@@ -30,6 +31,8 @@ export default function OverviewPage({ league, season }: OverviewPageProps) {
         </HighlightCards>
         {/* Top 5 of the league table */}
         <TopStandings league={league} season={season} />
+        {/* Points after every matchweek for the top 3 */}
+        <TitleRace league={league} season={season} />
         {/* Season award winners */}
         <SeasonAwards league={league} season={season} />
         {/* Top 3 scorers and assist providers, side by side */}

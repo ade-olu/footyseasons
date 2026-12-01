@@ -1,0 +1,255 @@
+@use "@/styles/foundations" as *;
+
+// Line colours by final place
+$title-race-colors: (
+  first: $color-chart-first,
+  second: $color-chart-second,
+  third: $color-chart-third,
+);
+
+// A round across and a point value down, from the --x and --y set inline (0 to 1)
+@function title-race-x() {
+  @return calc(var(--axis) + (100% - var(--axis) - var(--line-end)) * var(--x));
+}
+
+@function title-race-y() {
+  @return calc(var(--top) + var(--range) * var(--y));
+}
+
+// Gives each place's element its colour as $property
+@mixin place-colors($property) {
+  @each $place, $color in $title-race-colors {
+    &--#{$place} {
+      #{$property}: $color;
+    }
+  }
+}
+
+.title-race {
+  grid-column: 1 / -1; // Full width of the overview grid
+
+  // Title and legend side by side; the legend goes under the title on phones
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(24);
+
+    @include below-tablet {
+      flex-direction: column;
+      align-items: stretch;
+      gap: rem(16);
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-shrink: 0;
+    gap: rem(24);
+    list-style: none;
+
+    @include below-tablet {
+      flex-wrap: wrap;
+      gap: rem(8) rem(16);
+    }
+  }
+
+  &__key {
+    @include text(14);
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+    color: $color-text-primary;
+  }
+
+  &__dot {
+    flex-shrink: 0;
+    width: rem(10);
+    height: rem(10);
+    border-radius: 50%;
+    @include place-colors(background-color);
+
+    &--small {
+      width: rem(8);
+      height: rem(8);
+    }
+  }
+
+  // Plot geometry: scale labels on the left, the totals on the right
+  &__plot {
+    --axis: #{rem(48)};
+    --line-end: #{rem(72)};
+    --grid-run-on: #{rem(8)};
+    --total-gap: #{rem(12)};
+    --top: #{rem(10)};
+    --range: #{rem(240)};
+    position: relative;
+    height: rem(280);
+    border-radius: $radius-8;
+    touch-action: pan-y; // Sideways drags scrub; up and down still scroll the page
+
+    @include below-tablet {
+      --axis: #{rem(36)};
+      --line-end: #{rem(52)};
+      --grid-run-on: #{rem(4)};
+      --total-gap: #{rem(8)};
+      --range: #{rem(180)};
+      height: rem(220);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  &__gridline {
+    position: absolute;
+    left: var(--axis);
+    right: calc(var(--line-end) - var(--grid-run-on));
+    top: calc(#{title-race-y()} - 0.5px);
+    height: 1px;
+    background-color: $color-border-default;
+  }
+
+  &__scale,
+  &__round {
+    @include text(12);
+    position: absolute;
+    color: $color-text-tertiary;
+    white-space: nowrap;
+  }
+
+  &__scale {
+    left: 0;
+    top: title-race-y();
+    transform: translateY(-50%);
+  }
+
+  &__round {
+    bottom: 0;
+    left: title-race-x();
+    transform: translateX(-50%);
+
+    &--first {
+      transform: none;
+    }
+
+    &--last {
+      transform: translateX(-100%);
+    }
+
+    // MW 10 and 30 don't fit on phones
+    &--wide {
+      @include below-tablet {
+        display: none;
+      }
+    }
+  }
+
+  &__line {
+    left: var(--axis);
+    top: var(--top);
+    width: calc(100% - var(--axis) - var(--line-end));
+    height: var(--range);
+    @include place-colors(--chart-line-color);
+  }
+
+  // Each line's end and its total fade in once the line reaches them
+  &__end,
+  &__total {
+    position: absolute;
+
+    @include motion-allowed {
+      animation: title-race-pop 0.3s $ease-out-back calc(#{$chart-draw} - 0.2s)
+        backwards;
+    }
+  }
+
+  &__end {
+    left: title-race-x();
+    top: title-race-y();
+    width: rem(8);
+    height: rem(8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    @include place-colors(background-color);
+  }
+
+  &__total {
+    @include text(14);
+    left: calc(100% - var(--line-end) + var(--total-gap));
+    font-weight: 500;
+    color: $color-text-primary;
+    transform: translateY(-50%);
+  }
+
+  // A point on each line at the open round, gliding from round to round
+  &__marker {
+    position: absolute;
+    left: title-race-x();
+    top: title-race-y();
+    width: rem(12);
+    height: rem(12);
+    border: 2px solid $color-bg-surface;
+    border-radius: 50%;
+    box-sizing: content-box;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    @include place-colors(background-color);
+
+    @include motion-allowed {
+      transition:
+        left $chart-glide $chart-ease,
+        top $chart-glide $chart-ease,
+        opacity 0.15s ease-out,
+        scale 0.2s $ease-out-back;
+    }
+
+    &--hidden {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+
+  // Beside the open round, on whichever side has more room
+  &__tooltip {
+    --point-y: var(--top);
+    left: title-race-x();
+    min-width: rem(176);
+    transform: translateX(rem(16));
+
+    &--left {
+      transform: translateX(calc(-100% - #{rem(16)}));
+    }
+  }
+
+  &__row {
+    @include text(14);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: rem(8);
+    font-weight: 500;
+    color: $color-text-inverse;
+  }
+
+  &__live {
+    @include visually-hidden;
+  }
+
+  // The plot's size while the matches load
+  &__skeleton {
+    height: rem(280);
+
+    @include below-tablet {
+      height: rem(220);
+    }
+  }
+}
+
+@keyframes title-race-pop {
+  from {
+    opacity: 0;
+  }
+}
