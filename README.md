@@ -242,7 +242,7 @@ frontend/
     hooks/            # shared hooks (URL selection, chart scrubbing, row shuffles)
     api/              # API calls and caching
     data/             # leagues, short club names, table places
-    assets/           # league and cup logos, fonts
+    assets/           # the app logo, league and cup logos, fonts
     utils/            # shared helpers (form, matches, seasons, positions by round)
     styles/           # foundations: colours, type, effects, radii, breakpoints
     test/             # shared test data
