@@ -2,7 +2,9 @@
 03_fetch_standings.py
 
 Loads football-data.org's 2023/24+ tables (total, home and away) into
-club_season_stats, and each finished season's champion.
+club_season_stats, and each finished season's champion. Its tables leave out
+awarded matches and points deductions, so I add those (awarded results from
+02's matches, deductions from table_corrections.csv).
 INSERT OR REPLACE wipes 05's columns, so re-run 05 after this.
 """
 
@@ -10,6 +12,7 @@ import time
 import sqlite3
 from datetime import date
 
+from common.corrections import load_corrections, save_corrections
 from common.db import DB_FILE, get_season_id
 from common.football_data import (
     SECONDS_BETWEEN_REQUESTS,
@@ -67,18 +70,64 @@ def build_club_stats(standings):
     return stats
 
 
-def find_champion_club_id(standings, season):
-    # 1st in the TOTAL table, or None until the end date has passed
+def add_awarded_matches(cursor, season_id, stats):
+    # Adds each awarded result to the clubs whose game count is short of it
+    cursor.execute(
+        """SELECT club_id, COUNT(*) FROM (
+               SELECT home_club_id AS club_id FROM matches
+               WHERE season_id = ? AND status IN ('FINISHED', 'AWARDED')
+               UNION ALL
+               SELECT away_club_id FROM matches
+               WHERE season_id = ? AND status IN ('FINISHED', 'AWARDED')
+           ) GROUP BY club_id""",
+        (season_id, season_id),
+    )
+    played = dict(cursor.fetchall())
+    cursor.execute(
+        """SELECT home_club_id, away_club_id, home_goals, away_goals
+           FROM matches WHERE season_id = ? AND status = 'AWARDED'""",
+        (season_id,),
+    )
+
+    for home, away, home_goals, away_goals in cursor.fetchall():
+        sides = (
+            ("home", home, home_goals, away_goals),
+            ("away", away, away_goals, home_goals),
+        )
+        for side, club_id, scored, conceded in sides:
+            entry = stats[club_id]
+            if entry["games_played"] >= played[club_id]:
+                continue
+            if scored > conceded:
+                result, points = "wins", 3
+            elif scored == conceded:
+                result, points = "draws", 1
+            else:
+                result, points = "losses", 0
+            for prefix in ("", f"{side}_"):
+                entry[f"{prefix}{result}"] += 1
+                entry[f"{prefix}points"] += points
+                entry[f"{prefix}goals_for"] += scored
+                entry[f"{prefix}goals_against"] += conceded
+            entry["games_played"] += 1
+
+
+def apply_corrections(stats, corrections):
+    for club_id, points, goals_for, goals_against, _reason in corrections:
+        stats[club_id]["points"] += points
+        stats[club_id]["goals_for"] += goals_for
+        stats[club_id]["goals_against"] += goals_against
+
+
+def find_champion_club_id(stats, season):
+    # 1st in the table, or None until the end date has passed
     # (not playedGames, which leaves out AWARDED matches)
     if date.fromisoformat(season["endDate"]) >= date.today():
         return None
 
-    for block in standings:
-        if block.get("type") == "TOTAL":
-            for row in block["table"]:
-                if row["position"] == 1:
-                    return row["team"]["id"]
-    return None
+    return next(
+        club_id for club_id, entry in stats.items() if entry["position"] == 1
+    )
 
 
 def save_club_stats(cursor, stats, season_id):
@@ -158,9 +207,13 @@ def main():
         standings = data["standings"]
 
         club_stats = build_club_stats(standings)
+        corrections = load_corrections(league["code"], year)
+        add_awarded_matches(cursor, season_id, club_stats)
+        apply_corrections(club_stats, corrections)
         save_club_stats(cursor, club_stats, season_id)
+        save_corrections(cursor, season_id, corrections)
 
-        champion_club_id = find_champion_club_id(standings, data["season"])
+        champion_club_id = find_champion_club_id(club_stats, data["season"])
         save_champion(cursor, season_id, champion_club_id)
 
         connection.commit()
