@@ -1,4 +1,12 @@
-# FootySeasons
+<h1>
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="frontend/src/assets/logo.svg"
+    />
+    <img src=".github/logo-light.svg" alt="FootySeasons" width="358" />
+  </picture>
+</h1>
 
 FootySeasons is a football stats web app for the Premier League, La Liga, Serie A,
 Bundesliga and Ligue 1, covering every season from 2014/15 to 2025/26. Pick a
