@@ -252,10 +252,6 @@ The frontend is organised by feature. Each feature folder holds the
 components, data and helpers for one part of the app, pages combine features,
 and features only import shared code, never each other.
 
-## Roadmap
-
-- Charts for player stats
-
 ## Credits
 
 A personal, non-commercial project. Data from the sources above, season awards
