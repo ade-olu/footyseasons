@@ -20,6 +20,9 @@ UNDERSTAT_ONLY_SEASONS = list(range(FIRST_SEASON, FIRST_API_SEASON))
 # Every season in the database (06, 09)
 ALL_SEASONS = list(range(FIRST_SEASON, LATEST_SEASON + 1))
 
+# Head-to-head before goal difference (03, 04)
+HEAD_TO_HEAD_LEAGUES = {"PD", "SA"}
+
 # "id" and "code" are football-data.org's, also used by the database and
 # API; the others are each source's own name or id
 LEAGUES = [

@@ -14,7 +14,12 @@ from collections import defaultdict
 
 from common import fotmob
 from common.db import DB_FILE, ensure_season, find_season_id, get_season_clubs
-from common.leagues import API_SEASONS, LEAGUES, UNDERSTAT_ONLY_SEASONS
+from common.leagues import (
+    API_SEASONS,
+    HEAD_TO_HEAD_LEAGUES,
+    LEAGUES,
+    UNDERSTAT_ONLY_SEASONS,
+)
 from common.understat import (
     SECONDS_BETWEEN_REQUESTS,
     fetch_league_data,
@@ -118,9 +123,6 @@ TABLE_CORRECTIONS = {
 PLAYOFF_WINNERS = {
     ("SA", 2022): [(450, -260, "Verona beat Spezia 3-1 in the relegation play-off")],
 }
-
-# Head-to-head before goal difference
-HEAD_TO_HEAD_LEAGUES = {"PD", "SA"}
 
 # Stopped early (COVID): points per game, then head-to-head
 POINTS_PER_GAME_SEASONS = {("FL1", 2019)}
