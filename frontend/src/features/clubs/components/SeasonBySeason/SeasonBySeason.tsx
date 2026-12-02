@@ -10,16 +10,13 @@ import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
-import type { LeagueCode } from "@/data/leagues";
+import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { useClub } from "@/features/clubs/api/club";
 import { useClubHistory } from "@/features/clubs/api/clubHistory";
 import ChartLine from "@/components/ui/ChartLine/ChartLine";
 import ChartMarker from "@/features/clubs/components/ChartMarker/ChartMarker";
 import ChartTooltip from "@/components/ui/ChartTooltip/ChartTooltip";
-import {
-  useChartScrub,
-  type ScrubOptions,
-} from "@/hooks/useChartScrub";
+import { useChartScrub, type ScrubOptions } from "@/hooks/useChartScrub";
 import { useEasedValues } from "@/hooks/useEasedValues";
 import { useTapOutside } from "@/hooks/useTapOutside";
 import { ordinal } from "@/features/clubs/utils/clubDirectory";
@@ -57,19 +54,24 @@ const SEASONS = Array.from(
   (_, i) => EARLIEST_SEASON + i,
 );
 
-// "Arsenal's final league position in each season since 2014/15, with 1 title
-// in that time.", plus a line for any gaps
-function description(name: string, records: ClubSeasonRecord[]) {
+// "Arsenal's league finish in each season from 2014/15 to 2025/26."
+function description(
+  name: string,
+  league: LeagueCode,
+  records: ClubSeasonRecord[],
+) {
   const titles = records.filter(({ isChampion }) => isChampion).length;
-  const since = `${possessive(name)} final league position in each season since ${seasonLabel(EARLIEST_SEASON)}`;
+  // Both ends, so it reads true whichever season is open
+  const range = `from ${seasonLabel(EARLIEST_SEASON)} to ${seasonLabel(LATEST_SEASON)}`;
+  const last = Math.max(...records.map(({ startYear }) => startYear));
+  const seasons =
+    records.length === SEASONS.length
+      ? `${possessive(name)} league finish in each season ${range}`
+      : `${possessive(name)} league finish in their ${countLabel(records.length, `${getLeagueName(league)} season`)} ${range}${last < LATEST_SEASON ? `, the last in ${seasonLabel(last)}` : ""}`;
   const won = titles
-    ? `, with ${countLabel(titles, "title")} in that time.`
-    : ".";
-  const gaps =
-    records.length < SEASONS.length
-      ? " A gap means they weren't in the league."
-      : "";
-  return `${since}${won}${gaps}`;
+    ? `, with ${countLabel(titles, "title")} in that time`
+    : "";
+  return `${seasons}${won}.`;
 }
 
 // "1st, 85 points"
@@ -225,8 +227,7 @@ export default function SeasonBySeason({
     );
   }
 
-  const xOf = (year: number) =>
-    (SEASONS.indexOf(year) + 0.5) / SEASONS.length;
+  const xOf = (year: number) => (SEASONS.indexOf(year) + 0.5) / SEASONS.length;
   const at = (x: number, y: number) =>
     ({ "--x": x, "--y": y }) as CSSProperties;
 
@@ -333,7 +334,7 @@ export default function SeasonBySeason({
       <div className="season-by-season__header">
         <SectionHeader
           title={TITLE}
-          description={description(name, records)}
+          description={description(name, league, records)}
         />
         <SegmentedControl
           className="season-by-season__view"
