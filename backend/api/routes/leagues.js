@@ -139,11 +139,24 @@ router.get("/:code/standings", (req, res) => {
     )
     .all(season.seasonId);
 
+  // Points deductions and goal adjustments already in the totals above
+  const corrections = db
+    .prepare(
+      `
+    SELECT club_id AS clubId, points, goals_for AS goalsFor,
+      goals_against AS goalsAgainst
+    FROM table_corrections
+    WHERE season_id = ?
+  `,
+    )
+    .all(season.seasonId);
+
   res.json({
     league: { code: season.code, name: season.name },
     season: { startYear: season.startYear, label: season.label },
     championClubId: season.championClubId,
     standings,
+    corrections,
   });
 });
 

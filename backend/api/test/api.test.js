@@ -96,6 +96,15 @@ test("leagues lists the 5 leagues with 12 seasons each", async () => {
   for (const league of body) assert.equal(league.seasons.length, 12);
 });
 
+test("standings list the season's points deductions", async () => {
+  const { body } = await get("/leagues/PL/standings?season=2023");
+  const everton = body.standings.find((club) => club.name.includes("Everton"));
+  assert.deepEqual(
+    body.corrections.find(({ clubId }) => clubId === everton.clubId),
+    { clubId: everton.clubId, points: -8, goalsFor: 0, goalsAgainst: 0 },
+  );
+});
+
 test("an unknown league is a 404", async () => {
   const { status } = await get("/leagues/XYZ/standings");
   assert.equal(status, 404);
