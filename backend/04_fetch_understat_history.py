@@ -13,6 +13,7 @@ import sqlite3
 from collections import defaultdict
 
 from common import fotmob
+from common.corrections import load_corrections, save_corrections
 from common.db import DB_FILE, ensure_season, find_season_id, get_season_clubs
 from common.leagues import API_SEASONS, LEAGUES, UNDERSTAT_ONLY_SEASONS
 from common.standings import build_table, rank
@@ -92,26 +93,6 @@ RESULT_OVERRIDES = {
     945: (0, 3),    # Sassuolo 2-1 Pescara, 2016/17: ineligible player
     4238: (0, 3),   # Bastia v Lyon, 2016/17: abandoned for crowd trouble
     14117: (3, 0),  # Verona 0-0 Roma, 2020/21: ineligible player
-}
-
-# From Wikipedia's tables. (league, year) -> [(team id, pts, GF, GA, reason)]
-TABLE_CORRECTIONS = {
-    ("PD", 2014): [(208, -3, 0, 0, "Almería docked 3 points for an unpaid transfer fee")],
-    ("SA", 2014): [(204, -7, 0, 0, "Parma docked 7 points for unpaid wages")],
-    ("SA", 2017): [(96, -1, 0, 0, "Lazio deducted 1 point by the Italian Football Federation")],
-    ("SA", 2018): [
-        (109, -3, 0, 0, "Chievo deducted 3 points for false accounting"),
-        (96, -2, 0, 0, "Lazio deducted 2 points by the Italian Football Federation"),
-    ],
-    ("SA", 2022): [(98, -10, 0, 0, "Juventus deducted 10 points for capital gain violations")],
-    ("FL1", 2016): [
-        (178, 0, -3, 0, "Lyon's awarded win at Bastia counts without goals"),
-        (162, 0, 0, -3, "Bastia's awarded loss to Lyon counts without goals"),
-    ],
-    ("FL1", 2021): [
-        (178, -1, 0, 0, "Lyon deducted 1 point for crowd trouble (abandoned match v Marseille)"),
-        (170, -1, 0, 0, "Nice deducted 1 point for crowd trouble (abandoned match v Marseille)"),
-    ],
 }
 
 # Ties settled by a play-off, which isn't a league match.
@@ -240,7 +221,7 @@ def assign_matchdays(matches, rounds):
 def calculate_standings(matches, league_code, start_year, corrections):
     table = build_table(matches)
 
-    for club_id, points, goals_for, goals_against in corrections:
+    for club_id, points, goals_for, goals_against, _reason in corrections:
         table[club_id]["points"] += points
         table[club_id]["goals_for"] += goals_for
         table[club_id]["goals_against"] += goals_against
@@ -322,11 +303,7 @@ def main():
                 int(team_id): resolve_club(cursor, int(team_id), team["title"], known)
                 for team_id, team in data["teams"].items()
             }
-            corrections = [
-                (club_ids[team_id], points, goals_for, goals_against)
-                for team_id, points, goals_for, goals_against, _reason
-                in TABLE_CORRECTIONS.get((league["code"], year), [])
-            ]
+            corrections = load_corrections(league["code"], year)
 
             season_id = ensure_season(cursor, league["id"], year)
             matches = build_matches(data, club_ids)
@@ -339,6 +316,7 @@ def main():
 
             save_matches(cursor, matches, season_id)
             save_standings(cursor, table, season_id, champion_club_id)
+            save_corrections(cursor, season_id, corrections)
             connection.commit()
 
             cursor.execute("SELECT name FROM clubs WHERE club_id = ?", (champion_club_id,))

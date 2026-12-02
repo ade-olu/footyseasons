@@ -217,6 +217,23 @@ CREATE TABLE club_honours (
 );
 
 
+-- Points deductions and goal adjustments from the hand-kept
+-- table_corrections.csv, saved by 03 and 04 with the tables they change.
+CREATE TABLE table_corrections (
+    season_id      INTEGER NOT NULL,
+    club_id        INTEGER NOT NULL,
+    points         INTEGER NOT NULL,  -- e.g. -8 for an 8-point deduction
+    goals_for      INTEGER NOT NULL,
+    goals_against  INTEGER NOT NULL,
+    reason         TEXT NOT NULL,
+
+    FOREIGN KEY (season_id) REFERENCES seasons(season_id),
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id),
+
+    PRIMARY KEY (season_id, club_id)
+);
+
+
 -- Every player in a league lineup, filled by 12.
 CREATE TABLE transfermarkt_players (
     transfermarkt_id  INTEGER PRIMARY KEY,
