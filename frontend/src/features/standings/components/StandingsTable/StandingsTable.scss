@@ -225,6 +225,21 @@ $standings-table-relegation-row-hover: color.mix(
     list-style: none;
   }
 
+  // Beside the number, so the points stay centred in their column
+  &__points-value {
+    position: relative;
+  }
+
+  &__marker {
+    position: absolute;
+    top: rem(-3);
+    left: 100%;
+    margin-left: rem(1);
+    @include text(12);
+    font-weight: 400;
+    color: $color-text-secondary;
+  }
+
   &__legend-item {
     display: flex;
     align-items: center;

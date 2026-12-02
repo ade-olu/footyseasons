@@ -136,6 +136,10 @@ export default function LeagueTable({ league, season }: LeagueTableProps) {
           view={view}
           orderKey={matchFilter}
           stickyHeader
+          // Home and away tables are raw results, without the deductions
+          corrections={
+            matchFilter === "overall" ? data.standings.corrections : undefined
+          }
         />
       ) : isError ? (
         <p className="league-table__status">Couldn't load the standings.</p>

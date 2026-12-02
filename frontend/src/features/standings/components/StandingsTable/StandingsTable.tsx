@@ -9,7 +9,7 @@ import {
 } from "@/data/tablePlaces";
 import { getTableName } from "@/data/tableNames";
 import { useRowShuffle } from "@/hooks/useRowShuffle";
-import type { Standing } from "@/types/api";
+import type { Standing, TableCorrection } from "@/types/api";
 import type { FormResult } from "@/utils/form";
 import { formatGoalDifference } from "@/utils/goalDifference";
 import { prefersReducedMotion } from "@/utils/motion";
@@ -30,6 +30,7 @@ type StandingsTableProps = {
   orderKey?: string; // Rows shuffle to their new place when it changes (e.g. Overall / Home / Away)
   stickyHeader?: boolean; // Header row sticks under the navbar on phones
   isLoading?: boolean; // Skeleton rows (limit, or 20) instead of standings
+  corrections?: TableCorrection[]; // A * beside the points and a note under the table
 };
 
 // Club name skeleton widths, varied like real names
@@ -209,6 +210,7 @@ export default function StandingsTable({
   orderKey,
   stickyHeader = false,
   isLoading = false,
+  corrections = [],
 }: StandingsTableProps) {
   const rows = limit === undefined ? standings : standings.slice(0, limit);
 
@@ -260,6 +262,9 @@ export default function StandingsTable({
       !RELEGATION_ZONES.includes(key) ||
       rows.some((club, index) => zoneOf(club, index)?.key === key),
   );
+
+  const isCorrected = (clubId: number) =>
+    corrections.some((correction) => correction.clubId === clubId);
 
   return (
     <div
@@ -366,7 +371,14 @@ export default function StandingsTable({
                     {formatGoalDifference(club)}
                   </td>
                   <td className="standings-table__stat standings-table__points">
-                    {club.points}
+                    <span className="standings-table__points-value">
+                      {club.points}
+                      {isCorrected(club.clubId) && (
+                        <span className="standings-table__marker" aria-hidden>
+                          *
+                        </span>
+                      )}
+                    </span>
                   </td>
                   <td className="standings-table__form">
                     <FormBadges
