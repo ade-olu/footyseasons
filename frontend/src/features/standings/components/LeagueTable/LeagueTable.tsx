@@ -10,7 +10,7 @@ import StandingsTable, {
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
 import { TABLE_PLACES } from "@/data/tablePlaces";
 import { getClubForm } from "@/utils/form";
-import type { Standing } from "@/types/api"; // Types for API responses
+import { sideTable } from "@/features/standings/utils/sideTable";
 import { countLabel, plural } from "@/utils/plural";
 import "./LeagueTable.scss";
 
@@ -35,38 +35,6 @@ type LeagueTableProps = {
   league: LeagueCode;
   season: number;
 };
-
-// Home or away table: each club's figures from those games only, ranked on
-// points, then goal difference, then goals scored
-function sideTable(standings: Standing[], side: "home" | "away") {
-  const isHome = side === "home";
-
-  return standings
-    .map((club) => {
-      const wins = isHome ? club.homeWins : club.awayWins;
-      const draws = isHome ? club.homeDraws : club.awayDraws;
-      const losses = isHome ? club.homeLosses : club.awayLosses;
-
-      return {
-        ...club,
-        gamesPlayed: wins + draws + losses,
-        wins,
-        draws,
-        losses,
-        points: isHome ? club.homePoints : club.awayPoints,
-        goalsFor: isHome ? club.homeGoalsFor : club.awayGoalsFor,
-        goalsAgainst: isHome ? club.homeGoalsAgainst : club.awayGoalsAgainst,
-      };
-    })
-    .sort(
-      (a, b) =>
-        b.points - a.points ||
-        b.goalsFor - b.goalsAgainst - (a.goalsFor - a.goalsAgainst) ||
-        b.goalsFor - a.goalsFor ||
-        a.displayName.localeCompare(b.displayName),
-    )
-    .map((club, index) => ({ ...club, position: index + 1 }));
-}
 
 // Standings page "League table" section: the full table with GF/GA, places and form
 export default function LeagueTable({ league, season }: LeagueTableProps) {
