@@ -5,10 +5,10 @@ import {
   type TableZone,
 } from "@/data/tablePlaces";
 import { useRowShuffle } from "@/hooks/useRowShuffle";
+import { correctionNote } from "@/features/standings/utils/corrections";
 import type { Standing, TableCorrection } from "@/types/api";
 import type { FormResult } from "@/utils/form";
 import { prefersReducedMotion } from "@/utils/motion";
-import { countLabel } from "@/utils/plural";
 import StandingsRow, { SkeletonRow } from "./StandingsRow";
 import "./StandingsTable.scss";
 
@@ -57,17 +57,6 @@ const ZONES: {
 ];
 
 const RELEGATION_ZONES: TableZone[] = ["relegationPlayoff", "relegation"];
-
-// "8 points deducted", "3 goals not counted", "3 goals conceded not counted"
-function correctionNote({ points, goalsFor, goalsAgainst }: TableCorrection) {
-  const notes = [];
-  if (points < 0) notes.push(`${countLabel(-points, "point")} deducted`);
-  if (goalsFor < 0) notes.push(`${countLabel(-goalsFor, "goal")} not counted`);
-  if (goalsAgainst < 0) {
-    notes.push(`${countLabel(-goalsAgainst, "goal")} conceded not counted`);
-  }
-  return notes.join(", ");
-}
 
 // Fixed column widths, shared by the table and its floating header
 function TableColumns({ showGoals }: { showGoals: boolean }) {
