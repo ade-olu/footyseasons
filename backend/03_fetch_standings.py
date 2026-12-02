@@ -3,8 +3,9 @@
 
 Loads football-data.org's 2023/24+ tables (total, home and away) into
 club_season_stats, and each finished season's champion. Its tables leave out
-awarded matches and points deductions, so I add those (awarded results from
-02's matches, deductions from table_corrections.csv).
+awarded matches and points deductions and ignore head-to-head, so I add
+those (awarded results from 02's matches, deductions from
+table_corrections.csv) and rank each table myself.
 INSERT OR REPLACE wipes 05's columns, so re-run 05 after this.
 """
 
@@ -21,6 +22,7 @@ from common.football_data import (
     load_api_key,
 )
 from common.leagues import API_SEASONS, LEAGUES
+from common.standings import rank
 
 
 def build_club_stats(standings):
@@ -119,6 +121,22 @@ def apply_corrections(stats, corrections):
         stats[club_id]["goals_against"] += goals_against
 
 
+def rank_table(cursor, season_id, stats, league_code, year):
+    # Its tables ignore head-to-head, so I rank them myself
+    cursor.execute(
+        """SELECT status, home_club_id, away_club_id, home_goals, away_goals
+           FROM matches WHERE season_id = ?""",
+        (season_id,),
+    )
+    columns = [column[0] for column in cursor.description]
+    matches = [dict(zip(columns, row)) for row in cursor.fetchall()]
+
+    for position, club_id in enumerate(rank(stats, matches, league_code, year), start=1):
+        if stats[club_id]["position"] != position:
+            print(f"  {club_id} moves from {stats[club_id]['position']} to {position}.")
+        stats[club_id]["position"] = position
+
+
 def find_champion_club_id(stats, season):
     # 1st in the table, or None until the end date has passed
     # (not playedGames, which leaves out AWARDED matches)
@@ -210,6 +228,7 @@ def main():
         corrections = load_corrections(league["code"], year)
         add_awarded_matches(cursor, season_id, club_stats)
         apply_corrections(club_stats, corrections)
+        rank_table(cursor, season_id, club_stats, league["code"], year)
         save_club_stats(cursor, club_stats, season_id)
         save_corrections(cursor, season_id, corrections)
 

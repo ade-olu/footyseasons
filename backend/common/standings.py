@@ -8,6 +8,9 @@ from collections import defaultdict
 
 from common.leagues import HEAD_TO_HEAD_LEAGUES
 
+# Goal difference, then head-to-head (down to away goals), from 2023/24
+GOAL_DIFFERENCE_FIRST = {"FL1": 2023}
+
 
 def empty_row():
     row = {"games_played": 0, "wins": 0, "draws": 0, "losses": 0,
@@ -56,7 +59,12 @@ def build_table(matches, only_clubs=None):
 def rank(table, matches, league_code, start_year, per_game=False):
     # Club ids in table order. Points (or per game), then head-to-head where
     # it applies (once the tied clubs have all met twice), then GD, then goals
-    use_head_to_head = league_code in HEAD_TO_HEAD_LEAGUES or per_game
+    goal_difference_first = start_year >= GOAL_DIFFERENCE_FIRST.get(
+        league_code, float("inf")
+    )
+    use_head_to_head = (
+        league_code in HEAD_TO_HEAD_LEAGUES or per_game or goal_difference_first
+    )
 
     def goal_difference(row):
         return row["goals_for"] - row["goals_against"]
@@ -64,7 +72,7 @@ def rank(table, matches, league_code, start_year, per_game=False):
     def group_key(club_id):
         row = table[club_id]
         primary = row["points"] / row["games_played"] if per_game else row["points"]
-        return (primary,)
+        return (primary, goal_difference(row)) if goal_difference_first else (primary,)
 
     tied_groups = defaultdict(list)
     for club_id in table:
@@ -90,10 +98,10 @@ def rank(table, matches, league_code, start_year, per_game=False):
             if mini is None:
                 return overall
             head_to_head = mini[club_id]
-            return (
-                -head_to_head["points"],
-                -goal_difference(head_to_head),
-            ) + overall
+            keys = (-head_to_head["points"], -goal_difference(head_to_head))
+            if goal_difference_first:
+                keys += (-head_to_head["goals_for"], -head_to_head["away_goals_for"])
+            return keys + overall
 
         order += sorted(group, key=tie_break)
 
