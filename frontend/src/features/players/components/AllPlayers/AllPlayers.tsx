@@ -20,8 +20,7 @@ import {
 import {
   POSITIONS,
   playerPosition,
-  sharedRanks,
-  sortPlayers,
+  rankPlayerRows,
   type Position,
 } from "@/features/players/utils/playerStats";
 import type { Player } from "@/types/api"; // Types for API responses
@@ -150,23 +149,8 @@ export default function AllPlayers({ league, season }: AllPlayersProps) {
       (position === "all" || playerPosition(player)?.value === position) &&
       (club === "all" || player.clubs.some((item) => item.clubId === club)),
   );
-  const value = (player: Player) => column.value(player) as number;
-  const sorted = sortPlayers(
-    filtered.filter((player) => column.value(player) !== null),
-    value,
-    ...column.tieBreakers,
-  );
-  const ranks = sharedRanks(sorted, value);
-  const notRecorded = sortPlayers(
-    filtered.filter((player) => column.value(player) === null),
-    (player) => player.minutes,
-  );
   const query = searchable(search);
-  const ranked = sorted.map((player, index) => ({ player, rank: ranks[index] }));
-  const rows = [
-    ...(reversed ? ranked.reverse() : ranked),
-    ...notRecorded.map((player) => ({ player, rank: null })),
-  ].filter(
+  const rows = rankPlayerRows(filtered, column, reversed).filter(
     ({ player }) => !query || searchable(player.playerName).includes(query),
   );
 

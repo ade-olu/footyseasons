@@ -20,15 +20,13 @@ import {
 } from "@/features/players/utils/playerColumns";
 import {
   playerPosition,
-  sharedRanks,
-  sortPlayers,
+  rankPlayerRows,
 } from "@/features/players/utils/playerStats";
 import {
   PROFILE_COLUMNS,
   sortProfileRows,
   type ProfileSort,
 } from "@/features/players/utils/squadProfile";
-import type { Player } from "@/types/api"; // Types for API responses
 import { cx } from "@/utils/cx";
 import { countLabel, plural } from "@/utils/plural";
 import { seasonLabel } from "@/utils/season";
@@ -127,22 +125,7 @@ export default function ClubSquad({
       : clubPlayers;
   const noun = view === "goalkeeping" ? "goalkeeper" : "player";
 
-  // Stats: players without the stat go last, unranked
-  const value = (player: Player) => column.value(player) as number;
-  const sorted = sortPlayers(
-    shown.filter((player) => column.value(player) !== null),
-    value,
-    ...column.tieBreakers,
-  );
-  const ranks = sharedRanks(sorted, value);
-  const ranked = sorted.map((player, index) => ({ player, rank: ranks[index] }));
-  const statRows = [
-    ...(reversed ? ranked.reverse() : ranked),
-    ...sortPlayers(
-      shown.filter((player) => column.value(player) === null),
-      (player) => player.minutes,
-    ).map((player) => ({ player, rank: null })),
-  ];
+  const statRows = rankPlayerRows(shown, column, reversed);
 
   // Profile: by position unless another column is picked
   const profiles = new Map(

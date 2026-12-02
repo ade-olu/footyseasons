@@ -68,6 +68,34 @@ export function sharedRanks(
   return ranks;
 }
 
+// Highest first with shared ranks (lowest first when reversed, keeping the
+// numbers); players without the stat go last by minutes, unranked
+export function rankPlayerRows(
+  players: Player[],
+  column: {
+    value: (player: Player) => number | null;
+    tieBreakers: ((player: Player) => number)[];
+  },
+  reversed = false,
+) {
+  const value = (player: Player) => column.value(player) as number;
+  const sorted = sortPlayers(
+    players.filter((player) => column.value(player) !== null),
+    value,
+    ...column.tieBreakers,
+  );
+  const ranks = sharedRanks(sorted, value);
+  const ranked = sorted.map((player, index) => ({
+    player,
+    rank: ranks[index],
+  }));
+  const notRecorded = sortPlayers(
+    players.filter((player) => column.value(player) === null),
+    (player) => player.minutes,
+  ).map((player) => ({ player, rank: null }));
+  return [...(reversed ? ranked.reverse() : ranked), ...notRecorded];
+}
+
 // "2,979"
 export function formatWhole(value: number) {
   return value.toLocaleString("en-GB");
