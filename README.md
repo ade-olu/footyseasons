@@ -4,7 +4,7 @@
       media="(prefers-color-scheme: dark)"
       srcset="frontend/src/assets/logo.svg"
     />
-    <img src=".github/logo-light.svg" alt="FootySeasons" width="358" />
+    <img src=".github/logo-light.svg" alt="FootySeasons" width="240" />
   </picture>
 </h1>
 
