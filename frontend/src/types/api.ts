@@ -33,7 +33,7 @@ export type Standing = {
   cleanSheets: number | null;
   longestWinStreak: number | null;
   longestWinlessStreak: number | null;
-  // Home and away splits (raw results, so ten corrected club-seasons don't add up to the totals)
+  // Home and away splits (raw results, so a club with a TableCorrection doesn't add up to the totals)
   homeWins: number;
   homeDraws: number;
   homeLosses: number;
@@ -48,12 +48,21 @@ export type Standing = {
   awayGoalsAgainst: number;
 };
 
+// A points deduction or goal adjustment, already in the club's totals
+export type TableCorrection = {
+  clubId: number;
+  points: number; // e.g. -8 for an 8-point deduction
+  goalsFor: number;
+  goalsAgainst: number;
+};
+
 // Full response from GET /api/leagues/:code/standings
 export type StandingsResponse = {
   league: { code: string; name: string };
   season: Season;
   championClubId: number | null;
   standings: Standing[];
+  corrections: TableCorrection[];
 };
 
 // A club in GET /api/clubs/:id
