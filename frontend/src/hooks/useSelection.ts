@@ -20,7 +20,7 @@ function isSeason(value: unknown): value is number {
 }
 
 // "2016-2017" -> 2016; null if malformed or out of range
-function parseSeason(param: string | null) {
+export function parseSeason(param: string | null) {
   const match = param?.match(/^(\d{4})-(\d{4})$/);
   const start = Number(match?.[1]);
   return match && Number(match[2]) === start + 1 && isSeason(start)
