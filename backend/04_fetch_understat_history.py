@@ -14,12 +14,8 @@ from collections import defaultdict
 
 from common import fotmob
 from common.db import DB_FILE, ensure_season, find_season_id, get_season_clubs
-from common.leagues import (
-    API_SEASONS,
-    HEAD_TO_HEAD_LEAGUES,
-    LEAGUES,
-    UNDERSTAT_ONLY_SEASONS,
-)
+from common.leagues import API_SEASONS, LEAGUES, UNDERSTAT_ONLY_SEASONS
+from common.standings import build_table, rank
 from common.understat import (
     SECONDS_BETWEEN_REQUESTS,
     fetch_league_data,
@@ -241,53 +237,7 @@ def assign_matchdays(matches, rounds):
     return missing
 
 
-def empty_row():
-    row = {"games_played": 0, "wins": 0, "draws": 0, "losses": 0,
-           "points": 0, "goals_for": 0, "goals_against": 0}
-    for side in ("home", "away"):
-        for stat in ("points", "wins", "draws", "losses", "goals_for", "goals_against"):
-            row[f"{side}_{stat}"] = 0
-    return row
-
-
-def build_table(matches, only_clubs=None):
-    # Total and home/away table; only_clubs gives a head-to-head table
-    table = defaultdict(empty_row)
-
-    for match in matches:
-        if match["status"] not in ("FINISHED", "AWARDED"):
-            continue
-
-        home, away = match["home_club_id"], match["away_club_id"]
-        if only_clubs is not None and not (home in only_clubs and away in only_clubs):
-            continue
-
-        sides = (
-            ("home", home, match["home_goals"], match["away_goals"]),
-            ("away", away, match["away_goals"], match["home_goals"]),
-        )
-        for side, club_id, scored, conceded in sides:
-            row = table[club_id]
-            if scored > conceded:
-                result, points = "wins", 3
-            elif scored == conceded:
-                result, points = "draws", 1
-            else:
-                result, points = "losses", 0
-
-            for prefix in ("", f"{side}_"):
-                row[f"{prefix}{result}"] += 1
-                row[f"{prefix}points"] += points
-                row[f"{prefix}goals_for"] += scored
-                row[f"{prefix}goals_against"] += conceded
-            row["games_played"] += 1
-
-    return table
-
-
 def calculate_standings(matches, league_code, start_year, corrections):
-    # Ranks on points (or per game), then head-to-head where it applies
-    # (once the tied clubs have all met twice), then GD, then goals scored
     table = build_table(matches)
 
     for club_id, points, goals_for, goals_against in corrections:
@@ -296,43 +246,7 @@ def calculate_standings(matches, league_code, start_year, corrections):
         table[club_id]["goals_against"] += goals_against
 
     per_game = (league_code, start_year) in POINTS_PER_GAME_SEASONS
-    use_head_to_head = league_code in HEAD_TO_HEAD_LEAGUES or per_game
-
-    def primary(club_id):
-        row = table[club_id]
-        return row["points"] / row["games_played"] if per_game else row["points"]
-
-    # Groups clubs level on points, then orders each group
-    tied_groups = defaultdict(list)
-    for club_id in table:
-        tied_groups[primary(club_id)].append(club_id)
-
-    order = []
-    for key in sorted(tied_groups, reverse=True):
-        group = tied_groups[key]
-
-        mini = None
-        if use_head_to_head and len(group) > 1:
-            mini = build_table(matches, only_clubs=set(group))
-            all_played = all(
-                mini[club_id]["games_played"] == 2 * (len(group) - 1)
-                for club_id in group
-            )
-            if not all_played:
-                mini = None
-
-        def tie_break(club_id):
-            row = table[club_id]
-            overall = (-(row["goals_for"] - row["goals_against"]), -row["goals_for"])
-            if mini is None:
-                return overall
-            head_to_head = mini[club_id]
-            return (
-                -head_to_head["points"],
-                -(head_to_head["goals_for"] - head_to_head["goals_against"]),
-            ) + overall
-
-        order += sorted(group, key=tie_break)
+    order = rank(table, matches, league_code, start_year, per_game)
 
     for winner, loser, _reason in PLAYOFF_WINNERS.get((league_code, start_year), []):
         winner_index, loser_index = order.index(winner), order.index(loser)
