@@ -22,8 +22,9 @@ the same clean dashboard feel as the apps I use every week.
 - **Season overview:** Headline stats, the champion, top 5 of the table, an
   interactive title race chart of the top 3's points after every matchweek,
   top scorers and assist providers, and the final day's results.
-- **Full league table:** Overall, home and away views, last-5 form, and
-  European and relegation places for every season.
+- **Full league table:** Overall, home and away views, last-5 form, European
+  and relegation places for every season, and points deductions marked and
+  explained under the table.
 - **Every result:** Each matchweek's results by day, a summary of the round,
   the season's home win, draw and away win split, and the match of the season.
 - **Player stats:** The top goal contributors, season leaders in attack,
@@ -37,9 +38,9 @@ the same clean dashboard feel as the apps I use every week.
     and defeat, an interactive chart of its league position after every
     round, the table around it, and its home and away split.
   - **Matches:** Every result, filterable by home or away.
-  - **History:** Its final position in every season since 2014/15, as a chart
-    or a table, and its all-time trophies, counted up to the season you're
-    viewing.
+  - **History:** Its league finish in every season from 2014/15 to 2025/26,
+    as a chart or a table, and its all-time trophies, counted up to the season
+    you're viewing.
   - **Squad:** Its top players in attack (goals, assists, chances created)
     and defence (tackles, interceptions, clearances), its most-used XI on a
     pitch, with the season's managers, and every player's stats or profile
@@ -61,6 +62,7 @@ the same clean dashboard feel as the apps I use every week.
 - **Node.js + Express:** Read-only JSON API
 - **SQLite (better-sqlite3):** Database
 - **Python:** Data pipeline
+- **Vitest:** Tests of the frontend's logic
 
 ## Architecture
 
@@ -82,18 +84,23 @@ The 13 Python scripts in `backend/` build the database from these sources.
 | [transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) | Player birth dates and positions, lineups, shirt numbers, values and managers |
 | [footylogos.com](https://footylogos.com/)                                    | Club crests                                                                   |
 
-### Rebuilding old league tables
+### Getting the league tables right
 
 football-data.org's free plan only goes back to 2023/24, and Understat only has
 match results for older seasons, not tables. So the pipeline works out all 45
 tables from 2014/15 to 2022/23 itself, from the results.
 
 Points and goal difference aren't enough on their own. Each league breaks ties
-differently (La Liga, Serie A and Ligue 1 use head-to-head first), some clubs
-had points deducted (Juventus lost 10 in 2022/23), some matches were awarded
-instead of played, and Ligue 1 2019/20 was stopped for COVID and decided on
-points per game. Every table was checked against its final table on Wikipedia,
-and all 45 match.
+differently (La Liga and Serie A use head-to-head first, and Ligue 1 after goal
+difference since 2023/24), some clubs had points deducted (Juventus lost 10 in
+2022/23, Everton 8 in 2023/24), some matches were awarded instead of played,
+and Ligue 1 2019/20 was stopped for COVID and decided on points per game.
+
+football-data.org's own tables turned out to have the same gaps: they leave out
+deductions and awarded matches and ignore head-to-head, so Everton was 12th
+instead of 15th in 2023/24, and the wrong club was relegated from La Liga in
+2025/26. The pipeline now ranks those seasons itself too, with the deductions
+in a hand-kept list. All 60 tables match their final tables on Wikipedia.
 
 ### Matching players across sources
 
@@ -179,8 +186,17 @@ cd backend/api
 npm test
 ```
 
-Checks 5 of the trickiest final tables against Wikipedia, plus a few API
+Checks 11 of the trickiest final tables against Wikipedia, plus a few API
 responses.
+
+```bash
+cd frontend
+npm test
+```
+
+Runs the frontend's logic tests with Vitest: home and away tables, form,
+positions by round, player rankings, season URLs and every season's European
+and relegation places.
 
 ### Rebuilding the database
 
@@ -212,6 +228,7 @@ backend/
   schema.sql          # database tables
   awards.csv          # season awards, compiled by hand
   honours.csv         # every club's trophies, built from Wikipedia's lists
+  table_corrections.csv  # points deductions and goal adjustments, from Wikipedia
   football.db         # the database
   api/
     server.js         # Express app
@@ -228,6 +245,7 @@ frontend/
     assets/           # league and cup logos, fonts
     utils/            # shared helpers (form, matches, seasons, positions by round)
     styles/           # foundations: colours, type, effects, radii, breakpoints
+    test/             # shared test data
 ```
 
 The frontend is organised by feature. Each feature folder holds the
