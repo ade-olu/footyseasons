@@ -13,6 +13,7 @@ import type { Standing, TableCorrection } from "@/types/api";
 import type { FormResult } from "@/utils/form";
 import { formatGoalDifference } from "@/utils/goalDifference";
 import { prefersReducedMotion } from "@/utils/motion";
+import { countLabel } from "@/utils/plural";
 import "./StandingsTable.scss";
 
 // Columns shown on phones: short (PL, GD, PTS), full (every stat) or form
@@ -63,6 +64,17 @@ const ZONES: {
 ];
 
 const RELEGATION_ZONES: TableZone[] = ["relegationPlayoff", "relegation"];
+
+// "8 points deducted", "3 goals not counted", "3 goals conceded not counted"
+function correctionNote({ points, goalsFor, goalsAgainst }: TableCorrection) {
+  const notes = [];
+  if (points < 0) notes.push(`${countLabel(-points, "point")} deducted`);
+  if (goalsFor < 0) notes.push(`${countLabel(-goalsFor, "goal")} not counted`);
+  if (goalsAgainst < 0) {
+    notes.push(`${countLabel(-goalsAgainst, "goal")} conceded not counted`);
+  }
+  return notes.join(", ");
+}
 
 // A row of skeletons in the table's columns, while the standings load
 function SkeletonRow({
@@ -263,8 +275,15 @@ export default function StandingsTable({
       rows.some((club, index) => zoneOf(club, index)?.key === key),
   );
 
+  // In table order, for the shown rows only
+  const notes = rows.flatMap((club) => {
+    const correction = corrections.find(({ clubId }) => clubId === club.clubId);
+    return correction
+      ? [{ club, text: `${club.displayName}: ${correctionNote(correction)}` }]
+      : [];
+  });
   const isCorrected = (clubId: number) =>
-    corrections.some((correction) => correction.clubId === clubId);
+    notes.some(({ club }) => club.clubId === clubId);
 
   return (
     <div
@@ -392,18 +411,31 @@ export default function StandingsTable({
           </tbody>
         </table>
       </div>
-      {/* Legend only when the season's places are known */}
-      {places && !isLoading && (
-        <ul className="standings-table__legend">
-          {legend.map(({ key, label, modifier }) => (
-            <li key={key} className="standings-table__legend-item">
-              <span
-                className={`standings-table__legend-dot standings-table__legend-dot--${modifier}`}
-              />
-              {label}
-            </li>
-          ))}
-        </ul>
+      {!isLoading && (places || notes.length > 0) && (
+        <div className="standings-table__footer">
+          {/* Legend only when the season's places are known */}
+          {places && (
+            <ul className="standings-table__legend">
+              {legend.map(({ key, label, modifier }) => (
+                <li key={key} className="standings-table__legend-item">
+                  <span
+                    className={`standings-table__legend-dot standings-table__legend-dot--${modifier}`}
+                  />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          )}
+          {notes.length > 0 && (
+            <ul className="standings-table__notes">
+              {notes.map(({ club, text }) => (
+                <li key={club.clubId} className="standings-table__note">
+                  * {text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
     </div>
   );

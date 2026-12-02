@@ -216,13 +216,34 @@ $standings-table-relegation-row-hover: color.mix(
     }
   }
 
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    padding: rem(24);
+  }
+
   &__legend {
     display: flex;
     flex-wrap: wrap;
     gap: rem(12) rem(24);
     margin: 0;
-    padding: rem(24);
+    padding: 0;
     list-style: none;
+  }
+
+  &__notes {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__note {
+    @include text(12);
+    color: $color-text-secondary;
   }
 
   // Beside the number, so the points stay centred in their column
@@ -281,9 +302,12 @@ $standings-table-relegation-row-hover: color.mix(
 
   // Phones: short club names in a slimmer crest slot
   @include below-tablet {
+    &__footer {
+      padding: rem(24) rem(16);
+    }
+
     &__legend {
       column-gap: rem(16);
-      padding: rem(24) rem(16);
     }
 
     &__crest-slot {
