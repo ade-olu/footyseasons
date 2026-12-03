@@ -51,7 +51,8 @@
     visibility: hidden;
   }
 
-  // Grey strip above each match: the date, and the matchweek on the right
+  // Grey strip above each match: the date, and the matchweek on the right; on
+  // phones a plain heading, with inset lines between matches
   &__strip {
     display: flex;
     align-items: center;
@@ -66,7 +67,19 @@
     border-bottom: 1px solid $color-border-default;
 
     @include below-tablet {
-      padding: rem(16);
+      padding: rem(16) rem(16) 0;
+      background: none;
+      border: none;
+    }
+  }
+
+  @include below-tablet {
+    &__match:first-child &__strip {
+      padding-top: 0;
+    }
+
+    &__match + &__match {
+      @include inset-divider;
     }
   }
 
