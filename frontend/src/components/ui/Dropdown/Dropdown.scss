@@ -18,7 +18,7 @@
     @include text(16);
     color: $color-text-primary;
     cursor: pointer;
-    @include press(0.96, border-color 0.15s);
+    @include press(border-color 0.15s);
 
     &:hover,
     &--open {

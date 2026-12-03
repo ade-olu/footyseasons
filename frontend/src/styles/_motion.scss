@@ -31,18 +31,17 @@ $ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
-// Shrinks while pressed and springs back on release (not for disabled or reduced motion).
-// Pass the element's own transitions after the scale, e.g. press(0.96, border-color 0.15s),
-// since this sets `transition`
-@mixin press($scale, $transitions...) {
+// A slight shrink while pressed (not for disabled elements or
+// reduced motion). Pass the element's own transitions, since this sets `transition`
+@mixin press($transitions...) {
   transition: $transitions;
 
   @include motion-allowed {
-    transition: list.append($transitions, scale 0.3s $ease-out-back, comma);
+    transition: list.append($transitions, scale 0.2s ease-out, comma);
 
-    // Shrinks instantly, so even a quick tap gets the full spring back
+    // Shrinks instantly, so even a quick tap gets the full press
     &:active:not(:disabled) {
-      scale: $scale;
+      scale: 0.97;
       transition: list.append($transitions, scale 0s, comma);
     }
   }

@@ -42,7 +42,7 @@
     background: none;
     color: $color-text-tertiary;
     cursor: pointer;
-    @include press(0.92, color 0.15s);
+    @include press(color 0.15s);
 
     &:hover {
       color: $color-text-primary;

@@ -23,7 +23,7 @@
     background-color: $color-bg-surface;
     color: $color-text-primary;
     cursor: pointer;
-    @include press(0.92, border-color 0.15s);
+    @include press(border-color 0.15s);
 
     &:hover:not(:disabled) {
       border-color: $color-text-secondary;

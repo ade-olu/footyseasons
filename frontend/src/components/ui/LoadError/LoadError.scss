@@ -57,7 +57,7 @@
     color: $color-accent;
     white-space: nowrap;
     cursor: pointer;
-    @include press(0.96, background-color 0.15s, color 0.15s);
+    @include press(background-color 0.15s, color 0.15s);
 
     @include can-hover {
       &:hover {

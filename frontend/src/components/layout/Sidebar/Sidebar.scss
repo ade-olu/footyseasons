@@ -99,7 +99,7 @@ $sidebar-drawer-duration: 0.25s;
       background: transparent;
       color: $color-text-inverse-secondary;
       cursor: pointer;
-      @include press(0.92, color 0.15s);
+      @include press(color 0.15s);
 
       &:hover {
         color: $color-text-inverse;
@@ -170,7 +170,7 @@ $sidebar-drawer-duration: 0.25s;
     white-space: nowrap;
     text-align: left;
     cursor: pointer;
-    @include press(0.98, background-color 0.15s, color 0.15s); // Wide, so a smaller shrink
+    @include press(background-color 0.15s, color 0.15s);
 
     &:hover {
       color: $color-text-inverse;

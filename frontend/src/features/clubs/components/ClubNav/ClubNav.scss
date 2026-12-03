@@ -37,7 +37,7 @@
     border: 1px solid $color-border-default;
     border-radius: $radius-12;
     background-color: $color-bg-surface;
-    @include press(0.92, border-color 0.15s);
+    @include press(border-color 0.15s);
   }
 
   &__back:hover &__back-button {

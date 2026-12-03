@@ -32,7 +32,7 @@
   // Only the label shrinks, so the badge stays under the pointer
   &__label {
     display: inline-block;
-    @include press(0.96, color 0.15s);
+    @include press(color 0.15s);
   }
 
   // Doubled, so it outweighs the tables' header colour

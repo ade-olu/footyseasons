@@ -79,7 +79,7 @@
     font-weight: 500;
     color: $color-accent;
     cursor: pointer;
-    @include press(0.96, color 0.15s);
+    @include press(color 0.15s);
 
     &:hover {
       color: $color-text-inverse;
