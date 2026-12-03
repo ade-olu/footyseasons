@@ -61,26 +61,25 @@
     }
   }
 
-  // Grey strip above each day's matches; on phones a plain heading
+  // A plain heading above each day's matches, 24px from its first match with
+  // the row's padding
   &__date {
-    padding: rem(16) rem(24);
+    padding: 0 rem(24) rem(8);
     @include text(14);
     font-weight: 500;
     color: $color-text-secondary;
-    background-color: $color-bg-subtle;
-    border-top: 1px solid $color-border-default;
-    border-bottom: 1px solid $color-border-default;
 
     @include below-tablet {
-      padding: 0 rem(16);
-      background: none;
-      border: none;
+      padding-inline: rem(16);
     }
   }
 
+  // Lines between days and between matches only, inset like the rows' sides
   &__day + &__day {
+    padding-top: rem(24);
+    @include inset-divider(rem(24));
+
     @include below-tablet {
-      padding-top: rem(16);
       @include inset-divider;
     }
   }
@@ -91,21 +90,11 @@
     list-style: none;
   }
 
-  // A divider under each match except a day's last, which the next strip's
-  // border or the card's border closes; on phones inset lines between matches
-  &__item {
-    border-bottom: 1px solid $color-border-default;
-
-    &:last-child {
-      border-bottom: none;
-    }
+  &__item + &__item {
+    @include inset-divider(rem(24));
 
     @include below-tablet {
-      border-bottom: none;
-
-      & + & {
-        @include inset-divider;
-      }
+      @include inset-divider;
     }
   }
 
