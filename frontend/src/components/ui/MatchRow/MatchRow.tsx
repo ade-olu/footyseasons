@@ -25,7 +25,7 @@ type MatchRowOptions = MatchRowProps & {
 type Side = "home" | "away";
 
 // Club name and crest: the table name, or the short name when it doesn't fit
-// ("Valladolid"); the three-letter code on phones
+// ("Valladolid"); on phones the table name, wrapping onto 2 lines
 function Club({
   match,
   side,
@@ -36,7 +36,6 @@ function Club({
     side === "home" ? match.homeClubDisplayName : match.awayClubDisplayName;
   const shortName =
     side === "home" ? match.homeClubShortName : match.awayClubShortName;
-  const tla = side === "home" ? match.homeClubTla : match.awayClubTla;
   const tableName = getTableName(id, name);
   const shortNames = shortName.length < tableName.length ? [shortName] : [];
   const crestUrl =
@@ -58,8 +57,8 @@ function Club({
             title={name}
           />
         </span>
-        <span className="match-row__name-tla" title={name}>
-          {tla}
+        <span className="match-row__name-phone" title={name}>
+          {tableName}
         </span>
       </span>
       <span className="match-row__crest-slot">

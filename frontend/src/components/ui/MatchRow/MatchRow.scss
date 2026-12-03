@@ -1,8 +1,8 @@
 @use "@/styles/foundations" as *;
 
-// Narrower columns, gaps and crest slots: on phones, so the codes fit at
-// 360px (with 16px padding), and in a narrow container (the club page's
-// Results beside the League table on laptops), so full names fit
+// Narrower columns, gaps and crest slots: on phones, and in a narrow container
+// (the club page's Results beside the League table on laptops), so full names
+// fit
 @mixin match-row-compact {
   grid-template-columns: rem(36) minmax(0, 1fr) auto minmax(0, 1fr) rem(36);
   gap: rem(8);
@@ -36,13 +36,20 @@
   gap: rem(16);
   padding: rem(16) rem(24);
 
-  @include below-tablet {
-    @include match-row-compact;
-    padding: rem(16);
-  }
-
   @include container-up-to(rem(560)) {
     @include match-row-compact;
+  }
+
+  // Phones: no time column, so the names have the room. After the container
+  // query, which phones match too
+  @include below-tablet {
+    @include match-row-compact;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: rem(16);
+
+    .match-row__score {
+      margin-inline: 0;
+    }
   }
 
   // No time, so no spacer either: the score stays in the middle
@@ -62,6 +69,10 @@
   &__time {
     @include text(12);
     color: $color-text-secondary;
+
+    @include below-tablet {
+      display: none;
+    }
   }
 
   &__club {
@@ -101,7 +112,8 @@
     text-align: right;
   }
 
-  // The table name, shorter when it doesn't fit; swapped for the code on phones
+  // The table name, shorter when it doesn't fit; on phones the table name
+  // wraps onto 2 lines instead
   &__name-short {
     display: block;
   }
@@ -112,17 +124,27 @@
     white-space: nowrap;
   }
 
-  &__name-tla {
+  &__name-phone {
     display: none;
   }
 
   @include below-tablet {
+    &__club-name {
+      white-space: normal;
+    }
+
     &__name-short {
       display: none;
     }
 
-    &__name-tla {
-      display: inline;
+    // Breaks between words; a word too long for the line breaks only as a
+    // last resort
+    &__name-phone {
+      display: -webkit-box;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
   }
 
