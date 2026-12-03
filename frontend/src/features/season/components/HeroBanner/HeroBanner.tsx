@@ -4,17 +4,11 @@ import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
 
 import type { LeagueCode } from "@/data/leagues";
+import { formatDate } from "@/utils/date";
 import type { Standing } from "@/types/api"; // Types for API responses
 import { isFinished, isPlayed, totalGoals } from "@/utils/match";
 import { getHeroImage } from "@/features/season/data/heroImages"; // Get the hero image for a given club and season
 import { SEASON_STORIES } from "@/features/season/data/seasonStories"; // Hand-written stories for each season
-
-// Formats a date like "16 Aug 2025"
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 // Everything the hero needs, worked out from the standings and matches responses
 type HeroData = {
@@ -183,11 +177,11 @@ export default function HeroBanner({ league, season }: HeroBannerProps) {
           {/* Season date range pill */}
           <div className="hero-banner__pill">
             <time dateTime={data.startDate.toISOString()}>
-              {dateFormat.format(data.startDate)}
+              {formatDate(data.startDate)}
             </time>
             {" – "}
             <time dateTime={data.endDate.toISOString()}>
-              {dateFormat.format(data.endDate)}
+              {formatDate(data.endDate)}
             </time>
           </div>
 
