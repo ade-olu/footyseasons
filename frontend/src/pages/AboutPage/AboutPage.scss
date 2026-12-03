@@ -1,0 +1,163 @@
+@use "@/styles/foundations" as *;
+
+.about-page {
+  &__banner {
+    .page-banner__title {
+      text-wrap: balance;
+    }
+
+    .page-banner__description {
+      max-width: rem(800);
+    }
+  }
+
+  // 5 across at full width, 3 + 2 below it, a row each on phones
+  &__pages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include container-from(rem(1120)) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    @include below-tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: rem(16);
+    }
+  }
+
+  &__page {
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+
+    @include below-tablet {
+      flex-direction: row;
+      gap: rem(16);
+    }
+  }
+
+  &__page-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(40);
+    height: rem(40);
+    border-radius: $radius-12;
+    background: $color-bg-subtle;
+    color: $color-text-primary;
+
+    svg {
+      width: auto;
+      height: rem(18);
+    }
+  }
+
+  // A page's or source's name
+  &__item-name {
+    @include text(16);
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__page-description,
+  &__source-description {
+    margin-top: rem(4);
+    @include text(14, $wrap: relaxed);
+    color: $color-text-secondary;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) rem(400);
+    gap: rem(24);
+
+    @include container-up-to($content-medium) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(16) rem(24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include below-tablet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // The underline fades in on hover or keyboard focus
+  &__link {
+    color: $color-text-primary;
+    text-decoration: underline transparent;
+    text-underline-offset: 2px;
+    transition: text-decoration-color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  &__author {
+    font-weight: 500;
+  }
+
+  &__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tool {
+    padding: rem(4) rem(12);
+    border-radius: $radius-full;
+    background: $color-bg-subtle;
+    @include text(14);
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  // Sits at the bottom of the card, level with the card beside it
+  &__repo {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: rem(8);
+    margin-top: auto;
+    @include text(14);
+    color: $color-text-secondary;
+    text-decoration: none;
+    @include press(0.96, color 0.15s);
+
+    &:hover,
+    &:focus-visible {
+      color: $color-text-primary;
+    }
+  }
+
+  &__repo-icon {
+    width: rem(16);
+    height: rem(16);
+  }
+
+  &__small-print {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    @include text(12, $wrap: relaxed);
+    color: $color-text-tertiary;
+  }
+}
