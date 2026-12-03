@@ -163,7 +163,7 @@ $title-race-colors: (
     position: absolute;
 
     @include motion-allowed {
-      animation: title-race-pop 0.3s $ease-out-back calc(#{$chart-draw} - 0.2s)
+      animation: title-race-pop 0.3s $ease-out-soft calc(#{$chart-draw} - 0.2s)
         backwards;
     }
   }
@@ -230,7 +230,7 @@ $title-race-colors: (
         left $chart-glide $chart-ease,
         top $chart-glide $chart-ease,
         opacity 0.15s ease-out,
-        scale 0.2s $ease-out-back;
+        scale 0.2s $ease-out-soft;
     }
 
     &--hidden {

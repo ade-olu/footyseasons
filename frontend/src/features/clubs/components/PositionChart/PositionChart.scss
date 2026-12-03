@@ -172,7 +172,7 @@ $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
       );
 
       @include motion-allowed {
-        animation: chart-marker-pop 0.3s $ease-out-back
+        animation: chart-marker-pop 0.3s $ease-out-soft
           calc(#{$chart-draw} - 0.2s) backwards;
       }
     }

@@ -162,7 +162,7 @@ $season-chart-slide: 0.4s;
   // Pops in as the line reaches it
   &__point {
     @include motion-allowed {
-      animation: chart-marker-pop 0.3s $ease-out-back
+      animation: chart-marker-pop 0.3s $ease-out-soft
         calc(var(--arrival) * #{$chart-draw} - 0.1s) backwards;
     }
   }
