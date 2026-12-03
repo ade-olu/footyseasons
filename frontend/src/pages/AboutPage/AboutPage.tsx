@@ -115,10 +115,7 @@ export default function AboutPage() {
 
       <div className="about-page__row">
         <SectionCard className="about-page__card">
-          <SectionHeader
-            title="Data and credits"
-            description="Where the numbers, photos and crests come from."
-          />
+          <SectionHeader title="Data and credits" />
           <ul className="about-page__sources">
             {SOURCES.map(({ name, url, gives }) => (
               <li key={name}>
