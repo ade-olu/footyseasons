@@ -1,16 +1,10 @@
 @use "@/styles/foundations" as *;
 
-// Tiles in a grid; on phones flat rows edge to edge, so the card's side and
-// bottom padding move into the rows
+// Tiles in a grid; on phones flat rows with lines between them, so the card's
+// bottom padding moves into the last row
 .club-honours {
   @include below-tablet {
-    padding: rem(24) 0 0;
-  }
-
-  &__header {
-    @include below-tablet {
-      padding-inline: rem(16);
-    }
+    padding-bottom: 0;
   }
 
   // 1 column, 2 from a 560px content area, 3 from 900px
@@ -48,10 +42,14 @@
     border-radius: $radius-12;
 
     @include below-tablet {
+      padding-inline: 0;
       background: none;
       border: none;
-      border-top: 1px solid $color-border-default;
       border-radius: 0;
+
+      & + & {
+        border-top: 1px solid $color-border-default;
+      }
     }
   }
 
