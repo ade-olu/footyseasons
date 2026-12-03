@@ -2,6 +2,7 @@ import { useSeasonData } from "@/api/seasonData";
 import HighlightCard from "@/components/ui/HighlightCard/HighlightCard";
 import HighlightCardPlaceholders from "@/components/ui/HighlightCardPlaceholders/HighlightCardPlaceholders";
 import type { LeagueCode } from "@/data/leagues";
+import { formatShortDate } from "@/utils/date";
 import { getTableName } from "@/data/tableNames";
 import {
   getBiggestResult,
@@ -23,13 +24,6 @@ const TITLES = [
   "Biggest Win",
   "Biggest Defeat",
 ];
-
-// "4 Oct"
-const shortDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-});
 
 // Score, crests and "Arsenal vs Leeds" for a match card
 function matchCard(match: PlayedMatch | undefined, none: string) {
@@ -63,8 +57,8 @@ function streakDescription(streak: PlayedMatch[]) {
       shortDescription: `Matchweeks ${first.matchday} to ${last.matchday}`,
     };
   }
-  const from = shortDate.format(new Date(first.utcDate));
-  const to = shortDate.format(new Date(last.utcDate));
+  const from = formatShortDate(first.utcDate);
+  const to = formatShortDate(last.utcDate);
   return {
     description: `Wins in a row, ${from} to ${to}`,
     shortDescription: `${from} to ${to}`,

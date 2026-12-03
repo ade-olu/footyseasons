@@ -11,6 +11,7 @@ import SectionCard from "@/components/ui/SectionCard/SectionCard";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
+import { formatShortDate } from "@/utils/date";
 import { getTableName } from "@/data/tableNames";
 import { TABLE_PLACES } from "@/data/tablePlaces";
 import ChartLine from "@/components/ui/ChartLine/ChartLine";
@@ -60,16 +61,9 @@ function summary(rounds: RoundPosition[]) {
   return `Highest ${ordinal(highest)}, lowest ${ordinal(lowest)}.`;
 }
 
-// "18 Apr"
-const shortDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-});
-
 // "Matchweek 33 · 18 Apr", without a date when the club had no match
 function roundLine({ round, match }: RoundPosition) {
-  const date = match ? ` · ${shortDate.format(new Date(match.utcDate))}` : "";
+  const date = match ? ` · ${formatShortDate(match.utcDate)}` : "";
   return `Matchweek ${round}${date}`;
 }
 
