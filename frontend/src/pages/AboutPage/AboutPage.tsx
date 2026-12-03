@@ -55,7 +55,7 @@ const SOURCES = [
   {
     name: "Wikipedia",
     url: "https://en.wikipedia.org/",
-    gives: "Season awards, trophies and points deductions.",
+    gives: "Season awards, trophies, European places and points deductions.",
   },
 ];
 
