@@ -60,7 +60,9 @@ export function useSelection() {
     const isClubPage = page.startsWith("/clubs/");
     const nextPage =
       isClubPage && nextLeague !== league ? "/clubs" : pathLeague ? page : "";
-    navigate(leaguePath(nextLeague, nextPage, nextSeason));
+    navigate(leaguePath(nextLeague, nextPage, nextSeason), {
+      viewTransition: nextPage !== page,
+    });
   }
 
   return {

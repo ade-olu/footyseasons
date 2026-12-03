@@ -95,7 +95,7 @@ export default function ClubCard({
       <div className="club-card__info">
         {/* The link covers the whole card; a shorter name when this one doesn't fit */}
         <h3 className="club-card__name">
-          <Link className="club-card__link" to={to}>
+          <Link className="club-card__link" to={to} viewTransition>
             <FittedName
               className="club-card__name-text"
               name={name}

@@ -44,6 +44,7 @@ export default function SectionHeader({
           className="section-header__action"
           to={pathTo(action.to)}
           aria-label={action.label}
+          viewTransition
         >
           <span className="section-header__action-label">{action.label}</span>
           {/* Shorter label on phones */}

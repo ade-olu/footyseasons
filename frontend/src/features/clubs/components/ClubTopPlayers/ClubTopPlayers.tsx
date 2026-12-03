@@ -150,6 +150,7 @@ function Leaderboard({
         className="club-top-players__all"
         to={allPath}
         aria-label={`View all players by ${board.key}`}
+        viewTransition
       >
         View all
         <ArrowRightIcon className="club-top-players__all-icon" aria-hidden />
@@ -206,6 +207,7 @@ function LeaderboardSkeleton({
         className="club-top-players__all"
         to={allPath}
         aria-label={`View all players by ${board.key}`}
+        viewTransition
       >
         View all
         <ArrowRightIcon className="club-top-players__all-icon" aria-hidden />

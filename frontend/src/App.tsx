@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useLayoutEffect, useRef, useState, type ComponentType } from "react";
 import {
   Navigate,
   Outlet,
@@ -53,8 +53,9 @@ function App() {
   // Tab links keep the scroll
   const keepScroll = (state as { keepScroll?: boolean } | null)?.keepScroll;
 
-  // Start each new page at the top; Back and Forward keep the browser's scroll
-  useEffect(() => {
+  // Start each new page at the top, before it's painted (and captured for the
+  // crossfade); Back and Forward keep the browser's scroll
+  useLayoutEffect(() => {
     if (navigationType !== "POP" && !keepScroll) window.scrollTo(0, 0);
   }, [pathname, navigationType, keepScroll]);
 

@@ -21,6 +21,9 @@
     }
 
     container-type: inline-size; // Lets page grids respond to the space left beside the sidebar, not the whole screen
+
+    // Crossfades on its own between pages, under the navbar
+    view-transition-name: page;
   }
 
   // Room for the retry bar, so it never covers the end of the page
@@ -30,5 +33,23 @@
     @include below-tablet {
       padding-bottom: rem(16 + 56 + 24);
     }
+  }
+}
+
+// Page links crossfade the old page into the new one; both fade at the same
+// rate, or the background flashes through. The sidebar and navbar only fade
+// what changes on them
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+}
+
+@include reduced-motion {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

@@ -39,6 +39,7 @@ export default function ClubNav({ league, season, clubId, tab }: ClubNavProps) {
         className="club-nav__back"
         to={leaguePath(league, "/clubs", season)}
         aria-label="All clubs"
+        viewTransition
       >
         <span className="club-nav__back-button">
           <ArrowLeftIcon className="club-nav__back-icon" aria-hidden />

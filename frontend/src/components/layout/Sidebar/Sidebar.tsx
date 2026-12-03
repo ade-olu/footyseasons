@@ -66,6 +66,7 @@ export default function Sidebar({
             className="sidebar__logo-link"
             aria-label="FootySeasons home"
             onClick={onClose}
+            viewTransition={!isOpen}
           >
             <img className="sidebar__logo" src={logoIcon} alt="" />
           </Link>
@@ -97,6 +98,7 @@ export default function Sidebar({
                     }
                     end={page.path === ""}
                     onClick={onClose}
+                    viewTransition={!isOpen}
                     className={({ isActive }) =>
                       `sidebar__nav-item${isActive ? " sidebar__nav-item--active" : ""}`
                     }

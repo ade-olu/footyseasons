@@ -10,7 +10,7 @@ export default function NotFoundPage() {
     <>
       <title>{pageTitle("Page not found")}</title>
       <h1>Page not found</h1>
-      <Link to={pathTo("")}>Back to Overview</Link>
+      <Link to={pathTo("")} viewTransition>Back to Overview</Link>
     </>
   );
 }

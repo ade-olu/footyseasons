@@ -2,6 +2,7 @@
 
 .navbar {
   position: sticky;
+  view-transition-name: navbar; // Stays above the page while it crossfades
   top: 0;
   z-index: 100;
   display: flex;
