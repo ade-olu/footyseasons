@@ -16,7 +16,7 @@
   background-color: $color-bg-subtle;
 
   // Sits behind the selected option. Its edges move separately: the leading
-  // edge first, the trailing one 0.1s later, so it stretches, then bounces
+  // edge first, the trailing one 0.05s later, so it stretches, then settles
   &__indicator {
     --segmented-step: calc(
       (
@@ -45,14 +45,14 @@
   @include motion-allowed {
     &--right &__indicator {
       transition:
-        right 0.3s $ease-out-back,
-        left 0.3s $ease-out-back 0.1s;
+        right 0.3s $ease-out-soft,
+        left 0.3s $ease-out-soft 0.05s;
     }
 
     &--left &__indicator {
       transition:
-        left 0.3s $ease-out-back,
-        right 0.3s $ease-out-back 0.1s;
+        left 0.3s $ease-out-soft,
+        right 0.3s $ease-out-soft 0.05s;
     }
   }
 
