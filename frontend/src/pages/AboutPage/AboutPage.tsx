@@ -88,7 +88,7 @@ export default function AboutPage() {
 
       <PageBanner
         className="about-page__banner"
-        title="Europe’s top 5, every season"
+        title="Every season of the top 5 leagues"
         description={`Tables, results, player stats and club histories for the ${leagues}, from ${seasonLabel(EARLIEST_SEASON)} to today.`}
       />
 
