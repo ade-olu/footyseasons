@@ -2,6 +2,7 @@ import { useSeasonData, type SeasonData } from "@/api/seasonData";
 import PageBanner from "@/components/ui/PageBanner/PageBanner";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
+import { formatDate } from "@/utils/date";
 import { isPlayed } from "@/utils/match";
 import { plural } from "@/utils/plural";
 import "./MatchesBanner.scss";
@@ -18,14 +19,6 @@ type MatchesBannerProps = {
   league: LeagueCode;
   season: number;
 };
-
-// "16 August 2025" from a UTC date
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 // The line under the title and the result split, from the standings and matches
 function getBannerContent({ standings, matches }: SeasonData): {
@@ -48,8 +41,8 @@ function getBannerContent({ standings, matches }: SeasonData): {
 
   // Matches aren't returned in date order
   const dates = played.map((match) => match.utcDate).sort();
-  const first = dateFormat.format(new Date(dates[0]));
-  const last = dateFormat.format(new Date(dates[dates.length - 1]));
+  const first = formatDate(dates[0]);
+  const last = formatDate(dates[dates.length - 1]);
   const range = `from ${first} to ${last}`;
 
   const homeWins = played.filter((m) => m.homeGoals > m.awayGoals).length;
