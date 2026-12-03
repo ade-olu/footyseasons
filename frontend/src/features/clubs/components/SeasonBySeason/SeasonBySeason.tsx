@@ -156,7 +156,8 @@ export default function SeasonBySeason({
   // Phones scroll the chart sideways: open with the selected season in view,
   // gliding to another season once open, and again whenever the chart shows
   // after being hidden (its tab reopening)
-  const hasChart = view === "chart" && records.length > 0;
+  const name = club.data?.club.displayName;
+  const hasChart = view === "chart" && !!name && records.length > 0;
   const scrolledRef = useRef(false);
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
@@ -205,7 +206,6 @@ export default function SeasonBySeason({
   // A tap anywhere else closes the tooltip
   useTapOutside(plotRef, active !== null, () => setActive(null));
 
-  const name = club.data?.club.displayName;
   const classes = cx("season-by-season", className);
 
   if (!data || !name) {
