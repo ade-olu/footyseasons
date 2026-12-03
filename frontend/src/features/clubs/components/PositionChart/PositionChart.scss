@@ -103,7 +103,7 @@ $position-chart-run-on: $position-chart-line-end - $position-chart-grid-end;
   &__round {
     @include text(12);
     position: absolute;
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
     white-space: nowrap;
   }
 

@@ -118,7 +118,7 @@ $title-race-colors: (
   &__round {
     @include text(12);
     position: absolute;
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
     white-space: nowrap;
   }
 
@@ -194,7 +194,7 @@ $title-race-colors: (
     width: 1px;
     height: var(--range);
     background-image: repeating-linear-gradient(
-      $color-text-tertiary 0 #{rem(3)},
+      $color-text-secondary 0 #{rem(3)},
       transparent 0 #{rem(6)}
     );
     transform: translateX(-50%);

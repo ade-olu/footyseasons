@@ -172,7 +172,7 @@ $season-chart-slide: 0.4s;
     position: absolute;
     top: $season-chart-labels;
     left: season-x();
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
     white-space: nowrap;
     transform: translateX(-50%);
     transition: color 0.15s;

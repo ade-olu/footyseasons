@@ -40,7 +40,7 @@
     padding: 0;
     border: none;
     background: none;
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
     cursor: pointer;
     @include press(color 0.15s);
 
@@ -62,7 +62,7 @@
     flex-shrink: 0;
     width: rem(17);
     height: rem(17);
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
   }
 
   &__input {
@@ -78,7 +78,7 @@
     color: $color-text-primary;
 
     &::placeholder {
-      color: $color-text-tertiary;
+      color: $color-text-secondary;
       opacity: 1;
     }
 

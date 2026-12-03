@@ -172,6 +172,6 @@
     flex-direction: column;
     gap: rem(8);
     @include text(12, $wrap: relaxed);
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
   }
 }

@@ -89,7 +89,7 @@ $compact-top: rem(400);
     flex-shrink: 0;
     width: rem(17);
     height: rem(17);
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
     transition: color 0.15s;
   }
 
@@ -167,7 +167,7 @@ $compact-top: rem(400);
 
   &__stat-label {
     @include text(12);
-    color: $color-text-tertiary;
+    color: $color-text-secondary;
   }
 
   &__stat-value {
