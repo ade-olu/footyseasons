@@ -9,6 +9,7 @@ import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { groupByDay, type MatchDay } from "@/features/matches/utils/matchDays";
 import type { PlayedMatch } from "@/types/api"; // Types for API responses
+import { formatDay } from "@/utils/date";
 import { isPlayed } from "@/utils/match";
 import "./FinalDayMatches.scss";
 
@@ -40,35 +41,24 @@ function getFinalDayData({ standings, matches }: SeasonData): FinalDayData {
   };
 }
 
-// "Sunday, May 24" from a UTC date
-function formatDay(date: string): string {
-  return new Date(date).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
+// "22–24 May 2026", or "31 May – 1 June 2026" across two months
+const rangeFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-// "May 22–24", or "May 31 – June 1" across two months, from UTC dates
-function formatDayRange(first: string, last: string): string {
-  const format = (date: string, options: Intl.DateTimeFormatOptions) =>
-    new Date(date).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
-  const start = format(first, { month: "long", day: "numeric" });
-
-  return first.slice(0, 7) === last.slice(0, 7)
-    ? `${start}–${format(last, { day: "numeric" })}`
-    : `${start} – ${format(last, { month: "long", day: "numeric" })}`;
-}
-
-// "Sunday, May 24, matchweek 38" for one day, "matchweek 38, May 22–24" for several
+// "Sunday 24 May 2026, matchweek 38" for one day, "matchweek 38, 22–24 May
+// 2026" for several
 function describeMatchweek({ matchweek, days }: FinalDayData): string {
   const first = days[0].date;
   const last = days[days.length - 1].date;
+  const range = rangeFormat.formatRange(new Date(first), new Date(last));
 
   return days.length === 1
     ? `${formatDay(first)}, matchweek ${matchweek}`
-    : `matchweek ${matchweek}, ${formatDayRange(first, last)}`;
+    : `matchweek ${matchweek}, ${range}`;
 }
 
 // Overview section with the results of the season's last matchweek, grouped by day
