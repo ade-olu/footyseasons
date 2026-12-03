@@ -87,7 +87,7 @@
     transform: translateX(calc(100% * var(--tab-index)));
 
     @include motion-allowed {
-      transition: transform 0.3s ease-in-out;
+      transition: transform 0.3s $ease-out-soft;
     }
   }
 }
