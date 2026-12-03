@@ -15,8 +15,8 @@ player's stats, the award winners and the final day.
 
 **Live:** [footyseasons.vercel.app](https://footyseasons.vercel.app)
 
-> Still in development. The Overview, Standings, Matches, Player Stats and
-> Clubs pages are done.
+> Still in development. The Overview, Standings, Matches, Player Stats, Clubs
+> and About pages are done.
 
 ## Why
 
