@@ -34,17 +34,20 @@
     }
   }
 
+  &__day + &__day {
+    @include below-tablet {
+      padding-top: rem(16);
+      @include inset-divider;
+    }
+  }
+
   &__date {
     @include text(14);
     font-weight: 500;
     color: $color-text-secondary;
 
-    // Phones: a grey strip above each day, as in the Matches results
     @include below-tablet {
-      padding: rem(16);
-      background-color: $color-bg-subtle;
-      border-top: 1px solid $color-border-default;
-      border-bottom: 1px solid $color-border-default;
+      padding-inline: rem(16);
     }
   }
 
@@ -72,26 +75,14 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid $color-border-default;
 
     @include tablet-up {
       display: none;
     }
   }
 
-  // The day's strip already has a line above the rows
-  &__date + &__list + &__rows {
-    border-top: none;
-  }
-
-  // A divider under each match except the last, which the card's border or
-  // the next day's strip closes
-  &__row {
-    border-bottom: 1px solid $color-border-default;
-
-    &:last-child {
-      border-bottom: none;
-    }
+  &__row + &__row {
+    @include inset-divider;
   }
 
   &__status {
