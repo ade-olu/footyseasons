@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import FittedName from "@/components/ui/FittedName/FittedName";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
@@ -112,10 +113,17 @@ export default function MatchRow({ match, hideTime = false }: MatchRowOptions) {
   // Postponed and cancelled matches have no kick-off to show
   const hasTime = played || isUpcoming(match) || match.status === "IN_PLAY";
 
-  let score: string;
+  // Before kick-off: "vs", or on phones, which have no time column, the time
+  let score: ReactNode;
   if (played) score = `${match.homeGoals} – ${match.awayGoals}`;
-  else if (isUpcoming(match)) score = "vs";
-  else score = statusLabel(match);
+  else if (isUpcoming(match)) {
+    score = (
+      <>
+        <span className="match-row__vs">vs</span>
+        <span className="match-row__kick-off">{kickOffTime(match)}</span>
+      </>
+    );
+  } else score = statusLabel(match);
 
   return (
     <div className={cx("match-row", hideTime && "match-row--no-time")}>

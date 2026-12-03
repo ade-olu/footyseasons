@@ -173,10 +173,24 @@
     border: 1px solid $color-border-default;
     border-radius: $radius-8;
 
-    // "vs", or a status such as "Postponed"
+    // "vs", the kick-off time, or a status such as "Postponed"
     &--unplayed {
       font-weight: 400;
       color: $color-text-secondary;
+    }
+  }
+
+  &__kick-off {
+    display: none;
+  }
+
+  @include below-tablet {
+    &__vs {
+      display: none;
+    }
+
+    &__kick-off {
+      display: inline;
     }
   }
 }
