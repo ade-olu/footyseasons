@@ -9,7 +9,7 @@ import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import type { LeagueCode } from "@/data/leagues";
 import { groupByDay, type MatchDay } from "@/features/matches/utils/matchDays";
 import type { PlayedMatch } from "@/types/api"; // Types for API responses
-import { formatDay } from "@/utils/date";
+import { formatDateRange, formatDay } from "@/utils/date";
 import { isPlayed } from "@/utils/match";
 import "./FinalDayMatches.scss";
 
@@ -41,20 +41,12 @@ function getFinalDayData({ standings, matches }: SeasonData): FinalDayData {
   };
 }
 
-// "22–24 May 2026", or "31 May – 1 June 2026" across two months
-const rangeFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-// "Sunday 24 May 2026, matchweek 38" for one day, "matchweek 38, 22–24 May
+// "Sun 24 May 2026, matchweek 38" for one day, "matchweek 38, 22–24 May
 // 2026" for several
 function describeMatchweek({ matchweek, days }: FinalDayData): string {
   const first = days[0].date;
   const last = days[days.length - 1].date;
-  const range = rangeFormat.formatRange(new Date(first), new Date(last));
+  const range = formatDateRange(first, last);
 
   return days.length === 1
     ? `${formatDay(first)}, matchweek ${matchweek}`
