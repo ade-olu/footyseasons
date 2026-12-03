@@ -4,14 +4,14 @@ import { cx } from "@/utils/cx";
 import "./PageBanner.scss";
 
 // Props for the PageBanner component: the title, the description once loaded
-// or the error text if loading failed, what sits beside the text, and a class
-// for the page's own sizes
+// or the error text if loading failed (a banner without data needs neither),
+// what sits beside the text, and a class for the page's own sizes
 type PageBannerProps = {
   title: string;
   description?: ReactNode;
-  error: string;
-  isError: boolean;
-  isLoading: boolean;
+  error?: string;
+  isError?: boolean;
+  isLoading?: boolean;
   podium?: boolean; // Bars sit on the bottom edge, with the text centred
   className?: string;
   children?: ReactNode;
@@ -23,8 +23,8 @@ export default function PageBanner({
   title,
   description,
   error,
-  isError,
-  isLoading,
+  isError = false,
+  isLoading = false,
   podium = false,
   className,
   children,
