@@ -72,6 +72,11 @@
     color: $color-text-secondary;
   }
 
+  // Every page's description wraps to 2 lines, at any width
+  &__page-description {
+    max-width: rem(264);
+  }
+
   &__row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) rem(400);
