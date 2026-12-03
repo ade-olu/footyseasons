@@ -63,8 +63,17 @@ function pageFrom(matches: Match[], date: string) {
   return pageCount - Math.floor(index / PAGE_SIZE);
 }
 
-// A date strip with the matchweek, above the match
-function MatchItem({ match, hidden }: { match: Match; hidden?: boolean }) {
+// A date strip with the matchweek, above the match, its score coloured by the
+// club's result
+function MatchItem({
+  match,
+  clubId,
+  hidden,
+}: {
+  match: Match;
+  clubId: number;
+  hidden?: boolean;
+}) {
   return (
     <li
       className={cx(
@@ -77,7 +86,7 @@ function MatchItem({ match, hidden }: { match: Match; hidden?: boolean }) {
         <h3 className="club-results__date">{formatDay(match.utcDate)}</h3>
         <p className="club-results__matchweek">Matchweek {match.matchday}</p>
       </div>
-      <MatchRow match={match} />
+      <MatchRow match={match} resultFor={clubId} />
     </li>
   );
 }
@@ -209,10 +218,15 @@ export default function ClubResults({
         <>
           <ul className="club-results__matches">
             {pageMatches.map((match) => (
-              <MatchItem key={match.matchId} match={match} />
+              <MatchItem key={match.matchId} match={match} clubId={clubId} />
             ))}
             {fillers.map((match, index) => (
-              <MatchItem key={`filler-${index}`} match={match} hidden />
+              <MatchItem
+                key={`filler-${index}`}
+                match={match}
+                clubId={clubId}
+                hidden
+              />
             ))}
           </ul>
           <div className="club-results__footer">
