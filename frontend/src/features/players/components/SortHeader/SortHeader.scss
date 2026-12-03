@@ -67,5 +67,21 @@
     &--reversed svg {
       rotate: 180deg;
     }
+
+    // Pops in on the newly sorted column, and the arrow turns when reversed
+    @include motion-allowed {
+      animation: sort-badge-in 0.25s $ease-out-soft;
+
+      svg {
+        transition: rotate 0.25s $ease-out-soft;
+      }
+    }
+  }
+}
+
+@keyframes sort-badge-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
   }
 }
