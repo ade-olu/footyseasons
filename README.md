@@ -262,6 +262,6 @@ and features only import shared code, never each other.
 
 ## Credits
 
-A personal, non-commercial project. Data from the sources above, season awards
-and European places from Wikipedia, and flags from flag-icons. Club names and
-crests belong to their clubs.
+A personal, non-commercial project. Data from the sources above, season awards,
+trophies, points deductions and European places from Wikipedia, and flags from
+flag-icons. Club names and crests belong to their clubs.
