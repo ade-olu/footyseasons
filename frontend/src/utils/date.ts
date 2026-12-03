@@ -1,10 +1,10 @@
-// Every format is in UTC
+// Every format is in UTC, with short weekdays and months
 const options = { timeZone: "UTC" } as const;
 const dayFormat = new Intl.DateTimeFormat("en-GB", {
   ...options,
-  weekday: "long",
+  weekday: "short",
   day: "numeric",
-  month: "long",
+  month: "short",
   year: "numeric",
 });
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -19,7 +19,7 @@ const shortDateFormat = new Intl.DateTimeFormat("en-GB", {
   month: "short",
 });
 
-// "Sunday 24 May 2026" (en-GB puts a comma after the weekday)
+// "Sun 24 May 2026" (en-GB puts a comma after the weekday)
 export function formatDay(date: string | Date): string {
   return dayFormat.format(new Date(date)).replace(",", "");
 }
