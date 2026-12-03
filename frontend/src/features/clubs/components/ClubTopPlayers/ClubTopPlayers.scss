@@ -15,8 +15,6 @@
     }
 
     &__boards {
-      // 1px so the cards' shadow isn't clipped
-      padding-bottom: 1px;
       @include carousel(rem(320));
 
       @include tablet-up {
