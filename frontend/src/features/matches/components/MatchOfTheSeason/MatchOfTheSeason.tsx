@@ -3,6 +3,7 @@ import { useSeasonData } from "@/api/seasonData";
 import ClubCrest from "@/components/ui/ClubCrest/ClubCrest";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { getLeagueName, type LeagueCode } from "@/data/leagues";
+import { formatDay } from "@/utils/date";
 import { best, isFinished, margin, totalGoals } from "@/utils/match";
 import { countLabel } from "@/utils/plural";
 import "./MatchOfTheSeason.scss";
@@ -14,15 +15,6 @@ type MatchOfTheSeasonProps = {
   season: number;
   onShowMatchweek: (matchweek: number) => void;
 };
-
-// "Tue 2 Dec 2025" from a UTC date (en-GB puts a comma after the weekday)
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 // Dark card with the season's highest-scoring match (then the closest score, then the
 // earliest) and a link that shows its matchweek in the results
@@ -122,7 +114,7 @@ export default function MatchOfTheSeason({
       </div>
       <footer className="match-of-the-season__footer">
         <p className="match-of-the-season__date">
-          {dateFormat.format(new Date(match.utcDate)).replace(",", "")}
+          {formatDay(match.utcDate)}
         </p>
         <button
           type="button"
