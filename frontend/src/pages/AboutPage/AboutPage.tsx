@@ -91,7 +91,7 @@ export default function AboutPage() {
         description={`Tables, results, player stats and club histories for the ${leagues}, from ${seasonLabel(EARLIEST_SEASON)} to today.`}
       />
 
-      <SectionCard>
+      <SectionCard className="about-page__card">
         <SectionHeader
           title="What’s in it"
           description="Each page shows the league and season you pick."
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </SectionCard>
 
       <div className="about-page__row">
-        <SectionCard>
+        <SectionCard className="about-page__card">
           <SectionHeader
             title="Data and credits"
             description="Where the numbers, photos and crests come from."
@@ -136,7 +136,7 @@ export default function AboutPage() {
           </ul>
         </SectionCard>
 
-        <SectionCard className="about-page__built">
+        <SectionCard className="about-page__card about-page__built">
           <SectionHeader
             title="How it’s built"
             description={

@@ -11,6 +11,15 @@
     }
   }
 
+  // No single word alone on a last line
+  &__banner .page-banner__description,
+  &__card .section-header__description,
+  &__page-description,
+  &__source-description,
+  &__small-print {
+    text-wrap: pretty;
+  }
+
   // 5 across at full width, 3 + 2 below it, a row each on phones
   &__pages {
     display: grid;
