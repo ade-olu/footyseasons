@@ -8,7 +8,8 @@ import {
   kickOffTime,
   statusLabel,
 } from "@/utils/matchStatus";
-import type { Match } from "@/types/api"; // Types for API responses
+import type { Match, PlayedMatch } from "@/types/api"; // Types for API responses
+import type { FormResult } from "@/utils/form";
 import { isPlayed } from "@/utils/match";
 import { cx } from "@/utils/cx";
 import "./MatchRow.scss";
@@ -18,10 +19,27 @@ type MatchRowProps = {
   match: Match;
 };
 
-// Props for the row itself: whether to leave out the kick-off time
+// Props for the row itself: whether to leave out the kick-off time, and the
+// club whose result colours the score
 type MatchRowOptions = MatchRowProps & {
   hideTime?: boolean;
+  resultFor?: number;
 };
+
+const RESULT_CLASSES: Record<FormResult, string> = {
+  W: "match-row__score--win",
+  D: "match-row__score--draw",
+  L: "match-row__score--loss",
+};
+
+// The club's win, draw or loss in a played match
+function resultOf(match: PlayedMatch, clubId: number): FormResult {
+  const isHome = match.homeClubId === clubId;
+  const goalsFor = isHome ? match.homeGoals : match.awayGoals;
+  const goalsAgainst = isHome ? match.awayGoals : match.homeGoals;
+  if (goalsFor > goalsAgainst) return "W";
+  return goalsFor < goalsAgainst ? "L" : "D";
+}
 
 type Side = "home" | "away";
 
@@ -106,7 +124,11 @@ export function MatchRowSkeleton({ hideTime = false }: { hideTime?: boolean }) {
 
 // One row of the results list: kick-off time, home club, score, away club.
 // The losing club's name is muted
-export default function MatchRow({ match, hideTime = false }: MatchRowOptions) {
+export default function MatchRow({
+  match,
+  hideTime = false,
+  resultFor,
+}: MatchRowOptions) {
   const played = isPlayed(match);
   const homeLost = played && match.homeGoals < match.awayGoals;
   const awayLost = played && match.awayGoals < match.homeGoals;
@@ -137,6 +159,9 @@ export default function MatchRow({ match, hideTime = false }: MatchRowOptions) {
         className={cx(
           "match-row__score",
           !played && "match-row__score--unplayed",
+          played &&
+            resultFor !== undefined &&
+            RESULT_CLASSES[resultOf(match, resultFor)],
         )}
       >
         {score}

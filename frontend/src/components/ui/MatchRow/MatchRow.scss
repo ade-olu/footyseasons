@@ -200,6 +200,28 @@
       font-weight: 400;
       color: $color-text-secondary;
     }
+
+    // A club's result, on its own page
+    &--win,
+    &--draw,
+    &--loss {
+      color: $color-text-inverse;
+    }
+
+    &--win {
+      background-color: $color-form-win;
+      border-color: $color-form-win;
+    }
+
+    &--draw {
+      background-color: $color-form-draw;
+      border-color: $color-form-draw;
+    }
+
+    &--loss {
+      background-color: $color-form-loss;
+      border-color: $color-form-loss;
+    }
   }
 
   &__kick-off {
