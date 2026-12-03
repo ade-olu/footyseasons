@@ -63,14 +63,14 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
 
-  // Shades on hover like the standings rows; not a link, so no pointer
+  // Fades a little on hover; not a link, so no pointer
   @include can-hover {
     &:hover {
-      background-color: $color-bg-surface-hover;
+      opacity: 0.8;
     }
   }
 
-  transition: background-color 0.15s;
+  transition: opacity 0.15s;
 
   &__time {
     @include text(12);
