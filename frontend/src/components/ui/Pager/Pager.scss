@@ -24,7 +24,6 @@
     border: 1px solid $color-border-default;
     border-radius: $radius-12;
     background-color: $color-bg-surface;
-    box-shadow: $shadow-resting;
     color: $color-text-primary;
     cursor: pointer;
     @include press(0.92, border-color 0.15s);

@@ -13,7 +13,6 @@ $compact-top: rem(400);
   border: 1px solid $color-border-default;
   border-radius: $radius-16;
   background-color: $color-bg-surface;
-  box-shadow: $shadow-resting;
   cursor: pointer;
 
   @include below-tablet {

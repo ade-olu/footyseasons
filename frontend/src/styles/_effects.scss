@@ -1,7 +1,6 @@
-// Shadows and blurs, named after the Figma effect styles (shadow/resting -> $shadow-resting)
+// Shadows and blurs, named after the Figma effect styles (shadow/card-hover -> $shadow-card-hover)
 
-// Cards, panels, the navbar and controls
-$shadow-resting: 0 1px 0 0 rgba(11, 15, 14, 0.04);
+// Hovered cards
 $shadow-card-hover: 0 8px 24px 0 rgba(11, 15, 14, 0.08);
 $shadow-award-hover: 0 12px 32px 0 rgba(11, 15, 14, 0.16);
 // Dropdown list

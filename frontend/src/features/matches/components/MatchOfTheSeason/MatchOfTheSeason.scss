@@ -6,7 +6,6 @@
   min-width: 0;
   background-color: $color-bg-inverse;
   border-radius: $radius-16;
-  box-shadow: $shadow-resting;
   color: $color-text-inverse;
   overflow: hidden; // Keeps the footer inside the rounded corners
   @include skeleton-on-dark;

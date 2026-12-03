@@ -11,7 +11,6 @@ $laptop-end: rem(1120);
   gap: rem(32);
   background-color: $color-bg-surface;
   border: 1px solid $color-border-default;
-  box-shadow: $shadow-resting;
   color: $color-text-primary;
   // The description's size, so 1lh is one description line (HighlightCards' wrapped grid)
   @include text(12, $wrap: relaxed);
