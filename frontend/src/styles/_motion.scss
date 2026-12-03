@@ -42,10 +42,9 @@ $ease-out-soft: cubic-bezier(0.3, 1.15, 0.6, 1);
   @include motion-allowed {
     transition: list.append($transitions, scale 0.2s ease-out, comma);
 
-    // Shrinks instantly, so even a quick tap gets the full press
     &:active:not(:disabled) {
       scale: 0.97;
-      transition: list.append($transitions, scale 0s, comma);
+      transition: list.append($transitions, scale 0.1s ease-out, comma);
     }
   }
 }
