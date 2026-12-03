@@ -3,6 +3,7 @@ import type { KeyboardEvent } from "react";
 import { ChevronDown as ArrowDownIcon } from "reicon-react";
 import { Check as CheckIcon } from "reicon-react"; // Tick shown next to the selected option
 import { cx } from "@/utils/cx";
+import { prefersReducedMotion } from "@/utils/motion";
 import "./Dropdown.scss";
 
 // One option in the list
@@ -51,6 +52,7 @@ export default function Dropdown<Value extends string | number>({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const pointerTypeRef = useRef("mouse");
   const listId = useId();
 
   const selected = options.find((option) => option.value === value);
@@ -93,6 +95,22 @@ export default function Dropdown<Value extends string | number>({
     setActiveIndex(Math.max(selectedIndex, 0));
     setListAlign(align === "auto" ? nearerEdge(buttonRef.current) : align);
     setIsOpen(true);
+  }
+
+  // Touch loses :active when focus moves into the list, so a tap plays the
+  // press itself, alongside the chevron
+  function handleButtonClick() {
+    if (pointerTypeRef.current !== "mouse" && !prefersReducedMotion()) {
+      buttonRef.current?.animate(
+        [
+          { scale: "0.97", offset: 1 / 3, easing: "ease-out" },
+          { scale: "1" },
+        ],
+        { duration: 300 },
+      );
+    }
+    if (isOpen) setIsOpen(false);
+    else openList();
   }
 
   function closeList() {
@@ -167,7 +185,8 @@ export default function Dropdown<Value extends string | number>({
         aria-expanded={isOpen}
         aria-controls={listId}
         aria-label={`${ariaLabel}: ${selected?.label ?? ""}`}
-        onClick={() => (isOpen ? setIsOpen(false) : openList())}
+        onPointerDown={(event) => (pointerTypeRef.current = event.pointerType)}
+        onClick={handleButtonClick}
         onKeyDown={handleButtonKeyDown}
       >
         <span className="dropdown__current">
