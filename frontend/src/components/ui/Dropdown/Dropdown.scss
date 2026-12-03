@@ -106,6 +106,9 @@
     font-weight: 500;
     color: $color-text-secondary;
     cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
 
     // Highlighted by hover or arrow keys
     &--active {
