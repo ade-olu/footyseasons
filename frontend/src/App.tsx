@@ -12,7 +12,7 @@ import "./styles/App.scss";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
 import LoadError from "./components/ui/LoadError/LoadError";
 import type { LeagueCode } from "./data/leagues";
-import type { LeaguePagePath } from "./data/pages";
+import { PAGES, type LeaguePagePath } from "./data/pages";
 import { useDrawerSwipe } from "./hooks/useDrawerSwipe";
 import { useSelection } from "./hooks/useSelection";
 import OverviewPage from "./pages/OverviewPage/OverviewPage";
@@ -45,6 +45,10 @@ function App() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const { pathname, state } = useLocation();
+  // The navbar's title on pages without a league; none on the 404 page
+  const pageName = isLeaguePage
+    ? undefined
+    : PAGES.find((page) => page.path === pathname)?.name;
   const navigationType = useNavigationType();
   // Tab links keep the scroll
   const keepScroll = (state as { keepScroll?: boolean } | null)?.keepScroll;
@@ -79,6 +83,7 @@ function App() {
         {/* Navbar section */}
         <Navbar
           showSelection={isLeaguePage}
+          title={pageName}
           selectedLeague={league}
           selectedSeason={season}
           onSelectSeason={setSeason}

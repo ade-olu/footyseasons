@@ -13,6 +13,7 @@ import "./Navbar.scss";
 // plus the menu button that opens the sidebar drawer
 type NavbarProps = {
   showSelection: boolean; // False on pages without a league (About, 404)
+  title?: string; // Shown instead of the league on pages without one (About)
   selectedLeague: LeagueCode;
   selectedSeason: number;
   onSelectSeason: (season: number) => void;
@@ -28,6 +29,7 @@ function formatSeason(startYear: number) {
 
 export default function Navbar({
   showSelection,
+  title,
   selectedLeague,
   selectedSeason,
   onSelectSeason,
@@ -51,7 +53,9 @@ export default function Navbar({
 
   return (
     // Navbar component for displaying the selected league and a dropdown for selecting the season
-    <nav className={cx("navbar", !showSelection && "navbar--menu-only")}>
+    <nav
+      className={cx("navbar", !showSelection && !title && "navbar--menu-only")}
+    >
       {/* Selected league section */}
       <div className="navbar__league">
         <button
@@ -78,6 +82,9 @@ export default function Navbar({
               {formatSeason(selectedSeason)}
             </span>
           </h2>
+        )}
+        {!showSelection && title && (
+          <h2 className="navbar__league-name">{title}</h2>
         )}
       </div>
 
