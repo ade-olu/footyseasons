@@ -1,0 +1,19 @@
+@use "functions" as *;
+@use "colors" as *;
+
+// A 1px line across the top of a list item, $inset from both sides, for phone
+// lists whose rows keep their own side padding. Include it on items after the
+// first (& + &). A border, not a 1px box, so it snaps to whole screen pixels
+// and stays as thin as the other lines
+@mixin inset-divider($inset: rem(16)) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: $inset;
+    left: $inset;
+    border-top: 1px solid $color-border-default;
+  }
+}
