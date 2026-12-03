@@ -9,8 +9,7 @@ import { pageTitle } from "@/utils/pageTitle";
 import { seasonLabel } from "@/utils/season";
 import "./AboutPage.scss";
 
-// TODO: the real portfolio address
-const PORTFOLIO_URL = "https://example.com";
+const PORTFOLIO_URL = "https://adeolu.dev";
 const REPO_URL = "https://github.com/ade-olu/footyseasons";
 
 // Each league page's tile text
