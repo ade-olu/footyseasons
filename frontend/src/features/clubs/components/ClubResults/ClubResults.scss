@@ -51,34 +51,32 @@
     visibility: hidden;
   }
 
-  // Grey strip above each match: the date, and the matchweek on the right; on
-  // phones a plain heading, with inset lines between matches
+  // A plain heading above each match: the date, and the matchweek on the
+  // right; 24px from the line above and, with the row's padding, from its match
   &__strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: rem(16);
-    padding: rem(16) rem(24);
+    padding: rem(24) rem(24) rem(8);
     @include text(14);
     color: $color-text-secondary;
     white-space: nowrap;
-    background-color: $color-bg-subtle;
-    border-top: 1px solid $color-border-default;
-    border-bottom: 1px solid $color-border-default;
 
     @include below-tablet {
-      padding: rem(16) rem(16) 0;
-      background: none;
-      border: none;
+      padding-inline: rem(16);
     }
   }
 
-  @include below-tablet {
-    &__match:first-child &__strip {
-      padding-top: 0;
-    }
+  &__match:first-child &__strip {
+    padding-top: 0;
+  }
 
-    &__match + &__match {
+  // Lines between matches only, inset like the rows' sides
+  &__match + &__match {
+    @include inset-divider(rem(24));
+
+    @include below-tablet {
       @include inset-divider;
     }
   }
