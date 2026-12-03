@@ -52,6 +52,12 @@
     }
   }
 
+  @include below-phone-xsmall {
+    .match-row__crest-slot {
+      width: rem(20);
+    }
+  }
+
   // No time, so no spacer either: the score stays in the middle
   &--no-time {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -148,6 +154,13 @@
     }
   }
 
+  // Smaller names, crests and score under 375px, so names keep to 1 line
+  @include below-phone-xsmall {
+    &__club {
+      @include text(12);
+    }
+  }
+
   &__crest-slot {
     display: flex;
     flex-shrink: 0;
@@ -159,6 +172,11 @@
   &__crest {
     width: rem(24);
     height: rem(24);
+
+    @include below-phone-xsmall {
+      width: rem(20);
+      height: rem(20);
+    }
   }
 
   &__score {
@@ -172,6 +190,10 @@
     background-color: $color-bg-subtle;
     border: 1px solid $color-border-default;
     border-radius: $radius-8;
+
+    @include below-phone-xsmall {
+      @include text(12);
+    }
 
     // "vs", the kick-off time, or a status such as "Postponed"
     &--unplayed {
