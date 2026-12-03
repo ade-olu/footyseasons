@@ -90,10 +90,7 @@ $compact-top: rem(400);
     width: rem(17);
     height: rem(17);
     color: $color-text-tertiary;
-
-    @include motion-allowed {
-      transition: color 0.2s;
-    }
+    transition: color 0.15s;
   }
 
   @include can-hover {

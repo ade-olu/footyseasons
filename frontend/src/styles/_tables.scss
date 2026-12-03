@@ -47,9 +47,7 @@
     }
   }
 
-  @include motion-allowed {
-    tbody tr > * {
-      transition: background-color 0.2s;
-    }
+  tbody tr > * {
+    transition: background-color 0.15s;
   }
 }

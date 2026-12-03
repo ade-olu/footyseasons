@@ -175,10 +175,7 @@ $season-chart-slide: 0.4s;
     color: $color-text-tertiary;
     white-space: nowrap;
     transform: translateX(-50%);
-
-    @include motion-allowed {
-      transition: color 0.2s;
-    }
+    transition: color 0.15s;
 
     &--selected {
       font-weight: 500;

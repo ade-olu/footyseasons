@@ -57,9 +57,7 @@
     }
   }
 
-  @include motion-allowed {
-    transition: background-color 0.2s;
-  }
+  transition: background-color 0.15s;
 
   &__time {
     @include text(12);

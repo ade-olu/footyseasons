@@ -82,7 +82,7 @@
     color: $color-text-secondary;
     white-space: nowrap;
     cursor: pointer;
-    @include press(color 0.2s);
+    @include press(color 0.15s);
 
     &:hover:not(:disabled),
     &[aria-pressed="true"] {
