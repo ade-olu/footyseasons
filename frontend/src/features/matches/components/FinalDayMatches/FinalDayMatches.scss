@@ -36,7 +36,7 @@
 
   &__day + &__day {
     @include below-tablet {
-      padding-top: rem(16);
+      padding-top: rem(24);
       @include inset-divider;
     }
   }
@@ -47,7 +47,7 @@
     color: $color-text-secondary;
 
     @include below-tablet {
-      padding-inline: rem(16);
+      padding: 0 rem(16) rem(8);
     }
   }
 
