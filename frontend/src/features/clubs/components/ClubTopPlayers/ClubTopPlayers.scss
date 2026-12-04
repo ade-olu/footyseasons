@@ -165,7 +165,7 @@
     @include text(14);
 
     & + & {
-      border-top: 1px solid $color-border-default;
+      @include inset-divider(rem(24));
     }
   }
 
